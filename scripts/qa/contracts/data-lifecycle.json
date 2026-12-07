@@ -260,7 +260,7 @@
         "customer-service/src/main/java/org/demo/customerservice/export/SecurityDataExportController.java",
         "customer-service/src/main/java/org/demo/customerservice/audit/AuditService.java",
         "scripts/qa/contracts/security-export-policy.json",
-        "docs/A43_OCENA_NOTATEK_I_DANYCH_BEZPIECZENSTWA.md"
+        "docs/compliance/A43_OCENA_NOTATEK_I_DANYCH_BEZPIECZENSTWA.md"
       ]
     },
     "A43.30": {
@@ -269,8 +269,8 @@
         "scripts/qa/technical-data-classification-check.py",
         "scripts/qa/technical-classification-postgres-e2e.py",
         "scripts/qa/contracts/technical-data-classification.json",
-        "docs/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md",
-        "docs/A43_PLAN_MIGRACJI_TOZSAMOSCI_ZDARZEN.md"
+        "docs/compliance/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md",
+        "docs/compliance/A43_PLAN_MIGRACJI_TOZSAMOSCI_ZDARZEN.md"
       ]
     },
     "A43.31": {
@@ -279,7 +279,7 @@
         "customer-service/src/main/java/org/demo/customerservice/export/jobs/ExportJobStore.java",
         "customer-service/src/main/java/org/demo/customerservice/export/jobs/ExportCoordinator.java",
         "customer-service/src/main/java/org/demo/customerservice/export/jobs/ExportCleanup.java",
-        "docs/A43_KOORDYNATOR_EKSPORTU.md"
+        "docs/compliance/A43_KOORDYNATOR_EKSPORTU.md"
       ]
     },
     "A43.32": {
@@ -290,13 +290,13 @@
         "frontend/store-account.js",
         "frontend/store-client.js",
         "frontend/index.html",
-        "docs/A43_POBIERANIE_EKSPORTU_KONTA.md"
+        "docs/compliance/A43_POBIERANIE_EKSPORTU_KONTA.md"
       ]
     },
     "A43.33": {
       "scope": "Zweryfikowany podglÄ…d/potwierdzenie, odciÄ™cie konta, trwaĹ‚e ID-only bariery zapisĂłw 14 baz, ponowienia i 7-dniowy token bezpiecznego statusu. Decyzje uĹĽytkownika 29.10: bez email/hash w znacznikach i bez ich TTL do A43.40. Stan WAITING_ADAPTERS nie oznacza usuniÄ™cia danych.",
       "sources": [
-        "docs/A43_PROTOKOL_USUWANIA_KONTA.md",
+        "docs/compliance/A43_PROTOKOL_USUWANIA_KONTA.md",
         "customer-service/src/main/java/org/demo/customerservice/privacy/PrivacyRequestStore.java",
         "customer-service/src/main/java/org/demo/customerservice/privacy/PrivacyController.java",
         "customer-service/src/main/java/org/demo/customerservice/privacy/PrivacyWorker.java",
@@ -307,7 +307,7 @@
     "A43.34": {
       "scope": "Wybrana polityka usunięcia profilu/poświadczeń, Wishlist, logu i treści/ocen recenzji; minimalne klucze pozostają. Redis: tylko klucze ustawień po ID; challenge TTL i limity email bez zmiany. Chat wymaga osobnego dowodu. Domyślnie wyłączone; wszystkie 14 barier i zgodna wersja planu wymagane. Decyzja użytkownika: osobny wniosek czatu po capability i bezpieczny status, bez automatycznego kasowania; ręczna ocena A43.39.",
       "sources": [
-        "docs/A43_USUWANIE_PROFILU_I_TRESCI.md",
+        "docs/compliance/A43_USUWANIE_PROFILU_I_TRESCI.md",
         "customer-service/src/main/java/org/demo/customerservice/privacy/CustomerAccountCleanup.java",
         "customer-service/src/main/java/org/demo/customerservice/privacy/AccountCleanupWorker.java",
         "platform-security/src/main/java/org/demo/platformsecurity/privacy/AccountCleanupController.java",
@@ -323,7 +323,7 @@
     "A43.35": {
       "scope": "Wybrana polityka: kontakt/adres i zweryfikowane zamknięte treści zgłoszeń do NULL; stabilne ID, kwoty, ilości, stany, tracking, kupony i deduplikacja zachowane. Aktywne/niejasne procesy oczekują. Domyślnie off; brak rzeczywistego potwierdzenia finansów do A43.36, aktywacja i retencja A43.40. Oddzielna zgoda, trwały kursor i blokady per zamówienie.",
       "sources": [
-        "docs/A43_USUWANIE_DANYCH_ZAMOWIEN.md",
+        "docs/compliance/A43_USUWANIE_DANYCH_ZAMOWIEN.md",
         "customer-service/src/main/java/org/demo/customerservice/privacy/CommerceCleanupWorker.java",
         "platform-security/src/main/java/org/demo/platformsecurity/privacy/CommerceCleanupController.java",
         "order-service/src/main/java/org/demo/orderservice/privacy/PendingCommerceFinanceGate.java",
@@ -338,7 +338,7 @@
     "A43.36": {
       "scope": "Wybrane zachowanie dokumentów i rejestrów do A43.40; uzgodnione kopie kontaktu/treści technicznych czyszczone, ID/hashe i aliasy pseudonimowe zachowane bez TTL. Nowe ID UUID z kompatybilnymi fingerprintami i indeksem; v1 backlog bez zmiany. Trwałe potwierdzenia siedmiu usług po zgodzie/all14 barierach; atomowe blokady Redis i ACK/PEL, sourceVersion, brak operatorowego zatwierdzenia finansów. Historyczne resety bez pewnego ID oraz chat do osobnych procedur. Domyślnie off; Stripe i A05 bez wznowienia.",
       "sources": [
-        "docs/A43_FINANSE_I_ZDARZENIA.md",
+        "docs/compliance/A43_FINANSE_I_ZDARZENIA.md",
         "platform-security/src/main/java/org/demo/platformevents/EventIdentity.java",
         "platform-security/src/main/java/org/demo/platformevents/EventAliases.java",
         "platform-security/src/main/java/org/demo/platformevents/RedisPrivacyStreams.java",
@@ -382,7 +382,7 @@
       "sources": [
         "scripts/control-center/web/cc_ai_delivery.py",
         "scripts/control-center/web/assistant-delivery-review.js",
-        "docs/A43_DOSTAWCY_PLIKI_I_DOWODY_CZATU.md"
+        "docs/compliance/A43_DOSTAWCY_PLIKI_I_DOWODY_CZATU.md"
       ]
     },
     "A43.40": {
@@ -390,7 +390,7 @@
       "sources": [
         "order-service/src/main/java/org/demo/orderservice/privacy/CommerceRetentionJobs.java",
         "order-service/src/main/resources/db/migration/V27__commerce_retention_assessment.sql",
-        "docs/A43_RETENCJA_DANYCH_HANDLOWYCH.md",
+        "docs/compliance/A43_RETENCJA_DANYCH_HANDLOWYCH.md",
         "order-service/src/main/java/org/demo/orderservice/privacy/CommerceRetentionInvalidationController.java",
         "platform-security/src/main/java/org/demo/platformsecurity/privacy/CommerceRetentionInvalidationClient.java",
         "scripts/backup/privacy-restore.py",
@@ -484,7 +484,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Minimalna blokada dawnego ID, nie anonimowa. Brak automatycznego TTL do decyzji A43.40; nie kasowaÄ‡ przed zabezpieczeniem replay/restore. Bariera nie oznacza usuniÄ™cia danych. docs/A43_PROTOKOL_USUWANIA_KONTA.md"
+          "limitation": "Minimalna blokada dawnego ID, nie anonimowa. Brak automatycznego TTL do decyzji A43.40; nie kasowaÄ‡ przed zabezpieczeniem replay/restore. Bariera nie oznacza usuniÄ™cia danych. docs/compliance/A43_PROTOKOL_USUWANIA_KONTA.md"
         },
         {
           "name": "commerce_privacy_locks",
@@ -498,7 +498,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Minimalna blokada/protokół wznowienia/deduplikacja; pseudonimowe, nie anonimowe. Bez automatycznego TTL do A43.40; restore wymaga ponownego zastosowania barier A43.37. docs/A43_FINANSE_I_ZDARZENIA.md"
+          "limitation": "Minimalna blokada/protokół wznowienia/deduplikacja; pseudonimowe, nie anonimowe. Bez automatycznego TTL do A43.40; restore wymaga ponownego zastosowania barier A43.37. docs/compliance/A43_FINANSE_I_ZDARZENIA.md"
         },
         {
           "name": "commerce_retention_change_outbox",
@@ -512,7 +512,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Pseudonymous binding/invalidation/lease metadata without automatic TTL. Capture does not prove reconciliation; unresolved links need review. Coordinator, automatic publisher and positive proofs pending. docs/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
+          "limitation": "Pseudonymous binding/invalidation/lease metadata without automatic TTL. Capture does not prove reconciliation; unresolved links need review. Coordinator, automatic publisher and positive proofs pending. docs/compliance/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
         },
         {
           "name": "commerce_retention_fence_tokens",
@@ -540,7 +540,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Immutable source repair receipt; no current authority, automatic TTL or release. Source restore quarantine blocks restoration and replay. docs/A43_ATOMOWE_ODTWARZANIE_BLOKAD_ZRODLA_146.md"
+          "limitation": "Immutable source repair receipt; no current authority, automatic TTL or release. Source restore quarantine blocks restoration and replay. docs/compliance/A43_ATOMOWE_ODTWARZANIE_BLOKAD_ZRODLA_146.md"
         },
         {
           "name": "commerce_retention_source_holds",
@@ -554,7 +554,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Append-only known source blockers; SQL revision and invalidation, no complete inventory, positive clearance, release or automatic TTL. Stable-ID ownership review; retained under restore quarantine. docs/A43_TRWALE_BLOKADY_WSZYSTKICH_ZRODEL_138.md"
+          "limitation": "Append-only known source blockers; SQL revision and invalidation, no complete inventory, positive clearance, release or automatic TTL. Stable-ID ownership review; retained under restore quarantine. docs/compliance/A43_TRWALE_BLOKADY_WSZYSTKICH_ZRODEL_138.md"
         },
         {
           "name": "commerce_retention_source_state",
@@ -568,7 +568,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Pseudonymous binding/invalidation/lease metadata without automatic TTL. Capture does not prove reconciliation; unresolved links need review. Coordinator, automatic publisher and positive proofs pending. docs/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
+          "limitation": "Pseudonymous binding/invalidation/lease metadata without automatic TTL. Capture does not prove reconciliation; unresolved links need review. Coordinator, automatic publisher and positive proofs pending. docs/compliance/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
         },
         {
           "name": "event_identity_aliases",
@@ -582,7 +582,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Minimalna blokada/protokół wznowienia/deduplikacja; pseudonimowe, nie anonimowe. Bez automatycznego TTL do A43.40; restore wymaga ponownego zastosowania barier A43.37. docs/A43_FINANSE_I_ZDARZENIA.md"
+          "limitation": "Minimalna blokada/protokół wznowienia/deduplikacja; pseudonimowe, nie anonimowe. Bez automatycznego TTL do A43.40; restore wymaga ponownego zastosowania barier A43.37. docs/compliance/A43_FINANSE_I_ZDARZENIA.md"
         },
         {
           "name": "event_inbox",
@@ -596,7 +596,7 @@
             "A43.30",
             "A43.36"
           ],
-          "limitation": "Observe; tylko diagnostyka REJECTED, ID/hash i ACCEPTED pozostajÄ…. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/A43_FINANSE_I_ZDARZENIA.md",
+          "limitation": "Observe; tylko diagnostyka REJECTED, ID/hash i ACCEPTED pozostajÄ…. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/compliance/A43_FINANSE_I_ZDARZENIA.md",
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design"
         },
@@ -613,7 +613,7 @@
             "A43.30",
             "A43.36"
           ],
-          "limitation": "Brak automatycznego usuwania; wymagany plan zaleĹĽnoĹ›ci i decyzja wĹ‚aĹ›ciciela danych. A43.25: wĹ‚asnoĹ›Ä‡ przez Order, nawet przy pustym/niespĂłjnym lokalnym customer_id; nagĹ‚Ăłwek i ograniczone strony, dane nabywcy/powĂłd korekty jak zapisano bez semantycznej redakcji. Kwoty legacy/cumulative nieprzeliczane. JSON wyklucza idempotency_key i surowy ledger_version; istniejÄ…cy PDF zachowuje swojÄ… prezentacjÄ™ dokumentu. Brak wspĂłlnej migawki i zmiany danych; usuwanie/retencja nadal otwarte. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/A43_FINANSE_I_ZDARZENIA.md",
+          "limitation": "Brak automatycznego usuwania; wymagany plan zaleĹĽnoĹ›ci i decyzja wĹ‚aĹ›ciciela danych. A43.25: wĹ‚asnoĹ›Ä‡ przez Order, nawet przy pustym/niespĂłjnym lokalnym customer_id; nagĹ‚Ăłwek i ograniczone strony, dane nabywcy/powĂłd korekty jak zapisano bez semantycznej redakcji. Kwoty legacy/cumulative nieprzeliczane. JSON wyklucza idempotency_key i surowy ledger_version; istniejÄ…cy PDF zachowuje swojÄ… prezentacjÄ™ dokumentu. Brak wspĂłlnej migawki i zmiany danych; usuwanie/retencja nadal otwarte. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/compliance/A43_FINANSE_I_ZDARZENIA.md",
           "export": "partial-safe-projection",
           "erase": "pending-fence-design"
         },
@@ -630,7 +630,7 @@
             "A43.30",
             "A43.36"
           ],
-          "limitation": "Brak automatycznego usuwania; wymagany plan zaleĹĽnoĹ›ci i decyzja wĹ‚aĹ›ciciela danych. A43.25: wĹ‚asnoĹ›Ä‡ przez Order, nawet przy pustym/niespĂłjnym lokalnym customer_id; nagĹ‚Ăłwek i ograniczone strony, dane nabywcy/powĂłd korekty jak zapisano bez semantycznej redakcji. Kwoty legacy/cumulative nieprzeliczane. JSON wyklucza idempotency_key i surowy ledger_version; istniejÄ…cy PDF zachowuje swojÄ… prezentacjÄ™ dokumentu. Brak wspĂłlnej migawki i zmiany danych; usuwanie/retencja nadal otwarte. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/A43_FINANSE_I_ZDARZENIA.md",
+          "limitation": "Brak automatycznego usuwania; wymagany plan zaleĹĽnoĹ›ci i decyzja wĹ‚aĹ›ciciela danych. A43.25: wĹ‚asnoĹ›Ä‡ przez Order, nawet przy pustym/niespĂłjnym lokalnym customer_id; nagĹ‚Ăłwek i ograniczone strony, dane nabywcy/powĂłd korekty jak zapisano bez semantycznej redakcji. Kwoty legacy/cumulative nieprzeliczane. JSON wyklucza idempotency_key i surowy ledger_version; istniejÄ…cy PDF zachowuje swojÄ… prezentacjÄ™ dokumentu. Brak wspĂłlnej migawki i zmiany danych; usuwanie/retencja nadal otwarte. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/compliance/A43_FINANSE_I_ZDARZENIA.md",
           "export": "partial-safe-projection",
           "erase": "pending-fence-design"
         },
@@ -647,7 +647,7 @@
             "A43.30",
             "A43.36"
           ],
-          "limitation": "Observe; usuwany wyĹ‚Ä…cznie JSON opublikowanych zdarzeĹ„, trwaĹ‚y identyfikator zostaje. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/A43_FINANSE_I_ZDARZENIA.md",
+          "limitation": "Observe; usuwany wyĹ‚Ä…cznie JSON opublikowanych zdarzeĹ„, trwaĹ‚y identyfikator zostaje. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/compliance/A43_FINANSE_I_ZDARZENIA.md",
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design"
         },
@@ -662,7 +662,7 @@
             "A43.30",
             "A43.36"
           ],
-          "limitation": "Brak automatycznego usuwania; wymagany plan zaleĹĽnoĹ›ci i decyzja wĹ‚aĹ›ciciela danych. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/A43_FINANSE_I_ZDARZENIA.md",
+          "limitation": "Brak automatycznego usuwania; wymagany plan zaleĹĽnoĹ›ci i decyzja wĹ‚aĹ›ciciela danych. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/compliance/A43_FINANSE_I_ZDARZENIA.md",
           "export": "not-account-scoped",
           "erase": "not-account-scoped"
         },
@@ -679,7 +679,7 @@
             "A43.30",
             "A43.36"
           ],
-          "limitation": "Brak automatycznego usuwania; wymagany plan zaleĹĽnoĹ›ci i decyzja wĹ‚aĹ›ciciela danych. A43.25: wĹ‚asnoĹ›Ä‡ przez Order, nawet przy pustym/niespĂłjnym lokalnym customer_id; nagĹ‚Ăłwek i ograniczone strony, dane nabywcy/powĂłd korekty jak zapisano bez semantycznej redakcji. Kwoty legacy/cumulative nieprzeliczane. JSON wyklucza idempotency_key i surowy ledger_version; istniejÄ…cy PDF zachowuje swojÄ… prezentacjÄ™ dokumentu. Brak wspĂłlnej migawki i zmiany danych; usuwanie/retencja nadal otwarte. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/A43_FINANSE_I_ZDARZENIA.md",
+          "limitation": "Brak automatycznego usuwania; wymagany plan zaleĹĽnoĹ›ci i decyzja wĹ‚aĹ›ciciela danych. A43.25: wĹ‚asnoĹ›Ä‡ przez Order, nawet przy pustym/niespĂłjnym lokalnym customer_id; nagĹ‚Ăłwek i ograniczone strony, dane nabywcy/powĂłd korekty jak zapisano bez semantycznej redakcji. Kwoty legacy/cumulative nieprzeliczane. JSON wyklucza idempotency_key i surowy ledger_version; istniejÄ…cy PDF zachowuje swojÄ… prezentacjÄ™ dokumentu. Brak wspĂłlnej migawki i zmiany danych; usuwanie/retencja nadal otwarte. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/compliance/A43_FINANSE_I_ZDARZENIA.md",
           "export": "partial-safe-projection",
           "erase": "pending-fence-design"
         }
@@ -701,7 +701,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Minimalna blokada dawnego ID, nie anonimowa. Brak automatycznego TTL do decyzji A43.40; nie kasowaÄ‡ przed zabezpieczeniem replay/restore. Bariera nie oznacza usuniÄ™cia danych. docs/A43_PROTOKOL_USUWANIA_KONTA.md"
+          "limitation": "Minimalna blokada dawnego ID, nie anonimowa. Brak automatycznego TTL do decyzji A43.40; nie kasowaÄ‡ przed zabezpieczeniem replay/restore. Bariera nie oznacza usuniÄ™cia danych. docs/compliance/A43_PROTOKOL_USUWANIA_KONTA.md"
         },
         {
           "name": "chat_entries",
@@ -762,7 +762,7 @@
           ],
           "export": "partial-safe-projection",
           "erase": "pending-reviewed-plan",
-          "limitation": "MANUAL_REVIEW bez kasowania treści i powiadomień. Odczyt statusu po aktualnym tokenie rozmowy; procedura A43.39, retencja A43.40. docs/A43_USUWANIE_PROFILU_I_TRESCI.md"
+          "limitation": "MANUAL_REVIEW bez kasowania treści i powiadomień. Odczyt statusu po aktualnym tokenie rozmowy; procedura A43.39, retencja A43.40. docs/compliance/A43_USUWANIE_PROFILU_I_TRESCI.md"
         }
       ]
     },
@@ -784,7 +784,7 @@
           ],
           "export": "partial-safe-projection",
           "erase": "pending-reviewed-plan",
-          "limitation": "Tymczasowy wynik dostÄ™pny 1h od utworzenia. Tylko bezpieczny postÄ™p, manifest i zweryfikowane projekcje. UUID ĹĽÄ…daĹ„/lease sÄ… wewnÄ™trzne. Anulowanie/wygasanie odcina odczyt; ograniczone usuwanie kopii jest asynchroniczne. Bez JWT. Procedury backupĂłw pozostajÄ… otwarte. A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/A43_USUWANIE_DANYCH_ZAMOWIEN.md A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/A43_FINANSE_I_ZDARZENIA.md"
+          "limitation": "Tymczasowy wynik dostÄ™pny 1h od utworzenia. Tylko bezpieczny postÄ™p, manifest i zweryfikowane projekcje. UUID ĹĽÄ…daĹ„/lease sÄ… wewnÄ™trzne. Anulowanie/wygasanie odcina odczyt; ograniczone usuwanie kopii jest asynchroniczne. Bez JWT. Procedury backupĂłw pozostajÄ… otwarte. A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/compliance/A43_USUWANIE_DANYCH_ZAMOWIEN.md A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/compliance/A43_FINANSE_I_ZDARZENIA.md"
         },
         {
           "name": "account_export_jobs",
@@ -800,7 +800,7 @@
           ],
           "export": "partial-safe-projection",
           "erase": "pending-reviewed-plan",
-          "limitation": "Tymczasowy wynik dostÄ™pny 1h od utworzenia. Tylko bezpieczny postÄ™p, manifest i zweryfikowane projekcje. UUID ĹĽÄ…daĹ„/lease sÄ… wewnÄ™trzne. Anulowanie/wygasanie odcina odczyt; ograniczone usuwanie kopii jest asynchroniczne. Bez JWT. Procedury backupĂłw pozostajÄ… otwarte. A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/A43_USUWANIE_DANYCH_ZAMOWIEN.md A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/A43_FINANSE_I_ZDARZENIA.md"
+          "limitation": "Tymczasowy wynik dostÄ™pny 1h od utworzenia. Tylko bezpieczny postÄ™p, manifest i zweryfikowane projekcje. UUID ĹĽÄ…daĹ„/lease sÄ… wewnÄ™trzne. Anulowanie/wygasanie odcina odczyt; ograniczone usuwanie kopii jest asynchroniczne. Bez JWT. Procedury backupĂłw pozostajÄ… otwarte. A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/compliance/A43_USUWANIE_DANYCH_ZAMOWIEN.md A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/compliance/A43_FINANSE_I_ZDARZENIA.md"
         },
         {
           "name": "account_export_tasks",
@@ -816,7 +816,7 @@
           ],
           "export": "partial-safe-projection",
           "erase": "pending-reviewed-plan",
-          "limitation": "Tymczasowy wynik dostÄ™pny 1h od utworzenia. Tylko bezpieczny postÄ™p, manifest i zweryfikowane projekcje. UUID ĹĽÄ…daĹ„/lease sÄ… wewnÄ™trzne. Anulowanie/wygasanie odcina odczyt; ograniczone usuwanie kopii jest asynchroniczne. Bez JWT. Procedury backupĂłw pozostajÄ… otwarte. A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/A43_USUWANIE_DANYCH_ZAMOWIEN.md A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/A43_FINANSE_I_ZDARZENIA.md"
+          "limitation": "Tymczasowy wynik dostÄ™pny 1h od utworzenia. Tylko bezpieczny postÄ™p, manifest i zweryfikowane projekcje. UUID ĹĽÄ…daĹ„/lease sÄ… wewnÄ™trzne. Anulowanie/wygasanie odcina odczyt; ograniczone usuwanie kopii jest asynchroniczne. Bez JWT. Procedury backupĂłw pozostajÄ… otwarte. A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/compliance/A43_USUWANIE_DANYCH_ZAMOWIEN.md A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/compliance/A43_FINANSE_I_ZDARZENIA.md"
         },
         {
           "name": "account_privacy_fences",
@@ -830,7 +830,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Minimalna blokada dawnego ID, nie anonimowa. Brak automatycznego TTL do decyzji A43.40; nie kasowaÄ‡ przed zabezpieczeniem replay/restore. Bariera nie oznacza usuniÄ™cia danych. docs/A43_PROTOKOL_USUWANIA_KONTA.md"
+          "limitation": "Minimalna blokada dawnego ID, nie anonimowa. Brak automatycznego TTL do decyzji A43.40; nie kasowaÄ‡ przed zabezpieczeniem replay/restore. Bariera nie oznacza usuniÄ™cia danych. docs/compliance/A43_PROTOKOL_USUWANIA_KONTA.md"
         },
         {
           "name": "account_privacy_requests",
@@ -849,7 +849,7 @@
           ],
           "export": "partial-safe-projection",
           "erase": "pending-fence-design",
-          "limitation": "Bezpieczna projekcja statusu, bez hasĹ‚a, status hash, lease i kluczy. PodglÄ…d 10min; sekret statusu niedostÄ™pny po 7 dniach, hash czyszczony partiami. Potwierdzony rejestr bez automatycznego TTL do A43.40; dane domenowe nadal oczekujÄ… adapterĂłw. docs/A43_PROTOKOL_USUWANIA_KONTA.md A43.34: adapter zgodnie z decyzjami użytkownika, pod osobną aktywacją; zakres i pozostawione kopie: docs/A43_USUWANIE_PROFILU_I_TRESCI.md A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/A43_USUWANIE_DANYCH_ZAMOWIEN.md A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/A43_FINANSE_I_ZDARZENIA.md A43.37: podpisane potwierdzenie minimalnej kapsuły, bez tokenów/kontaktu; retencja rejestru otwarta, brak automatycznego zwalniania kwarantanny. docs/A43_BACKUPY_I_REJESTR_USUNIEC.md"
+          "limitation": "Bezpieczna projekcja statusu, bez hasĹ‚a, status hash, lease i kluczy. PodglÄ…d 10min; sekret statusu niedostÄ™pny po 7 dniach, hash czyszczony partiami. Potwierdzony rejestr bez automatycznego TTL do A43.40; dane domenowe nadal oczekujÄ… adapterĂłw. docs/compliance/A43_PROTOKOL_USUWANIA_KONTA.md A43.34: adapter zgodnie z decyzjami użytkownika, pod osobną aktywacją; zakres i pozostawione kopie: docs/compliance/A43_USUWANIE_PROFILU_I_TRESCI.md A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/compliance/A43_USUWANIE_DANYCH_ZAMOWIEN.md A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/compliance/A43_FINANSE_I_ZDARZENIA.md A43.37: podpisane potwierdzenie minimalnej kapsuły, bez tokenów/kontaktu; retencja rejestru otwarta, brak automatycznego zwalniania kwarantanny. docs/compliance/A43_BACKUPY_I_REJESTR_USUNIEC.md"
         },
         {
           "name": "account_privacy_services",
@@ -866,7 +866,7 @@
           ],
           "export": "partial-safe-projection",
           "erase": "pending-fence-design",
-          "limitation": "Bezpieczna projekcja statusu, bez hasĹ‚a, status hash, lease i kluczy. PodglÄ…d 10min; sekret statusu niedostÄ™pny po 7 dniach, hash czyszczony partiami. Potwierdzony rejestr bez automatycznego TTL do A43.40; dane domenowe nadal oczekujÄ… adapterĂłw. docs/A43_PROTOKOL_USUWANIA_KONTA.md A43.34: adapter zgodnie z decyzjami użytkownika, pod osobną aktywacją; zakres i pozostawione kopie: docs/A43_USUWANIE_PROFILU_I_TRESCI.md A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/A43_USUWANIE_DANYCH_ZAMOWIEN.md A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/A43_FINANSE_I_ZDARZENIA.md"
+          "limitation": "Bezpieczna projekcja statusu, bez hasĹ‚a, status hash, lease i kluczy. PodglÄ…d 10min; sekret statusu niedostÄ™pny po 7 dniach, hash czyszczony partiami. Potwierdzony rejestr bez automatycznego TTL do A43.40; dane domenowe nadal oczekujÄ… adapterĂłw. docs/compliance/A43_PROTOKOL_USUWANIA_KONTA.md A43.34: adapter zgodnie z decyzjami użytkownika, pod osobną aktywacją; zakres i pozostawione kopie: docs/compliance/A43_USUWANIE_PROFILU_I_TRESCI.md A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/compliance/A43_USUWANIE_DANYCH_ZAMOWIEN.md A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/compliance/A43_FINANSE_I_ZDARZENIA.md"
         },
         {
           "name": "audit_events",
@@ -882,7 +882,7 @@
             "A43.35",
             "A43.36"
           ],
-          "limitation": "A43.29: aktywny podmiot principal weryfikowany w kaĹĽdym SQL. Audyt tylko jawny subject_customer_id albo Ĺ›cisĹ‚y legacy refresh ID/typ/resource/outcome; bez dopasowania e-maila. Daty/stany MFA i kodĂłw, niesekretny export_id WebAuthn, strony 1â€“50. Sekrety/klucze/credential_id/attestation/liczniki wyĹ‚Ä…czone. Swobodne metadata, IP/User-Agent, etykiety i niepowiÄ…zana historia przez konkretnÄ… procedurÄ™ rÄ™cznej oceny i redakcji; actor nie trafia do pliku. Brak zmian uwierzytelniania/retencji i wspĂłlnej migawki; usuniÄ™cie/kopie nadal otwarte. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/A43_USUWANIE_DANYCH_ZAMOWIEN.md A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/A43_FINANSE_I_ZDARZENIA.md",
+          "limitation": "A43.29: aktywny podmiot principal weryfikowany w kaĹĽdym SQL. Audyt tylko jawny subject_customer_id albo Ĺ›cisĹ‚y legacy refresh ID/typ/resource/outcome; bez dopasowania e-maila. Daty/stany MFA i kodĂłw, niesekretny export_id WebAuthn, strony 1â€“50. Sekrety/klucze/credential_id/attestation/liczniki wyĹ‚Ä…czone. Swobodne metadata, IP/User-Agent, etykiety i niepowiÄ…zana historia przez konkretnÄ… procedurÄ™ rÄ™cznej oceny i redakcji; actor nie trafia do pliku. Brak zmian uwierzytelniania/retencji i wspĂłlnej migawki; usuniÄ™cie/kopie nadal otwarte. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/compliance/A43_USUWANIE_DANYCH_ZAMOWIEN.md A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/compliance/A43_FINANSE_I_ZDARZENIA.md",
           "export": "partial-safe-projection",
           "erase": "pending-reviewed-plan"
         },
@@ -902,7 +902,7 @@
             "A43.35",
             "A43.36"
           ],
-          "limitation": "A43.29: aktywny podmiot principal weryfikowany w kaĹĽdym SQL. Audyt tylko jawny subject_customer_id albo Ĺ›cisĹ‚y legacy refresh ID/typ/resource/outcome; bez dopasowania e-maila. Daty/stany MFA i kodĂłw, niesekretny export_id WebAuthn, strony 1â€“50. Sekrety/klucze/credential_id/attestation/liczniki wyĹ‚Ä…czone. Swobodne metadata, IP/User-Agent, etykiety i niepowiÄ…zana historia przez konkretnÄ… procedurÄ™ rÄ™cznej oceny i redakcji; actor nie trafia do pliku. Brak zmian uwierzytelniania/retencji i wspĂłlnej migawki; usuniÄ™cie/kopie nadal otwarte. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.34: adapter zgodnie z decyzjami użytkownika, pod osobną aktywacją; zakres i pozostawione kopie: docs/A43_USUWANIE_PROFILU_I_TRESCI.md A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/A43_USUWANIE_DANYCH_ZAMOWIEN.md A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/A43_FINANSE_I_ZDARZENIA.md",
+          "limitation": "A43.29: aktywny podmiot principal weryfikowany w kaĹĽdym SQL. Audyt tylko jawny subject_customer_id albo Ĺ›cisĹ‚y legacy refresh ID/typ/resource/outcome; bez dopasowania e-maila. Daty/stany MFA i kodĂłw, niesekretny export_id WebAuthn, strony 1â€“50. Sekrety/klucze/credential_id/attestation/liczniki wyĹ‚Ä…czone. Swobodne metadata, IP/User-Agent, etykiety i niepowiÄ…zana historia przez konkretnÄ… procedurÄ™ rÄ™cznej oceny i redakcji; actor nie trafia do pliku. Brak zmian uwierzytelniania/retencji i wspĂłlnej migawki; usuniÄ™cie/kopie nadal otwarte. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.34: adapter zgodnie z decyzjami użytkownika, pod osobną aktywacją; zakres i pozostawione kopie: docs/compliance/A43_USUWANIE_PROFILU_I_TRESCI.md A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/compliance/A43_USUWANIE_DANYCH_ZAMOWIEN.md A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/compliance/A43_FINANSE_I_ZDARZENIA.md",
           "export": "partial-safe-projection",
           "erase": "pending-reviewed-plan"
         },
@@ -922,7 +922,7 @@
             "A43.35",
             "A43.36"
           ],
-          "limitation": "A43.29: aktywny podmiot principal weryfikowany w kaĹĽdym SQL. Audyt tylko jawny subject_customer_id albo Ĺ›cisĹ‚y legacy refresh ID/typ/resource/outcome; bez dopasowania e-maila. Daty/stany MFA i kodĂłw, niesekretny export_id WebAuthn, strony 1â€“50. Sekrety/klucze/credential_id/attestation/liczniki wyĹ‚Ä…czone. Swobodne metadata, IP/User-Agent, etykiety i niepowiÄ…zana historia przez konkretnÄ… procedurÄ™ rÄ™cznej oceny i redakcji; actor nie trafia do pliku. Brak zmian uwierzytelniania/retencji i wspĂłlnej migawki; usuniÄ™cie/kopie nadal otwarte. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.34: adapter zgodnie z decyzjami użytkownika, pod osobną aktywacją; zakres i pozostawione kopie: docs/A43_USUWANIE_PROFILU_I_TRESCI.md A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/A43_USUWANIE_DANYCH_ZAMOWIEN.md A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/A43_FINANSE_I_ZDARZENIA.md",
+          "limitation": "A43.29: aktywny podmiot principal weryfikowany w kaĹĽdym SQL. Audyt tylko jawny subject_customer_id albo Ĺ›cisĹ‚y legacy refresh ID/typ/resource/outcome; bez dopasowania e-maila. Daty/stany MFA i kodĂłw, niesekretny export_id WebAuthn, strony 1â€“50. Sekrety/klucze/credential_id/attestation/liczniki wyĹ‚Ä…czone. Swobodne metadata, IP/User-Agent, etykiety i niepowiÄ…zana historia przez konkretnÄ… procedurÄ™ rÄ™cznej oceny i redakcji; actor nie trafia do pliku. Brak zmian uwierzytelniania/retencji i wspĂłlnej migawki; usuniÄ™cie/kopie nadal otwarte. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.34: adapter zgodnie z decyzjami użytkownika, pod osobną aktywacją; zakres i pozostawione kopie: docs/compliance/A43_USUWANIE_PROFILU_I_TRESCI.md A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/compliance/A43_USUWANIE_DANYCH_ZAMOWIEN.md A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/compliance/A43_FINANSE_I_ZDARZENIA.md",
           "export": "partial-safe-projection",
           "erase": "pending-reviewed-plan"
         },
@@ -941,7 +941,7 @@
             "A43.35",
             "A43.36"
           ],
-          "limitation": "Automatyczne czyszczenie wybranych znacznikĂłw weryfikacji; eksport musi wykluczyÄ‡ credential fields, usuniÄ™cie konta pozostaje otwarte. A43.16: pobieranie jawnej projekcji profilu wĹ‚aĹ›ciciela; hasĹ‚a/hashe i techniczne znaczniki weryfikacji wykluczone. PeĹ‚ny eksport pozostaĹ‚ych danych i usuniÄ™cie nadal otwarte. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.34: adapter zgodnie z decyzjami użytkownika, pod osobną aktywacją; zakres i pozostawione kopie: docs/A43_USUWANIE_PROFILU_I_TRESCI.md A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/A43_USUWANIE_DANYCH_ZAMOWIEN.md A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/A43_FINANSE_I_ZDARZENIA.md",
+          "limitation": "Automatyczne czyszczenie wybranych znacznikĂłw weryfikacji; eksport musi wykluczyÄ‡ credential fields, usuniÄ™cie konta pozostaje otwarte. A43.16: pobieranie jawnej projekcji profilu wĹ‚aĹ›ciciela; hasĹ‚a/hashe i techniczne znaczniki weryfikacji wykluczone. PeĹ‚ny eksport pozostaĹ‚ych danych i usuniÄ™cie nadal otwarte. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.34: adapter zgodnie z decyzjami użytkownika, pod osobną aktywacją; zakres i pozostawione kopie: docs/compliance/A43_USUWANIE_PROFILU_I_TRESCI.md A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/compliance/A43_USUWANIE_DANYCH_ZAMOWIEN.md A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/compliance/A43_FINANSE_I_ZDARZENIA.md",
           "export": "partial-safe-projection",
           "erase": "pending-reviewed-plan"
         },
@@ -959,7 +959,7 @@
             "A43.35",
             "A43.36"
           ],
-          "limitation": "Retencja wyĹ‚Ä…cznie kwalifikujÄ…cych siÄ™ zamkniÄ™tych/uĹĽytych/wygasĹ‚ych danych; aktywne sekrety pozostajÄ…. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.34: adapter zgodnie z decyzjami użytkownika, pod osobną aktywacją; zakres i pozostawione kopie: docs/A43_USUWANIE_PROFILU_I_TRESCI.md A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/A43_USUWANIE_DANYCH_ZAMOWIEN.md A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/A43_FINANSE_I_ZDARZENIA.md",
+          "limitation": "Retencja wyĹ‚Ä…cznie kwalifikujÄ…cych siÄ™ zamkniÄ™tych/uĹĽytych/wygasĹ‚ych danych; aktywne sekrety pozostajÄ…. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.34: adapter zgodnie z decyzjami użytkownika, pod osobną aktywacją; zakres i pozostawione kopie: docs/compliance/A43_USUWANIE_PROFILU_I_TRESCI.md A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/compliance/A43_USUWANIE_DANYCH_ZAMOWIEN.md A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/compliance/A43_FINANSE_I_ZDARZENIA.md",
           "export": "credential-excluded",
           "erase": "pending-reviewed-plan"
         },
@@ -977,7 +977,7 @@
             "A43.35",
             "A43.36"
           ],
-          "limitation": "Retencja wyĹ‚Ä…cznie kwalifikujÄ…cych siÄ™ zamkniÄ™tych/uĹĽytych/wygasĹ‚ych danych; aktywne sekrety pozostajÄ…. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.34: adapter zgodnie z decyzjami użytkownika, pod osobną aktywacją; zakres i pozostawione kopie: docs/A43_USUWANIE_PROFILU_I_TRESCI.md A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/A43_USUWANIE_DANYCH_ZAMOWIEN.md A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/A43_FINANSE_I_ZDARZENIA.md",
+          "limitation": "Retencja wyĹ‚Ä…cznie kwalifikujÄ…cych siÄ™ zamkniÄ™tych/uĹĽytych/wygasĹ‚ych danych; aktywne sekrety pozostajÄ…. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.34: adapter zgodnie z decyzjami użytkownika, pod osobną aktywacją; zakres i pozostawione kopie: docs/compliance/A43_USUWANIE_PROFILU_I_TRESCI.md A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/compliance/A43_USUWANIE_DANYCH_ZAMOWIEN.md A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/compliance/A43_FINANSE_I_ZDARZENIA.md",
           "export": "credential-excluded",
           "erase": "pending-reviewed-plan"
         },
@@ -996,7 +996,7 @@
             "A43.35",
             "A43.36"
           ],
-          "limitation": "A43.29: aktywny podmiot principal weryfikowany w kaĹĽdym SQL. Audyt tylko jawny subject_customer_id albo Ĺ›cisĹ‚y legacy refresh ID/typ/resource/outcome; bez dopasowania e-maila. Daty/stany MFA i kodĂłw, niesekretny export_id WebAuthn, strony 1â€“50. Sekrety/klucze/credential_id/attestation/liczniki wyĹ‚Ä…czone. Swobodne metadata, IP/User-Agent, etykiety i niepowiÄ…zana historia przez konkretnÄ… procedurÄ™ rÄ™cznej oceny i redakcji; actor nie trafia do pliku. Brak zmian uwierzytelniania/retencji i wspĂłlnej migawki; usuniÄ™cie/kopie nadal otwarte. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.34: adapter zgodnie z decyzjami użytkownika, pod osobną aktywacją; zakres i pozostawione kopie: docs/A43_USUWANIE_PROFILU_I_TRESCI.md A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/A43_USUWANIE_DANYCH_ZAMOWIEN.md A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/A43_FINANSE_I_ZDARZENIA.md",
+          "limitation": "A43.29: aktywny podmiot principal weryfikowany w kaĹĽdym SQL. Audyt tylko jawny subject_customer_id albo Ĺ›cisĹ‚y legacy refresh ID/typ/resource/outcome; bez dopasowania e-maila. Daty/stany MFA i kodĂłw, niesekretny export_id WebAuthn, strony 1â€“50. Sekrety/klucze/credential_id/attestation/liczniki wyĹ‚Ä…czone. Swobodne metadata, IP/User-Agent, etykiety i niepowiÄ…zana historia przez konkretnÄ… procedurÄ™ rÄ™cznej oceny i redakcji; actor nie trafia do pliku. Brak zmian uwierzytelniania/retencji i wspĂłlnej migawki; usuniÄ™cie/kopie nadal otwarte. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.34: adapter zgodnie z decyzjami użytkownika, pod osobną aktywacją; zakres i pozostawione kopie: docs/compliance/A43_USUWANIE_PROFILU_I_TRESCI.md A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/compliance/A43_USUWANIE_DANYCH_ZAMOWIEN.md A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/compliance/A43_FINANSE_I_ZDARZENIA.md",
           "export": "partial-safe-projection",
           "erase": "pending-reviewed-plan"
         },
@@ -1010,7 +1010,7 @@
           "mechanisms": [
             "A43.37"
           ],
-          "limitation": "Zmiana epoki wyłącznie po odtworzeniu; stare sesje nieważne, brak automatycznej publikacji środowiska. docs/A43_BACKUPY_I_REJESTR_USUNIEC.md",
+          "limitation": "Zmiana epoki wyłącznie po odtworzeniu; stare sesje nieważne, brak automatycznej publikacji środowiska. docs/compliance/A43_BACKUPY_I_REJESTR_USUNIEC.md",
           "export": "not-account-scoped",
           "erase": "not-account-scoped"
         }
@@ -1032,7 +1032,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Minimalna blokada dawnego ID, nie anonimowa. Brak automatycznego TTL do decyzji A43.40; nie kasowaÄ‡ przed zabezpieczeniem replay/restore. Bariera nie oznacza usuniÄ™cia danych. docs/A43_PROTOKOL_USUWANIA_KONTA.md"
+          "limitation": "Minimalna blokada dawnego ID, nie anonimowa. Brak automatycznego TTL do decyzji A43.40; nie kasowaÄ‡ przed zabezpieczeniem replay/restore. Bariera nie oznacza usuniÄ™cia danych. docs/compliance/A43_PROTOKOL_USUWANIA_KONTA.md"
         },
         {
           "name": "commerce_privacy_locks",
@@ -1046,7 +1046,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Trwała blokada biznesowych zapisów i odtworzenia PII; pseudonimowa, brak automatycznego TTL do A43.40. docs/A43_USUWANIE_DANYCH_ZAMOWIEN.md"
+          "limitation": "Trwała blokada biznesowych zapisów i odtworzenia PII; pseudonimowa, brak automatycznego TTL do A43.40. docs/compliance/A43_USUWANIE_DANYCH_ZAMOWIEN.md"
         },
         {
           "name": "commerce_retention_change_outbox",
@@ -1060,7 +1060,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Pseudonymous source binding/invalidation/lease metadata with no automatic TTL. Transactional capture only; coordinator, automatic publishing and positive proof adapters pending. docs/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
+          "limitation": "Pseudonymous source binding/invalidation/lease metadata with no automatic TTL. Transactional capture only; coordinator, automatic publishing and positive proof adapters pending. docs/compliance/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
         },
         {
           "name": "commerce_retention_fence_tokens",
@@ -1088,7 +1088,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Immutable source repair receipt; no current authority, automatic TTL or release. Source restore quarantine blocks restoration and replay. docs/A43_ATOMOWE_ODTWARZANIE_BLOKAD_ZRODLA_146.md"
+          "limitation": "Immutable source repair receipt; no current authority, automatic TTL or release. Source restore quarantine blocks restoration and replay. docs/compliance/A43_ATOMOWE_ODTWARZANIE_BLOKAD_ZRODLA_146.md"
         },
         {
           "name": "commerce_retention_source_holds",
@@ -1102,7 +1102,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Append-only known source blockers; SQL revision and invalidation, no complete inventory, positive clearance, release or automatic TTL. Stable-ID ownership review; retained under restore quarantine. docs/A43_TRWALE_BLOKADY_WSZYSTKICH_ZRODEL_138.md"
+          "limitation": "Append-only known source blockers; SQL revision and invalidation, no complete inventory, positive clearance, release or automatic TTL. Stable-ID ownership review; retained under restore quarantine. docs/compliance/A43_TRWALE_BLOKADY_WSZYSTKICH_ZRODEL_138.md"
         },
         {
           "name": "commerce_retention_source_state",
@@ -1116,7 +1116,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Pseudonymous source binding/invalidation/lease metadata with no automatic TTL. Transactional capture only; coordinator, automatic publishing and positive proof adapters pending. docs/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
+          "limitation": "Pseudonymous source binding/invalidation/lease metadata with no automatic TTL. Transactional capture only; coordinator, automatic publishing and positive proof adapters pending. docs/compliance/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
         },
         {
           "name": "delivery_methods",
@@ -1129,7 +1129,7 @@
             "A43.30",
             "A43.35"
           ],
-          "limitation": "Brak automatycznego usuwania; wymagany plan zaleĹĽnoĹ›ci i decyzja wĹ‚aĹ›ciciela danych. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/A43_USUWANIE_DANYCH_ZAMOWIEN.md",
+          "limitation": "Brak automatycznego usuwania; wymagany plan zaleĹĽnoĹ›ci i decyzja wĹ‚aĹ›ciciela danych. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/compliance/A43_USUWANIE_DANYCH_ZAMOWIEN.md",
           "export": "not-account-scoped",
           "erase": "not-account-scoped"
         },
@@ -1144,7 +1144,7 @@
             "A43.30",
             "A43.35"
           ],
-          "limitation": "Brak automatycznego usuwania; wymagany plan zaleĹĽnoĹ›ci i decyzja wĹ‚aĹ›ciciela danych. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/A43_USUWANIE_DANYCH_ZAMOWIEN.md",
+          "limitation": "Brak automatycznego usuwania; wymagany plan zaleĹĽnoĹ›ci i decyzja wĹ‚aĹ›ciciela danych. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/compliance/A43_USUWANIE_DANYCH_ZAMOWIEN.md",
           "export": "not-account-scoped",
           "erase": "not-account-scoped"
         },
@@ -1161,7 +1161,7 @@
             "A43.30",
             "A43.35"
           ],
-          "limitation": "A43.22: tylko klient bÄ™dÄ…cy wĹ‚aĹ›cicielem w Order, weryfikowany na kaĹĽde ĹĽÄ…danie. Brak fallbacku przy awarii autoryzacji; sekrety/lease/bĹ‚Ä™dy synchronizacji wykluczone. Zapisany stan bieĹĽÄ…cy, bez historii zmian i bez migawki miÄ™dzy usĹ‚ugami. Usuwanie wymaga osobnego planu zaleĹĽnoĹ›ci. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/A43_USUWANIE_DANYCH_ZAMOWIEN.md",
+          "limitation": "A43.22: tylko klient bÄ™dÄ…cy wĹ‚aĹ›cicielem w Order, weryfikowany na kaĹĽde ĹĽÄ…danie. Brak fallbacku przy awarii autoryzacji; sekrety/lease/bĹ‚Ä™dy synchronizacji wykluczone. Zapisany stan bieĹĽÄ…cy, bez historii zmian i bez migawki miÄ™dzy usĹ‚ugami. Usuwanie wymaga osobnego planu zaleĹĽnoĹ›ci. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/compliance/A43_USUWANIE_DANYCH_ZAMOWIEN.md",
           "export": "partial-safe-projection",
           "erase": "pending-fence-design"
         }
@@ -1183,7 +1183,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Minimalna blokada dawnego ID, nie anonimowa. Brak automatycznego TTL do decyzji A43.40; nie kasowaÄ‡ przed zabezpieczeniem replay/restore. Bariera nie oznacza usuniÄ™cia danych. docs/A43_PROTOKOL_USUWANIA_KONTA.md"
+          "limitation": "Minimalna blokada dawnego ID, nie anonimowa. Brak automatycznego TTL do decyzji A43.40; nie kasowaÄ‡ przed zabezpieczeniem replay/restore. Bariera nie oznacza usuniÄ™cia danych. docs/compliance/A43_PROTOKOL_USUWANIA_KONTA.md"
         },
         {
           "name": "commerce_privacy_locks",
@@ -1197,7 +1197,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Trwała blokada biznesowych zapisów i odtworzenia PII; pseudonimowa, brak automatycznego TTL do A43.40. docs/A43_USUWANIE_DANYCH_ZAMOWIEN.md"
+          "limitation": "Trwała blokada biznesowych zapisów i odtworzenia PII; pseudonimowa, brak automatycznego TTL do A43.40. docs/compliance/A43_USUWANIE_DANYCH_ZAMOWIEN.md"
         },
         {
           "name": "commerce_retention_change_outbox",
@@ -1211,7 +1211,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Pseudonymous source binding/invalidation/lease metadata with no automatic TTL. Transactional capture only; coordinator, automatic publishing and positive proof adapters pending. docs/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
+          "limitation": "Pseudonymous source binding/invalidation/lease metadata with no automatic TTL. Transactional capture only; coordinator, automatic publishing and positive proof adapters pending. docs/compliance/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
         },
         {
           "name": "commerce_retention_fence_tokens",
@@ -1239,7 +1239,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Immutable source repair receipt; no current authority, automatic TTL or release. Source restore quarantine blocks restoration and replay. docs/A43_ATOMOWE_ODTWARZANIE_BLOKAD_ZRODLA_146.md"
+          "limitation": "Immutable source repair receipt; no current authority, automatic TTL or release. Source restore quarantine blocks restoration and replay. docs/compliance/A43_ATOMOWE_ODTWARZANIE_BLOKAD_ZRODLA_146.md"
         },
         {
           "name": "commerce_retention_source_holds",
@@ -1253,7 +1253,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Append-only known source blockers; SQL revision and invalidation, no complete inventory, positive clearance, release or automatic TTL. Stable-ID ownership review; retained under restore quarantine. docs/A43_TRWALE_BLOKADY_WSZYSTKICH_ZRODEL_138.md"
+          "limitation": "Append-only known source blockers; SQL revision and invalidation, no complete inventory, positive clearance, release or automatic TTL. Stable-ID ownership review; retained under restore quarantine. docs/compliance/A43_TRWALE_BLOKADY_WSZYSTKICH_ZRODEL_138.md"
         },
         {
           "name": "commerce_retention_source_state",
@@ -1267,7 +1267,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Pseudonymous source binding/invalidation/lease metadata with no automatic TTL. Transactional capture only; coordinator, automatic publishing and positive proof adapters pending. docs/A43_RETENCJA_DANYCH_HANDLOWYCH.md Rewizja .8: lokalny zegar Inventory bez backfillu; wyłącznie obserwacja, odbiór w Order i globalne blokady niepodłączone."
+          "limitation": "Pseudonymous source binding/invalidation/lease metadata with no automatic TTL. Transactional capture only; coordinator, automatic publishing and positive proof adapters pending. docs/compliance/A43_RETENCJA_DANYCH_HANDLOWYCH.md Rewizja .8: lokalny zegar Inventory bez backfillu; wyłącznie obserwacja, odbiór w Order i globalne blokady niepodłączone."
         },
         {
           "name": "inventory_items",
@@ -1280,7 +1280,7 @@
             "A43.30",
             "A43.35"
           ],
-          "limitation": "Brak automatycznego usuwania; wymagany plan zaleĹĽnoĹ›ci i decyzja wĹ‚aĹ›ciciela danych. A43.28: jawnie poza eksportem rezerwacji konta â€” globalny katalog/stan/operacje/definicje promocji bez relacji wĹ‚aĹ›ciciela do pojedynczego zamĂłwienia. Nie udostÄ™pnia caĹ‚ej tabeli klientowi; istniejÄ…ce publiczne projekcje nie rozszerzajÄ… zakresu eksportu konta. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/A43_USUWANIE_DANYCH_ZAMOWIEN.md",
+          "limitation": "Brak automatycznego usuwania; wymagany plan zaleĹĽnoĹ›ci i decyzja wĹ‚aĹ›ciciela danych. A43.28: jawnie poza eksportem rezerwacji konta â€” globalny katalog/stan/operacje/definicje promocji bez relacji wĹ‚aĹ›ciciela do pojedynczego zamĂłwienia. Nie udostÄ™pnia caĹ‚ej tabeli klientowi; istniejÄ…ce publiczne projekcje nie rozszerzajÄ… zakresu eksportu konta. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/compliance/A43_USUWANIE_DANYCH_ZAMOWIEN.md",
           "export": "not-account-scoped",
           "erase": "not-account-scoped"
         },
@@ -1296,7 +1296,7 @@
             "A43.30",
             "A43.35"
           ],
-          "limitation": "A43.28: wĹ‚asnoĹ›Ä‡ potwierdzana w Order na kaĹĽdy nagĹ‚Ăłwek i stronÄ™, takĹĽe pustÄ…. Strony 1â€“50 po id, indeksowane, timeout SQL 2 s. Jawna projekcja zapisanej transakcji bez wersji i kluczy operacyjnych; brak globalnych danych/limitĂłw i dopasowania po e-mailu. Nie wykonuje cleanup/release/consume/reconcile ani zmian TTL, zapasu lub dowodĂłw jednokrotnego wykorzystania. Historia bez odtwarzania, bez wspĂłlnej migawki; usuniÄ™cie i kopie nadal otwarte. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/A43_USUWANIE_DANYCH_ZAMOWIEN.md",
+          "limitation": "A43.28: wĹ‚asnoĹ›Ä‡ potwierdzana w Order na kaĹĽdy nagĹ‚Ăłwek i stronÄ™, takĹĽe pustÄ…. Strony 1â€“50 po id, indeksowane, timeout SQL 2 s. Jawna projekcja zapisanej transakcji bez wersji i kluczy operacyjnych; brak globalnych danych/limitĂłw i dopasowania po e-mailu. Nie wykonuje cleanup/release/consume/reconcile ani zmian TTL, zapasu lub dowodĂłw jednokrotnego wykorzystania. Historia bez odtwarzania, bez wspĂłlnej migawki; usuniÄ™cie i kopie nadal otwarte. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/compliance/A43_USUWANIE_DANYCH_ZAMOWIEN.md",
           "export": "partial-safe-projection",
           "erase": "pending-reviewed-plan"
         },
@@ -1313,7 +1313,7 @@
             "A43.30",
             "A43.35"
           ],
-          "limitation": "A43.28: wĹ‚asnoĹ›Ä‡ potwierdzana w Order na kaĹĽdy nagĹ‚Ăłwek i stronÄ™, takĹĽe pustÄ…. Strony 1â€“50 po id, indeksowane, timeout SQL 2 s. Jawna projekcja zapisanej transakcji bez wersji i kluczy operacyjnych; brak globalnych danych/limitĂłw i dopasowania po e-mailu. Nie wykonuje cleanup/release/consume/reconcile ani zmian TTL, zapasu lub dowodĂłw jednokrotnego wykorzystania. Historia bez odtwarzania, bez wspĂłlnej migawki; usuniÄ™cie i kopie nadal otwarte. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/A43_USUWANIE_DANYCH_ZAMOWIEN.md",
+          "limitation": "A43.28: wĹ‚asnoĹ›Ä‡ potwierdzana w Order na kaĹĽdy nagĹ‚Ăłwek i stronÄ™, takĹĽe pustÄ…. Strony 1â€“50 po id, indeksowane, timeout SQL 2 s. Jawna projekcja zapisanej transakcji bez wersji i kluczy operacyjnych; brak globalnych danych/limitĂłw i dopasowania po e-mailu. Nie wykonuje cleanup/release/consume/reconcile ani zmian TTL, zapasu lub dowodĂłw jednokrotnego wykorzystania. Historia bez odtwarzania, bez wspĂłlnej migawki; usuniÄ™cie i kopie nadal otwarte. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/compliance/A43_USUWANIE_DANYCH_ZAMOWIEN.md",
           "export": "partial-safe-projection",
           "erase": "pending-fence-design"
         },
@@ -1328,7 +1328,7 @@
             "A43.30",
             "A43.35"
           ],
-          "limitation": "Brak automatycznego usuwania; wymagany plan zaleĹĽnoĹ›ci i decyzja wĹ‚aĹ›ciciela danych. A43.28: jawnie poza eksportem rezerwacji konta â€” globalny katalog/stan/operacje/definicje promocji bez relacji wĹ‚aĹ›ciciela do pojedynczego zamĂłwienia. Nie udostÄ™pnia caĹ‚ej tabeli klientowi; istniejÄ…ce publiczne projekcje nie rozszerzajÄ… zakresu eksportu konta. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/A43_USUWANIE_DANYCH_ZAMOWIEN.md",
+          "limitation": "Brak automatycznego usuwania; wymagany plan zaleĹĽnoĹ›ci i decyzja wĹ‚aĹ›ciciela danych. A43.28: jawnie poza eksportem rezerwacji konta â€” globalny katalog/stan/operacje/definicje promocji bez relacji wĹ‚aĹ›ciciela do pojedynczego zamĂłwienia. Nie udostÄ™pnia caĹ‚ej tabeli klientowi; istniejÄ…ce publiczne projekcje nie rozszerzajÄ… zakresu eksportu konta. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/compliance/A43_USUWANIE_DANYCH_ZAMOWIEN.md",
           "export": "not-account-scoped",
           "erase": "not-account-scoped"
         }
@@ -1350,7 +1350,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Minimalna blokada/protokół wznowienia/deduplikacja; pseudonimowe, nie anonimowe. Bez automatycznego TTL do A43.40; restore wymaga ponownego zastosowania barier A43.37. docs/A43_FINANSE_I_ZDARZENIA.md"
+          "limitation": "Minimalna blokada/protokół wznowienia/deduplikacja; pseudonimowe, nie anonimowe. Bez automatycznego TTL do A43.40; restore wymaga ponownego zastosowania barier A43.37. docs/compliance/A43_FINANSE_I_ZDARZENIA.md"
         },
         {
           "name": "account_privacy_fences",
@@ -1364,7 +1364,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Minimalna blokada dawnego ID, nie anonimowa. Brak automatycznego TTL do decyzji A43.40; nie kasowaÄ‡ przed zabezpieczeniem replay/restore. Bariera nie oznacza usuniÄ™cia danych. docs/A43_PROTOKOL_USUWANIA_KONTA.md"
+          "limitation": "Minimalna blokada dawnego ID, nie anonimowa. Brak automatycznego TTL do decyzji A43.40; nie kasowaÄ‡ przed zabezpieczeniem replay/restore. Bariera nie oznacza usuniÄ™cia danych. docs/compliance/A43_PROTOKOL_USUWANIA_KONTA.md"
         },
         {
           "name": "commerce_privacy_locks",
@@ -1378,7 +1378,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Minimalna blokada/protokół wznowienia/deduplikacja; pseudonimowe, nie anonimowe. Bez automatycznego TTL do A43.40; restore wymaga ponownego zastosowania barier A43.37. docs/A43_FINANSE_I_ZDARZENIA.md"
+          "limitation": "Minimalna blokada/protokół wznowienia/deduplikacja; pseudonimowe, nie anonimowe. Bez automatycznego TTL do A43.40; restore wymaga ponownego zastosowania barier A43.37. docs/compliance/A43_FINANSE_I_ZDARZENIA.md"
         },
         {
           "name": "commerce_retention_change_outbox",
@@ -1392,7 +1392,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Pseudonymous binding/invalidation/lease metadata without automatic TTL. Capture does not prove reconciliation; unresolved links need review. Coordinator, automatic publisher and positive proofs pending. docs/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
+          "limitation": "Pseudonymous binding/invalidation/lease metadata without automatic TTL. Capture does not prove reconciliation; unresolved links need review. Coordinator, automatic publisher and positive proofs pending. docs/compliance/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
         },
         {
           "name": "commerce_retention_fence_tokens",
@@ -1420,7 +1420,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Immutable source repair receipt; no current authority, automatic TTL or release. Source restore quarantine blocks restoration and replay. docs/A43_ATOMOWE_ODTWARZANIE_BLOKAD_ZRODLA_146.md"
+          "limitation": "Immutable source repair receipt; no current authority, automatic TTL or release. Source restore quarantine blocks restoration and replay. docs/compliance/A43_ATOMOWE_ODTWARZANIE_BLOKAD_ZRODLA_146.md"
         },
         {
           "name": "commerce_retention_source_holds",
@@ -1434,7 +1434,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Append-only known source blockers; SQL revision and invalidation, no complete inventory, positive clearance, release or automatic TTL. Stable-ID ownership review; retained under restore quarantine. docs/A43_TRWALE_BLOKADY_WSZYSTKICH_ZRODEL_138.md"
+          "limitation": "Append-only known source blockers; SQL revision and invalidation, no complete inventory, positive clearance, release or automatic TTL. Stable-ID ownership review; retained under restore quarantine. docs/compliance/A43_TRWALE_BLOKADY_WSZYSTKICH_ZRODEL_138.md"
         },
         {
           "name": "commerce_retention_source_state",
@@ -1448,7 +1448,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Pseudonymous binding/invalidation/lease metadata without automatic TTL. Capture does not prove reconciliation; unresolved links need review. Coordinator, automatic publisher and positive proofs pending. docs/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
+          "limitation": "Pseudonymous binding/invalidation/lease metadata without automatic TTL. Capture does not prove reconciliation; unresolved links need review. Coordinator, automatic publisher and positive proofs pending. docs/compliance/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
         },
         {
           "name": "event_identity_aliases",
@@ -1462,7 +1462,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Minimalna blokada/protokół wznowienia/deduplikacja; pseudonimowe, nie anonimowe. Bez automatycznego TTL do A43.40; restore wymaga ponownego zastosowania barier A43.37. docs/A43_FINANSE_I_ZDARZENIA.md"
+          "limitation": "Minimalna blokada/protokół wznowienia/deduplikacja; pseudonimowe, nie anonimowe. Bez automatycznego TTL do A43.40; restore wymaga ponownego zastosowania barier A43.37. docs/compliance/A43_FINANSE_I_ZDARZENIA.md"
         },
         {
           "name": "event_inbox",
@@ -1476,7 +1476,7 @@
             "A43.30",
             "A43.36"
           ],
-          "limitation": "Observe; tylko diagnostyka REJECTED. ID/hashe oraz ACCEPTED pozostajÄ…. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/A43_FINANSE_I_ZDARZENIA.md",
+          "limitation": "Observe; tylko diagnostyka REJECTED. ID/hashe oraz ACCEPTED pozostajÄ…. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/compliance/A43_FINANSE_I_ZDARZENIA.md",
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design"
         },
@@ -1493,7 +1493,7 @@
             "A43.30",
             "A43.36"
           ],
-          "limitation": "Observe; czyszczona tylko treĹ›Ä‡ zamkniÄ™tego stanu. Odbiorca, ID i pozostaĹ‚e kopie wymagajÄ… dalszego planu. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/A43_FINANSE_I_ZDARZENIA.md",
+          "limitation": "Observe; czyszczona tylko treĹ›Ä‡ zamkniÄ™tego stanu. Odbiorca, ID i pozostaĹ‚e kopie wymagajÄ… dalszego planu. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/compliance/A43_FINANSE_I_ZDARZENIA.md",
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design"
         },
@@ -1511,7 +1511,7 @@
             "A43.30",
             "A43.36"
           ],
-          "limitation": "A43.27: czÄ™Ĺ›ciowa projekcja. WĹ‚asnoĹ›Ä‡ przez Order lub token rozmowy i dokĹ‚adny graf ĹşrĂłdĹ‚a; bez dopasowania po odbiorcy. Decyzja uĹĽytkownika: tylko CHAT_REPLY_SENT i CHAT_ENTRY_REPLIED do rozmĂłwcy. Strony 1â€“50, jawna kompaktacja; brak komunikatĂłw/metadanych do obsĹ‚ugi, diagnostyki, provider_reference, leases, inbox/DLQ i linkĂłw bezpieczeĹ„stwa konta. TreĹ›Ä‡/odbiorca jak zapisano, brak wspĂłlnej migawki. Retencja observe, usuniÄ™cie i pozostaĹ‚e kopie otwarte. Po poprawnym tokenie i grafie ĹşrĂłdĹ‚a SQL dodatkowo kwalifikuje odbiorcÄ™ zgodnego z rozmĂłwcÄ… przez serwerowy SHA-256, rĂłwnieĹĽ przy bĹ‚Ä™dnie oznaczonym typie wiadomoĹ›ci. SkrĂłt jest pseudonimizacjÄ…, nie dowodem toĹĽsamoĹ›ci; nie trafia do publicznej projekcji. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/A43_FINANSE_I_ZDARZENIA.md",
+          "limitation": "A43.27: czÄ™Ĺ›ciowa projekcja. WĹ‚asnoĹ›Ä‡ przez Order lub token rozmowy i dokĹ‚adny graf ĹşrĂłdĹ‚a; bez dopasowania po odbiorcy. Decyzja uĹĽytkownika: tylko CHAT_REPLY_SENT i CHAT_ENTRY_REPLIED do rozmĂłwcy. Strony 1â€“50, jawna kompaktacja; brak komunikatĂłw/metadanych do obsĹ‚ugi, diagnostyki, provider_reference, leases, inbox/DLQ i linkĂłw bezpieczeĹ„stwa konta. TreĹ›Ä‡/odbiorca jak zapisano, brak wspĂłlnej migawki. Retencja observe, usuniÄ™cie i pozostaĹ‚e kopie otwarte. Po poprawnym tokenie i grafie ĹşrĂłdĹ‚a SQL dodatkowo kwalifikuje odbiorcÄ™ zgodnego z rozmĂłwcÄ… przez serwerowy SHA-256, rĂłwnieĹĽ przy bĹ‚Ä™dnie oznaczonym typie wiadomoĹ›ci. SkrĂłt jest pseudonimizacjÄ…, nie dowodem toĹĽsamoĹ›ci; nie trafia do publicznej projekcji. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/compliance/A43_FINANSE_I_ZDARZENIA.md",
           "export": "partial-safe-projection",
           "erase": "pending-fence-design"
         }
@@ -1533,7 +1533,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Minimalna blokada dawnego ID, nie anonimowa. Brak automatycznego TTL do decyzji A43.40; nie kasowaÄ‡ przed zabezpieczeniem replay/restore. Bariera nie oznacza usuniÄ™cia danych. docs/A43_PROTOKOL_USUWANIA_KONTA.md"
+          "limitation": "Minimalna blokada dawnego ID, nie anonimowa. Brak automatycznego TTL do decyzji A43.40; nie kasowaÄ‡ przed zabezpieczeniem replay/restore. Bariera nie oznacza usuniÄ™cia danych. docs/compliance/A43_PROTOKOL_USUWANIA_KONTA.md"
         },
         {
           "name": "commerce_privacy_locks",
@@ -1548,7 +1548,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Trwała blokada biznesowych zapisów i odtworzenia PII; pseudonimowa, brak automatycznego TTL do A43.40. docs/A43_USUWANIE_DANYCH_ZAMOWIEN.md A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/A43_FINANSE_I_ZDARZENIA.md"
+          "limitation": "Trwała blokada biznesowych zapisów i odtworzenia PII; pseudonimowa, brak automatycznego TTL do A43.40. docs/compliance/A43_USUWANIE_DANYCH_ZAMOWIEN.md A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/compliance/A43_FINANSE_I_ZDARZENIA.md"
         },
         {
           "name": "commerce_retention_bindings",
@@ -1562,7 +1562,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Coordinator command/receipt metadata, no automatic TTL. BOUND records binding effect only, not reconciliation or hold release. Unscheduled adapter interface, no HTTP/runtime wiring. docs/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
+          "limitation": "Coordinator command/receipt metadata, no automatic TTL. BOUND records binding effect only, not reconciliation or hold release. Unscheduled adapter interface, no HTTP/runtime wiring. docs/compliance/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
         },
         {
           "name": "commerce_retention_evidence",
@@ -1576,7 +1576,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Pseudonymous technical evidence and lease metadata; no raw customer text or automatic TTL. Trusted source adapters, cross-service invalidation and business mutations remain pending. docs/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
+          "limitation": "Pseudonymous technical evidence and lease metadata; no raw customer text or automatic TTL. Trusted source adapters, cross-service invalidation and business mutations remain pending. docs/compliance/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
         },
         {
           "name": "commerce_retention_hold_delivery_attempts",
@@ -1590,7 +1590,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Bounded immutable negative-delivery history, not present-day source authority or case coverage. No TTL/release; parent restore quarantine. docs/A43_DOSTARCZANIE_BLOKAD_DO_ZRODEL_140.md"
+          "limitation": "Bounded immutable negative-delivery history, not present-day source authority or case coverage. No TTL/release; parent restore quarantine. docs/compliance/A43_DOSTARCZANIE_BLOKAD_DO_ZRODEL_140.md"
         },
         {
           "name": "commerce_retention_hold_delivery_receipts",
@@ -1604,7 +1604,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Bounded immutable negative-delivery history, not present-day source authority or case coverage. No TTL/release; parent restore quarantine. docs/A43_DOSTARCZANIE_BLOKAD_DO_ZRODEL_140.md"
+          "limitation": "Bounded immutable negative-delivery history, not present-day source authority or case coverage. No TTL/release; parent restore quarantine. docs/compliance/A43_DOSTARCZANIE_BLOKAD_DO_ZRODEL_140.md"
         },
         {
           "name": "commerce_retention_hold_probe_resolutions",
@@ -1618,7 +1618,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Bounded immutable read-only probe supersessions and unexecuted repair intents; no TTL, budget reset, termination claim or repair authority; restore quarantine. docs/A43_ROZLICZANIE_PENDING_I_INTENCJE_NAPRAWY_145.md"
+          "limitation": "Bounded immutable read-only probe supersessions and unexecuted repair intents; no TTL, budget reset, termination claim or repair authority; restore quarantine. docs/compliance/A43_ROZLICZANIE_PENDING_I_INTENCJE_NAPRAWY_145.md"
         },
         {
           "name": "commerce_retention_hold_probe_results",
@@ -1632,7 +1632,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Bounded immutable diagnostic history; pending never redispatches, no TTL/repair/current authority; parent restore quarantine. docs/A43_TRWALA_HISTORIA_POROWNAN_BLOKAD_143.md"
+          "limitation": "Bounded immutable diagnostic history; pending never redispatches, no TTL/repair/current authority; parent restore quarantine. docs/compliance/A43_TRWALA_HISTORIA_POROWNAN_BLOKAD_143.md"
         },
         {
           "name": "commerce_retention_hold_probes",
@@ -1646,7 +1646,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Bounded immutable diagnostic history; pending never redispatches, no TTL/repair/current authority; parent restore quarantine. docs/A43_TRWALA_HISTORIA_POROWNAN_BLOKAD_143.md"
+          "limitation": "Bounded immutable diagnostic history; pending never redispatches, no TTL/repair/current authority; parent restore quarantine. docs/compliance/A43_TRWALA_HISTORIA_POROWNAN_BLOKAD_143.md"
         },
         {
           "name": "commerce_retention_hold_repair_intents",
@@ -1660,7 +1660,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Bounded immutable read-only probe supersessions and unexecuted repair intents; no TTL, budget reset, termination claim or repair authority; restore quarantine. docs/A43_ROZLICZANIE_PENDING_I_INTENCJE_NAPRAWY_145.md"
+          "limitation": "Bounded immutable read-only probe supersessions and unexecuted repair intents; no TTL, budget reset, termination claim or repair authority; restore quarantine. docs/compliance/A43_ROZLICZANIE_PENDING_I_INTENCJE_NAPRAWY_145.md"
         },
         {
           "name": "commerce_retention_hold_requests",
@@ -1674,7 +1674,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Trusted local negative intake only, no case/ownership verification or source delivery confirmation. Immutable identities, no TTL/release; bounded restore quarantine. docs/A43_PRZYJMOWANIE_WNIOSKOW_BLOKAD_139.md"
+          "limitation": "Trusted local negative intake only, no case/ownership verification or source delivery confirmation. Immutable identities, no TTL/release; bounded restore quarantine. docs/compliance/A43_PRZYJMOWANIE_WNIOSKOW_BLOKAD_139.md"
         },
         {
           "name": "commerce_retention_hold_restoration_attempts",
@@ -1688,7 +1688,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Immutable replay history, no current authority, automatic TTL or release. docs/A43_TRWALE_PROBY_I_POTWIERDZENIA_ORDER_147.md"
+          "limitation": "Immutable replay history, no current authority, automatic TTL or release. docs/compliance/A43_TRWALE_PROBY_I_POTWIERDZENIA_ORDER_147.md"
         },
         {
           "name": "commerce_retention_hold_restoration_results",
@@ -1702,7 +1702,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Immutable replay history, no current authority, automatic TTL or release. docs/A43_TRWALE_PROBY_I_POTWIERDZENIA_ORDER_147.md"
+          "limitation": "Immutable replay history, no current authority, automatic TTL or release. docs/compliance/A43_TRWALE_PROBY_I_POTWIERDZENIA_ORDER_147.md"
         },
         {
           "name": "commerce_retention_hold_restoration_stops",
@@ -1716,7 +1716,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Immutable replay history, no current authority, automatic TTL or release. docs/A43_TRWALE_PROBY_I_POTWIERDZENIA_ORDER_147.md"
+          "limitation": "Immutable replay history, no current authority, automatic TTL or release. docs/compliance/A43_TRWALE_PROBY_I_POTWIERDZENIA_ORDER_147.md"
         },
         {
           "name": "commerce_retention_hold_review_steps",
@@ -1730,7 +1730,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Immutable protocol history. Expiry blocks use, not storage; no automatic TTL or budget reset. docs/A43_ATOMOWA_INSPEKCJA_POWIAZANA_Z_WERSJA_151.md"
+          "limitation": "Immutable protocol history. Expiry blocks use, not storage; no automatic TTL or budget reset. docs/compliance/A43_ATOMOWA_INSPEKCJA_POWIAZANA_Z_WERSJA_151.md"
         },
         {
           "name": "commerce_retention_hold_review_versions",
@@ -1744,7 +1744,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Immutable protocol history. Expiry blocks use, not storage; no automatic TTL or budget reset. docs/A43_WERSJONOWANIE_PRZEGLADU_I_KONTROLA_AKTUALNOSCI_150.md"
+          "limitation": "Immutable protocol history. Expiry blocks use, not storage; no automatic TTL or budget reset. docs/compliance/A43_WERSJONOWANIE_PRZEGLADU_I_KONTROLA_AKTUALNOSCI_150.md"
         },
         {
           "name": "commerce_retention_hold_scopes",
@@ -1758,7 +1758,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Known append-only negative hold evidence, not a complete global inventory or positive clearance. No automatic expiry or release. Isolated restore quarantines scopes and retains hold history. docs/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
+          "limitation": "Known append-only negative hold evidence, not a complete global inventory or positive clearance. No automatic expiry or release. Isolated restore quarantines scopes and retains hold history. docs/compliance/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
         },
         {
           "name": "commerce_retention_hold_source_requests",
@@ -1772,7 +1772,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Trusted local negative intake only, no case/ownership verification or source delivery confirmation. Immutable identities, no TTL/release; bounded restore quarantine. docs/A43_PRZYJMOWANIE_WNIOSKOW_BLOKAD_139.md"
+          "limitation": "Trusted local negative intake only, no case/ownership verification or source delivery confirmation. Immutable identities, no TTL/release; bounded restore quarantine. docs/compliance/A43_PRZYJMOWANIE_WNIOSKOW_BLOKAD_139.md"
         },
         {
           "name": "commerce_retention_holds",
@@ -1786,7 +1786,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Known append-only negative hold evidence, not a complete global inventory or positive clearance. No automatic expiry or release. Isolated restore quarantines scopes and retains hold history. docs/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
+          "limitation": "Known append-only negative hold evidence, not a complete global inventory or positive clearance. No automatic expiry or release. Isolated restore quarantines scopes and retains hold history. docs/compliance/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
         },
         {
           "name": "commerce_retention_intent_events",
@@ -1828,7 +1828,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Pseudonymous technical evidence and lease metadata; no raw customer text or automatic TTL. Trusted source adapters, cross-service invalidation and business mutations remain pending. docs/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
+          "limitation": "Pseudonymous technical evidence and lease metadata; no raw customer text or automatic TTL. Trusted source adapters, cross-service invalidation and business mutations remain pending. docs/compliance/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
         },
         {
           "name": "commerce_retention_observation_leases",
@@ -1870,7 +1870,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Source-controlled local Order clock, no historical backfill or automatic TTL. Only explicitly tracked purchases. Restore flag prevents reuse. No global hold/retry clearance or redaction attestation. docs/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
+          "limitation": "Source-controlled local Order clock, no historical backfill or automatic TTL. Only explicitly tracked purchases. Restore flag prevents reuse. No global hold/retry clearance or redaction attestation. docs/compliance/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
         },
         {
           "name": "commerce_retention_payment_evidence",
@@ -1913,7 +1913,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Minimalna blokada/protokół wznowienia/deduplikacja; pseudonimowe, nie anonimowe. Bez automatycznego TTL do A43.40; restore wymaga ponownego zastosowania barier A43.37. docs/A43_FINANSE_I_ZDARZENIA.md A43.37: podpisane potwierdzenie minimalnej kapsuły, bez tokenów/kontaktu; retencja rejestru otwarta, brak automatycznego zwalniania kwarantanny. docs/A43_BACKUPY_I_REJESTR_USUNIEC.md"
+          "limitation": "Minimalna blokada/protokół wznowienia/deduplikacja; pseudonimowe, nie anonimowe. Bez automatycznego TTL do A43.40; restore wymaga ponownego zastosowania barier A43.37. docs/compliance/A43_FINANSE_I_ZDARZENIA.md A43.37: podpisane potwierdzenie minimalnej kapsuły, bez tokenów/kontaktu; retencja rejestru otwarta, brak automatycznego zwalniania kwarantanny. docs/compliance/A43_BACKUPY_I_REJESTR_USUNIEC.md"
         },
         {
           "name": "finance_privacy_jobs",
@@ -1927,7 +1927,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Minimalna blokada/protokół wznowienia/deduplikacja; pseudonimowe, nie anonimowe. Bez automatycznego TTL do A43.40; restore wymaga ponownego zastosowania barier A43.37. docs/A43_FINANSE_I_ZDARZENIA.md"
+          "limitation": "Minimalna blokada/protokół wznowienia/deduplikacja; pseudonimowe, nie anonimowe. Bez automatycznego TTL do A43.40; restore wymaga ponownego zastosowania barier A43.37. docs/compliance/A43_FINANSE_I_ZDARZENIA.md"
         },
         {
           "name": "finance_privacy_receipts",
@@ -1941,7 +1941,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Minimalna blokada/protokół wznowienia/deduplikacja; pseudonimowe, nie anonimowe. Bez automatycznego TTL do A43.40; restore wymaga ponownego zastosowania barier A43.37. docs/A43_FINANSE_I_ZDARZENIA.md"
+          "limitation": "Minimalna blokada/protokół wznowienia/deduplikacja; pseudonimowe, nie anonimowe. Bez automatycznego TTL do A43.40; restore wymaga ponownego zastosowania barier A43.37. docs/compliance/A43_FINANSE_I_ZDARZENIA.md"
         },
         {
           "name": "order_items",
@@ -1956,7 +1956,7 @@
             "A43.35",
             "A43.36"
           ],
-          "limitation": "Brak automatycznego usuwania; wymagany plan zaleĹĽnoĹ›ci i decyzja wĹ‚aĹ›ciciela danych. A43.21: osobne strony danych zamĂłwieĹ„ i pozycji, wyĹ‚Ä…cznie customer_id wĹ‚aĹ›ciciela, bez sekretĂłw/koordynacji sagi. Odbiorca moĹĽe byÄ‡ innÄ… osobÄ…, dane zwracane jak zapisano. ZamĂłwienia goĹ›cia nie sÄ… przypisywane przez e-mail; brak wspĂłlnej migawki. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/A43_USUWANIE_DANYCH_ZAMOWIEN.md A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/A43_FINANSE_I_ZDARZENIA.md",
+          "limitation": "Brak automatycznego usuwania; wymagany plan zaleĹĽnoĹ›ci i decyzja wĹ‚aĹ›ciciela danych. A43.21: osobne strony danych zamĂłwieĹ„ i pozycji, wyĹ‚Ä…cznie customer_id wĹ‚aĹ›ciciela, bez sekretĂłw/koordynacji sagi. Odbiorca moĹĽe byÄ‡ innÄ… osobÄ…, dane zwracane jak zapisano. ZamĂłwienia goĹ›cia nie sÄ… przypisywane przez e-mail; brak wspĂłlnej migawki. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/compliance/A43_USUWANIE_DANYCH_ZAMOWIEN.md A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/compliance/A43_FINANSE_I_ZDARZENIA.md",
           "export": "partial-safe-projection",
           "erase": "pending-reviewed-plan"
         },
@@ -1973,7 +1973,7 @@
             "A43.35",
             "A43.36"
           ],
-          "limitation": "Brak automatycznego usuwania; wymagany plan zaleĹĽnoĹ›ci i decyzja wĹ‚aĹ›ciciela danych. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/A43_USUWANIE_DANYCH_ZAMOWIEN.md A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/A43_FINANSE_I_ZDARZENIA.md",
+          "limitation": "Brak automatycznego usuwania; wymagany plan zaleĹĽnoĹ›ci i decyzja wĹ‚aĹ›ciciela danych. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/compliance/A43_USUWANIE_DANYCH_ZAMOWIEN.md A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/compliance/A43_FINANSE_I_ZDARZENIA.md",
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design"
         },
@@ -1991,7 +1991,7 @@
             "A43.35",
             "A43.36"
           ],
-          "limitation": "Brak automatycznego usuwania; wymagany plan zaleĹĽnoĹ›ci i decyzja wĹ‚aĹ›ciciela danych. A43.21: osobne strony danych zamĂłwieĹ„ i pozycji, wyĹ‚Ä…cznie customer_id wĹ‚aĹ›ciciela, bez sekretĂłw/koordynacji sagi. Odbiorca moĹĽe byÄ‡ innÄ… osobÄ…, dane zwracane jak zapisano. ZamĂłwienia goĹ›cia nie sÄ… przypisywane przez e-mail; brak wspĂłlnej migawki. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/A43_USUWANIE_DANYCH_ZAMOWIEN.md A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/A43_FINANSE_I_ZDARZENIA.md",
+          "limitation": "Brak automatycznego usuwania; wymagany plan zaleĹĽnoĹ›ci i decyzja wĹ‚aĹ›ciciela danych. A43.21: osobne strony danych zamĂłwieĹ„ i pozycji, wyĹ‚Ä…cznie customer_id wĹ‚aĹ›ciciela, bez sekretĂłw/koordynacji sagi. Odbiorca moĹĽe byÄ‡ innÄ… osobÄ…, dane zwracane jak zapisano. ZamĂłwienia goĹ›cia nie sÄ… przypisywane przez e-mail; brak wspĂłlnej migawki. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/compliance/A43_USUWANIE_DANYCH_ZAMOWIEN.md A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/compliance/A43_FINANSE_I_ZDARZENIA.md",
           "export": "partial-safe-projection",
           "erase": "pending-fence-design"
         }
@@ -2013,7 +2013,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Minimalna blokada dawnego ID, nie anonimowa. Brak automatycznego TTL do decyzji A43.40; nie kasowaÄ‡ przed zabezpieczeniem replay/restore. Bariera nie oznacza usuniÄ™cia danych. docs/A43_PROTOKOL_USUWANIA_KONTA.md"
+          "limitation": "Minimalna blokada dawnego ID, nie anonimowa. Brak automatycznego TTL do decyzji A43.40; nie kasowaÄ‡ przed zabezpieczeniem replay/restore. Bariera nie oznacza usuniÄ™cia danych. docs/compliance/A43_PROTOKOL_USUWANIA_KONTA.md"
         },
         {
           "name": "commerce_privacy_locks",
@@ -2027,7 +2027,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Minimalna blokada/protokół wznowienia/deduplikacja; pseudonimowe, nie anonimowe. Bez automatycznego TTL do A43.40; restore wymaga ponownego zastosowania barier A43.37. docs/A43_FINANSE_I_ZDARZENIA.md"
+          "limitation": "Minimalna blokada/protokół wznowienia/deduplikacja; pseudonimowe, nie anonimowe. Bez automatycznego TTL do A43.40; restore wymaga ponownego zastosowania barier A43.37. docs/compliance/A43_FINANSE_I_ZDARZENIA.md"
         },
         {
           "name": "commerce_retention_change_outbox",
@@ -2041,7 +2041,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Pseudonymous binding/invalidation/lease metadata without automatic TTL. Capture does not prove reconciliation; unresolved links need review. Coordinator, automatic publisher and positive proofs pending. docs/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
+          "limitation": "Pseudonymous binding/invalidation/lease metadata without automatic TTL. Capture does not prove reconciliation; unresolved links need review. Coordinator, automatic publisher and positive proofs pending. docs/compliance/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
         },
         {
           "name": "commerce_retention_fence_tokens",
@@ -2069,7 +2069,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Immutable source repair receipt; no current authority, automatic TTL or release. Source restore quarantine blocks restoration and replay. docs/A43_ATOMOWE_ODTWARZANIE_BLOKAD_ZRODLA_146.md"
+          "limitation": "Immutable source repair receipt; no current authority, automatic TTL or release. Source restore quarantine blocks restoration and replay. docs/compliance/A43_ATOMOWE_ODTWARZANIE_BLOKAD_ZRODLA_146.md"
         },
         {
           "name": "commerce_retention_source_holds",
@@ -2083,7 +2083,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Append-only known source blockers; SQL revision and invalidation, no complete inventory, positive clearance, release or automatic TTL. Stable-ID ownership review; retained under restore quarantine. docs/A43_TRWALE_BLOKADY_WSZYSTKICH_ZRODEL_138.md"
+          "limitation": "Append-only known source blockers; SQL revision and invalidation, no complete inventory, positive clearance, release or automatic TTL. Stable-ID ownership review; retained under restore quarantine. docs/compliance/A43_TRWALE_BLOKADY_WSZYSTKICH_ZRODEL_138.md"
         },
         {
           "name": "commerce_retention_source_state",
@@ -2097,7 +2097,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Pseudonymous binding/invalidation/lease metadata without automatic TTL. Capture does not prove reconciliation; unresolved links need review. Coordinator, automatic publisher and positive proofs pending. docs/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
+          "limitation": "Pseudonymous binding/invalidation/lease metadata without automatic TTL. Capture does not prove reconciliation; unresolved links need review. Coordinator, automatic publisher and positive proofs pending. docs/compliance/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
         },
         {
           "name": "payment_follow_ups",
@@ -2112,7 +2112,7 @@
             "A43.30",
             "A43.36"
           ],
-          "limitation": "Sukces czyĹ›ci payload; ĹĽywe/nieudane zadania i trwaĹ‚y wynik/deduplikacja pozostajÄ…. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/A43_FINANSE_I_ZDARZENIA.md",
+          "limitation": "Sukces czyĹ›ci payload; ĹĽywe/nieudane zadania i trwaĹ‚y wynik/deduplikacja pozostajÄ…. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/compliance/A43_FINANSE_I_ZDARZENIA.md",
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design"
         },
@@ -2128,7 +2128,7 @@
             "A43.30",
             "A43.36"
           ],
-          "limitation": "TrwaĹ‚e identyfikatory/rekordy domenowe; peĹ‚ne usuniÄ™cie niezaimplementowane. OdbiĂłr Stripe A05 pozostaje odĹ‚oĹĽony. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/A43_FINANSE_I_ZDARZENIA.md",
+          "limitation": "TrwaĹ‚e identyfikatory/rekordy domenowe; peĹ‚ne usuniÄ™cie niezaimplementowane. OdbiĂłr Stripe A05 pozostaje odĹ‚oĹĽony. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/compliance/A43_FINANSE_I_ZDARZENIA.md",
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design"
         },
@@ -2145,7 +2145,7 @@
             "A43.30",
             "A43.36"
           ],
-          "limitation": "Observe; compact dotyczy kopii kontaktu. event_key nadal zawiera e-mail i zabezpiecza deduplikacjÄ™. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/A43_FINANSE_I_ZDARZENIA.md",
+          "limitation": "Observe; compact dotyczy kopii kontaktu. event_key nadal zawiera e-mail i zabezpiecza deduplikacjÄ™. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/compliance/A43_FINANSE_I_ZDARZENIA.md",
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design"
         },
@@ -2162,7 +2162,7 @@
             "A43.30",
             "A43.36"
           ],
-          "limitation": "TrwaĹ‚e identyfikatory/rekordy domenowe; peĹ‚ne usuniÄ™cie niezaimplementowane. OdbiĂłr Stripe A05 pozostaje odĹ‚oĹĽony. A43.24: jawne kwoty/waluty/statusy/czasy pĹ‚atnoĹ›ci i opcjonalnego zwrotu po weryfikacji wĹ‚aĹ›ciciela przez Order. Bez sekretĂłw checkoutu, identyfikatorĂłw operatora, notatek i koordynacji. NiespĂłjne order_id zwrotu blokuje eksport. Brak uzgadniania ze Stripe/domenÄ… i wspĂłlnej migawki miÄ™dzy usĹ‚ugami; A05 nadal odĹ‚oĹĽone. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/A43_FINANSE_I_ZDARZENIA.md",
+          "limitation": "TrwaĹ‚e identyfikatory/rekordy domenowe; peĹ‚ne usuniÄ™cie niezaimplementowane. OdbiĂłr Stripe A05 pozostaje odĹ‚oĹĽony. A43.24: jawne kwoty/waluty/statusy/czasy pĹ‚atnoĹ›ci i opcjonalnego zwrotu po weryfikacji wĹ‚aĹ›ciciela przez Order. Bez sekretĂłw checkoutu, identyfikatorĂłw operatora, notatek i koordynacji. NiespĂłjne order_id zwrotu blokuje eksport. Brak uzgadniania ze Stripe/domenÄ… i wspĂłlnej migawki miÄ™dzy usĹ‚ugami; A05 nadal odĹ‚oĹĽone. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/compliance/A43_FINANSE_I_ZDARZENIA.md",
           "export": "partial-safe-projection",
           "erase": "pending-fence-design"
         },
@@ -2179,7 +2179,7 @@
             "A43.30",
             "A43.36"
           ],
-          "limitation": "TrwaĹ‚e identyfikatory/rekordy domenowe; peĹ‚ne usuniÄ™cie niezaimplementowane. OdbiĂłr Stripe A05 pozostaje odĹ‚oĹĽony. A43.24: jawne kwoty/waluty/statusy/czasy pĹ‚atnoĹ›ci i opcjonalnego zwrotu po weryfikacji wĹ‚aĹ›ciciela przez Order. Bez sekretĂłw checkoutu, identyfikatorĂłw operatora, notatek i koordynacji. NiespĂłjne order_id zwrotu blokuje eksport. Brak uzgadniania ze Stripe/domenÄ… i wspĂłlnej migawki miÄ™dzy usĹ‚ugami; A05 nadal odĹ‚oĹĽone. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/A43_FINANSE_I_ZDARZENIA.md",
+          "limitation": "TrwaĹ‚e identyfikatory/rekordy domenowe; peĹ‚ne usuniÄ™cie niezaimplementowane. OdbiĂłr Stripe A05 pozostaje odĹ‚oĹĽony. A43.24: jawne kwoty/waluty/statusy/czasy pĹ‚atnoĹ›ci i opcjonalnego zwrotu po weryfikacji wĹ‚aĹ›ciciela przez Order. Bez sekretĂłw checkoutu, identyfikatorĂłw operatora, notatek i koordynacji. NiespĂłjne order_id zwrotu blokuje eksport. Brak uzgadniania ze Stripe/domenÄ… i wspĂłlnej migawki miÄ™dzy usĹ‚ugami; A05 nadal odĹ‚oĹĽone. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/compliance/A43_FINANSE_I_ZDARZENIA.md",
           "export": "partial-safe-projection",
           "erase": "pending-fence-design"
         },
@@ -2195,7 +2195,7 @@
             "A43.30",
             "A43.36"
           ],
-          "limitation": "TrwaĹ‚e identyfikatory/rekordy domenowe; peĹ‚ne usuniÄ™cie niezaimplementowane. OdbiĂłr Stripe A05 pozostaje odĹ‚oĹĽony. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/A43_FINANSE_I_ZDARZENIA.md",
+          "limitation": "TrwaĹ‚e identyfikatory/rekordy domenowe; peĹ‚ne usuniÄ™cie niezaimplementowane. OdbiĂłr Stripe A05 pozostaje odĹ‚oĹĽony. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.36: znane kopie techniczne po uzgodnieniu; dokumenty/kwoty/klucze i pseudonimowe hashe do A43.40, procesy aktywne/niejasne oczekują. docs/compliance/A43_FINANSE_I_ZDARZENIA.md",
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design"
         }
@@ -2217,7 +2217,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Minimalna blokada dawnego ID, nie anonimowa. Brak automatycznego TTL do decyzji A43.40; nie kasowaÄ‡ przed zabezpieczeniem replay/restore. Bariera nie oznacza usuniÄ™cia danych. docs/A43_PROTOKOL_USUWANIA_KONTA.md"
+          "limitation": "Minimalna blokada dawnego ID, nie anonimowa. Brak automatycznego TTL do decyzji A43.40; nie kasowaÄ‡ przed zabezpieczeniem replay/restore. Bariera nie oznacza usuniÄ™cia danych. docs/compliance/A43_PROTOKOL_USUWANIA_KONTA.md"
         },
         {
           "name": "catalog_layout",
@@ -2279,7 +2279,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Minimalna blokada dawnego ID, nie anonimowa. Brak automatycznego TTL do decyzji A43.40; nie kasowaÄ‡ przed zabezpieczeniem replay/restore. Bariera nie oznacza usuniÄ™cia danych. docs/A43_PROTOKOL_USUWANIA_KONTA.md"
+          "limitation": "Minimalna blokada dawnego ID, nie anonimowa. Brak automatycznego TTL do decyzji A43.40; nie kasowaÄ‡ przed zabezpieczeniem replay/restore. Bariera nie oznacza usuniÄ™cia danych. docs/compliance/A43_PROTOKOL_USUWANIA_KONTA.md"
         },
         {
           "name": "commerce_privacy_locks",
@@ -2293,7 +2293,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Trwała blokada biznesowych zapisów i odtworzenia PII; pseudonimowa, brak automatycznego TTL do A43.40. docs/A43_USUWANIE_DANYCH_ZAMOWIEN.md"
+          "limitation": "Trwała blokada biznesowych zapisów i odtworzenia PII; pseudonimowa, brak automatycznego TTL do A43.40. docs/compliance/A43_USUWANIE_DANYCH_ZAMOWIEN.md"
         },
         {
           "name": "commerce_retention_change_outbox",
@@ -2307,7 +2307,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Pseudonymous source binding/invalidation/lease metadata with no automatic TTL. Transactional capture only; coordinator, automatic publishing and positive proof adapters pending. docs/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
+          "limitation": "Pseudonymous source binding/invalidation/lease metadata with no automatic TTL. Transactional capture only; coordinator, automatic publishing and positive proof adapters pending. docs/compliance/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
         },
         {
           "name": "commerce_retention_fence_tokens",
@@ -2335,7 +2335,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Immutable source repair receipt; no current authority, automatic TTL or release. Source restore quarantine blocks restoration and replay. docs/A43_ATOMOWE_ODTWARZANIE_BLOKAD_ZRODLA_146.md"
+          "limitation": "Immutable source repair receipt; no current authority, automatic TTL or release. Source restore quarantine blocks restoration and replay. docs/compliance/A43_ATOMOWE_ODTWARZANIE_BLOKAD_ZRODLA_146.md"
         },
         {
           "name": "commerce_retention_source_holds",
@@ -2349,7 +2349,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Append-only known source blockers; SQL revision and invalidation, no complete inventory, positive clearance, release or automatic TTL. Stable-ID ownership review; retained under restore quarantine. docs/A43_TRWALE_BLOKADY_WSZYSTKICH_ZRODEL_138.md"
+          "limitation": "Append-only known source blockers; SQL revision and invalidation, no complete inventory, positive clearance, release or automatic TTL. Stable-ID ownership review; retained under restore quarantine. docs/compliance/A43_TRWALE_BLOKADY_WSZYSTKICH_ZRODEL_138.md"
         },
         {
           "name": "commerce_retention_source_state",
@@ -2363,7 +2363,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Pseudonymous source binding/invalidation/lease metadata with no automatic TTL. Transactional capture only; coordinator, automatic publishing and positive proof adapters pending. docs/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
+          "limitation": "Pseudonymous source binding/invalidation/lease metadata with no automatic TTL. Transactional capture only; coordinator, automatic publishing and positive proof adapters pending. docs/compliance/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
         },
         {
           "name": "coupon_reservations",
@@ -2378,7 +2378,7 @@
             "A43.30",
             "A43.35"
           ],
-          "limitation": "A43.28: wĹ‚asnoĹ›Ä‡ potwierdzana w Order na kaĹĽdy nagĹ‚Ăłwek i stronÄ™, takĹĽe pustÄ…. Strony 1â€“50 po id, indeksowane, timeout SQL 2 s. Jawna projekcja zapisanej transakcji bez wersji i kluczy operacyjnych; brak globalnych danych/limitĂłw i dopasowania po e-mailu. Nie wykonuje cleanup/release/consume/reconcile ani zmian TTL, zapasu lub dowodĂłw jednokrotnego wykorzystania. Historia bez odtwarzania, bez wspĂłlnej migawki; usuniÄ™cie i kopie nadal otwarte. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/A43_USUWANIE_DANYCH_ZAMOWIEN.md",
+          "limitation": "A43.28: wĹ‚asnoĹ›Ä‡ potwierdzana w Order na kaĹĽdy nagĹ‚Ăłwek i stronÄ™, takĹĽe pustÄ…. Strony 1â€“50 po id, indeksowane, timeout SQL 2 s. Jawna projekcja zapisanej transakcji bez wersji i kluczy operacyjnych; brak globalnych danych/limitĂłw i dopasowania po e-mailu. Nie wykonuje cleanup/release/consume/reconcile ani zmian TTL, zapasu lub dowodĂłw jednokrotnego wykorzystania. Historia bez odtwarzania, bez wspĂłlnej migawki; usuniÄ™cie i kopie nadal otwarte. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/compliance/A43_USUWANIE_DANYCH_ZAMOWIEN.md",
           "export": "partial-safe-projection",
           "erase": "pending-fence-design"
         },
@@ -2393,7 +2393,7 @@
             "A43.30",
             "A43.35"
           ],
-          "limitation": "Brak automatycznego usuwania; wymagany plan zaleĹĽnoĹ›ci i decyzja wĹ‚aĹ›ciciela danych. A43.28: jawnie poza eksportem rezerwacji konta â€” globalny katalog/stan/operacje/definicje promocji bez relacji wĹ‚aĹ›ciciela do pojedynczego zamĂłwienia. Nie udostÄ™pnia caĹ‚ej tabeli klientowi; istniejÄ…ce publiczne projekcje nie rozszerzajÄ… zakresu eksportu konta. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/A43_USUWANIE_DANYCH_ZAMOWIEN.md",
+          "limitation": "Brak automatycznego usuwania; wymagany plan zaleĹĽnoĹ›ci i decyzja wĹ‚aĹ›ciciela danych. A43.28: jawnie poza eksportem rezerwacji konta â€” globalny katalog/stan/operacje/definicje promocji bez relacji wĹ‚aĹ›ciciela do pojedynczego zamĂłwienia. Nie udostÄ™pnia caĹ‚ej tabeli klientowi; istniejÄ…ce publiczne projekcje nie rozszerzajÄ… zakresu eksportu konta. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/compliance/A43_USUWANIE_DANYCH_ZAMOWIEN.md",
           "export": "not-account-scoped",
           "erase": "not-account-scoped"
         },
@@ -2408,7 +2408,7 @@
             "A43.30",
             "A43.35"
           ],
-          "limitation": "Brak automatycznego usuwania; wymagany plan zaleĹĽnoĹ›ci i decyzja wĹ‚aĹ›ciciela danych. A43.28: jawnie poza eksportem rezerwacji konta â€” globalny katalog/stan/operacje/definicje promocji bez relacji wĹ‚aĹ›ciciela do pojedynczego zamĂłwienia. Nie udostÄ™pnia caĹ‚ej tabeli klientowi; istniejÄ…ce publiczne projekcje nie rozszerzajÄ… zakresu eksportu konta. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/A43_USUWANIE_DANYCH_ZAMOWIEN.md",
+          "limitation": "Brak automatycznego usuwania; wymagany plan zaleĹĽnoĹ›ci i decyzja wĹ‚aĹ›ciciela danych. A43.28: jawnie poza eksportem rezerwacji konta â€” globalny katalog/stan/operacje/definicje promocji bez relacji wĹ‚aĹ›ciciela do pojedynczego zamĂłwienia. Nie udostÄ™pnia caĹ‚ej tabeli klientowi; istniejÄ…ce publiczne projekcje nie rozszerzajÄ… zakresu eksportu konta. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/compliance/A43_USUWANIE_DANYCH_ZAMOWIEN.md",
           "export": "not-account-scoped",
           "erase": "not-account-scoped"
         },
@@ -2423,7 +2423,7 @@
             "A43.30",
             "A43.35"
           ],
-          "limitation": "Brak automatycznego usuwania; wymagany plan zaleĹĽnoĹ›ci i decyzja wĹ‚aĹ›ciciela danych. A43.28: jawnie poza eksportem rezerwacji konta â€” globalny katalog/stan/operacje/definicje promocji bez relacji wĹ‚aĹ›ciciela do pojedynczego zamĂłwienia. Nie udostÄ™pnia caĹ‚ej tabeli klientowi; istniejÄ…ce publiczne projekcje nie rozszerzajÄ… zakresu eksportu konta. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/A43_USUWANIE_DANYCH_ZAMOWIEN.md",
+          "limitation": "Brak automatycznego usuwania; wymagany plan zaleĹĽnoĹ›ci i decyzja wĹ‚aĹ›ciciela danych. A43.28: jawnie poza eksportem rezerwacji konta â€” globalny katalog/stan/operacje/definicje promocji bez relacji wĹ‚aĹ›ciciela do pojedynczego zamĂłwienia. Nie udostÄ™pnia caĹ‚ej tabeli klientowi; istniejÄ…ce publiczne projekcje nie rozszerzajÄ… zakresu eksportu konta. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/compliance/A43_USUWANIE_DANYCH_ZAMOWIEN.md",
           "export": "not-account-scoped",
           "erase": "not-account-scoped"
         },
@@ -2440,7 +2440,7 @@
             "A43.30",
             "A43.35"
           ],
-          "limitation": "A43.28: wĹ‚asnoĹ›Ä‡ potwierdzana w Order na kaĹĽdy nagĹ‚Ăłwek i stronÄ™, takĹĽe pustÄ…. Strony 1â€“50 po id, indeksowane, timeout SQL 2 s. Jawna projekcja zapisanej transakcji bez wersji i kluczy operacyjnych; brak globalnych danych/limitĂłw i dopasowania po e-mailu. Nie wykonuje cleanup/release/consume/reconcile ani zmian TTL, zapasu lub dowodĂłw jednokrotnego wykorzystania. Historia bez odtwarzania, bez wspĂłlnej migawki; usuniÄ™cie i kopie nadal otwarte. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/A43_USUWANIE_DANYCH_ZAMOWIEN.md",
+          "limitation": "A43.28: wĹ‚asnoĹ›Ä‡ potwierdzana w Order na kaĹĽdy nagĹ‚Ăłwek i stronÄ™, takĹĽe pustÄ…. Strony 1â€“50 po id, indeksowane, timeout SQL 2 s. Jawna projekcja zapisanej transakcji bez wersji i kluczy operacyjnych; brak globalnych danych/limitĂłw i dopasowania po e-mailu. Nie wykonuje cleanup/release/consume/reconcile ani zmian TTL, zapasu lub dowodĂłw jednokrotnego wykorzystania. Historia bez odtwarzania, bez wspĂłlnej migawki; usuniÄ™cie i kopie nadal otwarte. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/compliance/A43_USUWANIE_DANYCH_ZAMOWIEN.md",
           "export": "partial-safe-projection",
           "erase": "pending-fence-design"
         }
@@ -2462,7 +2462,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Minimalna blokada dawnego ID, nie anonimowa. Brak automatycznego TTL do decyzji A43.40; nie kasowaÄ‡ przed zabezpieczeniem replay/restore. Bariera nie oznacza usuniÄ™cia danych. docs/A43_PROTOKOL_USUWANIA_KONTA.md"
+          "limitation": "Minimalna blokada dawnego ID, nie anonimowa. Brak automatycznego TTL do decyzji A43.40; nie kasowaÄ‡ przed zabezpieczeniem replay/restore. Bariera nie oznacza usuniÄ™cia danych. docs/compliance/A43_PROTOKOL_USUWANIA_KONTA.md"
         },
         {
           "name": "recommendation_requests",
@@ -2477,7 +2477,7 @@
             "A43.30",
             "A43.34"
           ],
-          "limitation": "Opcjonalny log z retencjÄ…; metryki zbiorcze nie sÄ… historiÄ… pojedynczego konta. A43.20 eksportuje tylko zachowane wpisy z jawnym customer_id wĹ‚aĹ›ciciela; zapis nadal opcjonalny, pominiÄ™te/usuniÄ™te wpisy niedostÄ™pne, NULL nie jest Ĺ‚Ä…czone z kontem. Brak peĹ‚nej historii i wspĂłlnej migawki. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.34: adapter zgodnie z decyzjami użytkownika, pod osobną aktywacją; zakres i pozostawione kopie: docs/A43_USUWANIE_PROFILU_I_TRESCI.md",
+          "limitation": "Opcjonalny log z retencjÄ…; metryki zbiorcze nie sÄ… historiÄ… pojedynczego konta. A43.20 eksportuje tylko zachowane wpisy z jawnym customer_id wĹ‚aĹ›ciciela; zapis nadal opcjonalny, pominiÄ™te/usuniÄ™te wpisy niedostÄ™pne, NULL nie jest Ĺ‚Ä…czone z kontem. Brak peĹ‚nej historii i wspĂłlnej migawki. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.34: adapter zgodnie z decyzjami użytkownika, pod osobną aktywacją; zakres i pozostawione kopie: docs/compliance/A43_USUWANIE_PROFILU_I_TRESCI.md",
           "export": "partial-safe-projection",
           "erase": "pending-reviewed-plan"
         }
@@ -2499,7 +2499,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Minimalna blokada dawnego ID, nie anonimowa. Brak automatycznego TTL do decyzji A43.40; nie kasowaÄ‡ przed zabezpieczeniem replay/restore. Bariera nie oznacza usuniÄ™cia danych. docs/A43_PROTOKOL_USUWANIA_KONTA.md"
+          "limitation": "Minimalna blokada dawnego ID, nie anonimowa. Brak automatycznego TTL do decyzji A43.40; nie kasowaÄ‡ przed zabezpieczeniem replay/restore. Bariera nie oznacza usuniÄ™cia danych. docs/compliance/A43_PROTOKOL_USUWANIA_KONTA.md"
         },
         {
           "name": "commerce_privacy_locks",
@@ -2513,7 +2513,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Trwała blokada biznesowych zapisów i odtworzenia PII; pseudonimowa, brak automatycznego TTL do A43.40. docs/A43_USUWANIE_DANYCH_ZAMOWIEN.md"
+          "limitation": "Trwała blokada biznesowych zapisów i odtworzenia PII; pseudonimowa, brak automatycznego TTL do A43.40. docs/compliance/A43_USUWANIE_DANYCH_ZAMOWIEN.md"
         },
         {
           "name": "commerce_retention_change_outbox",
@@ -2527,7 +2527,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Pseudonymous source binding/invalidation/lease metadata; no automatic TTL. Transactional Returns capture and unscheduled sender only; coordinator and positive proofs pending. docs/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
+          "limitation": "Pseudonymous source binding/invalidation/lease metadata; no automatic TTL. Transactional Returns capture and unscheduled sender only; coordinator and positive proofs pending. docs/compliance/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
         },
         {
           "name": "commerce_retention_fence_tokens",
@@ -2555,7 +2555,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Immutable source repair receipt; no current authority, automatic TTL or release. Source restore quarantine blocks restoration and replay. docs/A43_ATOMOWE_ODTWARZANIE_BLOKAD_ZRODLA_146.md"
+          "limitation": "Immutable source repair receipt; no current authority, automatic TTL or release. Source restore quarantine blocks restoration and replay. docs/compliance/A43_ATOMOWE_ODTWARZANIE_BLOKAD_ZRODLA_146.md"
         },
         {
           "name": "commerce_retention_source_holds",
@@ -2569,7 +2569,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Append-only known Returns blockers; database source revision, no positive clearance, complete inventory, release or automatic TTL. Stable-order ownership review and restore quarantine. docs/A43_TRWALE_BLOKADY_RETURNS_137.md"
+          "limitation": "Append-only known Returns blockers; database source revision, no positive clearance, complete inventory, release or automatic TTL. Stable-order ownership review and restore quarantine. docs/compliance/A43_TRWALE_BLOKADY_RETURNS_137.md"
         },
         {
           "name": "commerce_retention_source_state",
@@ -2583,7 +2583,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Pseudonymous source binding/invalidation/lease metadata; no automatic TTL. Transactional Returns capture and unscheduled sender only; coordinator and positive proofs pending. docs/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
+          "limitation": "Pseudonymous source binding/invalidation/lease metadata; no automatic TTL. Transactional Returns capture and unscheduled sender only; coordinator and positive proofs pending. docs/compliance/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
         },
         {
           "name": "return_events",
@@ -2599,7 +2599,7 @@
             "A43.30",
             "A43.35"
           ],
-          "limitation": "A43.23: czÄ™Ĺ›ciowe strony po customer_id, dzieci z kontrolÄ… wĹ‚aĹ›ciciela w tym samym SQL. Bez notatek/toĹĽsamoĹ›ci operatorĂłw, hashy, wersji i metadanych operacji. Tekst autora jak zapisano, bez semantycznej redakcji. Dane legacy mogÄ… byÄ‡ niepeĹ‚ne; LEGACY_SNAPSHOT oznacza migawkÄ™ migracyjnÄ…, nie czas pierwotnej decyzji. Brak wspĂłlnej migawki; usuwanie i peĹ‚na projekcja wymagajÄ… osobnego planu. A43.29: notatki moderation_note/note wyĹ‚Ä…czone z automatycznej projekcji i objÄ™te procedurÄ… rÄ™cznej weryfikacji podmiotu oraz redakcji. Surowe actor_ref i klucze workflow nie sÄ… wydawane. Decyzja udokumentowana; brak pending reviewed projection dla notatek. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/A43_USUWANIE_DANYCH_ZAMOWIEN.md",
+          "limitation": "A43.23: czÄ™Ĺ›ciowe strony po customer_id, dzieci z kontrolÄ… wĹ‚aĹ›ciciela w tym samym SQL. Bez notatek/toĹĽsamoĹ›ci operatorĂłw, hashy, wersji i metadanych operacji. Tekst autora jak zapisano, bez semantycznej redakcji. Dane legacy mogÄ… byÄ‡ niepeĹ‚ne; LEGACY_SNAPSHOT oznacza migawkÄ™ migracyjnÄ…, nie czas pierwotnej decyzji. Brak wspĂłlnej migawki; usuwanie i peĹ‚na projekcja wymagajÄ… osobnego planu. A43.29: notatki moderation_note/note wyĹ‚Ä…czone z automatycznej projekcji i objÄ™te procedurÄ… rÄ™cznej weryfikacji podmiotu oraz redakcji. Surowe actor_ref i klucze workflow nie sÄ… wydawane. Decyzja udokumentowana; brak pending reviewed projection dla notatek. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/compliance/A43_USUWANIE_DANYCH_ZAMOWIEN.md",
           "export": "partial-safe-projection",
           "erase": "pending-fence-design"
         },
@@ -2616,7 +2616,7 @@
             "A43.30",
             "A43.35"
           ],
-          "limitation": "A43.23: czÄ™Ĺ›ciowe strony po customer_id, dzieci z kontrolÄ… wĹ‚aĹ›ciciela w tym samym SQL. Bez notatek/toĹĽsamoĹ›ci operatorĂłw, hashy, wersji i metadanych operacji. Tekst autora jak zapisano, bez semantycznej redakcji. Dane legacy mogÄ… byÄ‡ niepeĹ‚ne; LEGACY_SNAPSHOT oznacza migawkÄ™ migracyjnÄ…, nie czas pierwotnej decyzji. Brak wspĂłlnej migawki; usuwanie i peĹ‚na projekcja wymagajÄ… osobnego planu. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/A43_USUWANIE_DANYCH_ZAMOWIEN.md",
+          "limitation": "A43.23: czÄ™Ĺ›ciowe strony po customer_id, dzieci z kontrolÄ… wĹ‚aĹ›ciciela w tym samym SQL. Bez notatek/toĹĽsamoĹ›ci operatorĂłw, hashy, wersji i metadanych operacji. Tekst autora jak zapisano, bez semantycznej redakcji. Dane legacy mogÄ… byÄ‡ niepeĹ‚ne; LEGACY_SNAPSHOT oznacza migawkÄ™ migracyjnÄ…, nie czas pierwotnej decyzji. Brak wspĂłlnej migawki; usuwanie i peĹ‚na projekcja wymagajÄ… osobnego planu. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/compliance/A43_USUWANIE_DANYCH_ZAMOWIEN.md",
           "export": "partial-safe-projection",
           "erase": "pending-fence-design"
         },
@@ -2634,7 +2634,7 @@
             "A43.30",
             "A43.35"
           ],
-          "limitation": "A43.23: czÄ™Ĺ›ciowe strony po customer_id, dzieci z kontrolÄ… wĹ‚aĹ›ciciela w tym samym SQL. Bez notatek/toĹĽsamoĹ›ci operatorĂłw, hashy, wersji i metadanych operacji. Tekst autora jak zapisano, bez semantycznej redakcji. Dane legacy mogÄ… byÄ‡ niepeĹ‚ne; LEGACY_SNAPSHOT oznacza migawkÄ™ migracyjnÄ…, nie czas pierwotnej decyzji. Brak wspĂłlnej migawki; usuwanie i peĹ‚na projekcja wymagajÄ… osobnego planu. A43.29: notatki moderation_note/note wyĹ‚Ä…czone z automatycznej projekcji i objÄ™te procedurÄ… rÄ™cznej weryfikacji podmiotu oraz redakcji. Surowe actor_ref i klucze workflow nie sÄ… wydawane. Decyzja udokumentowana; brak pending reviewed projection dla notatek. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/A43_USUWANIE_DANYCH_ZAMOWIEN.md",
+          "limitation": "A43.23: czÄ™Ĺ›ciowe strony po customer_id, dzieci z kontrolÄ… wĹ‚aĹ›ciciela w tym samym SQL. Bez notatek/toĹĽsamoĹ›ci operatorĂłw, hashy, wersji i metadanych operacji. Tekst autora jak zapisano, bez semantycznej redakcji. Dane legacy mogÄ… byÄ‡ niepeĹ‚ne; LEGACY_SNAPSHOT oznacza migawkÄ™ migracyjnÄ…, nie czas pierwotnej decyzji. Brak wspĂłlnej migawki; usuwanie i peĹ‚na projekcja wymagajÄ… osobnego planu. A43.29: notatki moderation_note/note wyĹ‚Ä…czone z automatycznej projekcji i objÄ™te procedurÄ… rÄ™cznej weryfikacji podmiotu oraz redakcji. Surowe actor_ref i klucze workflow nie sÄ… wydawane. Decyzja udokumentowana; brak pending reviewed projection dla notatek. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.35: ograniczone adaptery domyślnie off, lokalne warunki procesu i bramka finansowa A43.36; kontakt/adres i zamknięte zweryfikowane treści do NULL, klucze i pseudonimowe powiązania zachowane do A43.40. docs/compliance/A43_USUWANIE_DANYCH_ZAMOWIEN.md",
           "export": "partial-safe-projection",
           "erase": "pending-fence-design"
         }
@@ -2656,7 +2656,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Minimalna blokada dawnego ID, nie anonimowa. Brak automatycznego TTL do decyzji A43.40; nie kasowaÄ‡ przed zabezpieczeniem replay/restore. Bariera nie oznacza usuniÄ™cia danych. docs/A43_PROTOKOL_USUWANIA_KONTA.md"
+          "limitation": "Minimalna blokada dawnego ID, nie anonimowa. Brak automatycznego TTL do decyzji A43.40; nie kasowaÄ‡ przed zabezpieczeniem replay/restore. Bariera nie oznacza usuniÄ™cia danych. docs/compliance/A43_PROTOKOL_USUWANIA_KONTA.md"
         },
         {
           "name": "review_privacy_keys",
@@ -2670,7 +2670,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Wybrane minimalne klucze deduplikacji, nie anonimowe; bez TTL do A43.40. docs/A43_USUWANIE_PROFILU_I_TRESCI.md"
+          "limitation": "Wybrane minimalne klucze deduplikacji, nie anonimowe; bez TTL do A43.40. docs/compliance/A43_USUWANIE_PROFILU_I_TRESCI.md"
         },
         {
           "name": "reviews",
@@ -2686,7 +2686,7 @@
             "A43.30",
             "A43.34"
           ],
-          "limitation": "Brak automatycznego usuwania; wymagany plan zaleĹĽnoĹ›ci i decyzja wĹ‚aĹ›ciciela danych. A43.19: eksport wĹ‚asnych treĹ›ci/ocen/statusĂłw w stronach, bez notatek moderatora i powiÄ…zaĹ„ zamĂłwieĹ„. TreĹ›Ä‡ autora pozostaje dosĹ‚owna (moĹĽe zawieraÄ‡ dane innych osĂłb); brak wspĂłlnej migawki i semantycznej redakcji. Usuwanie/kopie nadal otwarte. A43.29: notatki moderation_note/note wyĹ‚Ä…czone z automatycznej projekcji i objÄ™te procedurÄ… rÄ™cznej weryfikacji podmiotu oraz redakcji. Surowe actor_ref i klucze workflow nie sÄ… wydawane. Decyzja udokumentowana; brak pending reviewed projection dla notatek. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.34: adapter zgodnie z decyzjami użytkownika, pod osobną aktywacją; zakres i pozostawione kopie: docs/A43_USUWANIE_PROFILU_I_TRESCI.md",
+          "limitation": "Brak automatycznego usuwania; wymagany plan zaleĹĽnoĹ›ci i decyzja wĹ‚aĹ›ciciela danych. A43.19: eksport wĹ‚asnych treĹ›ci/ocen/statusĂłw w stronach, bez notatek moderatora i powiÄ…zaĹ„ zamĂłwieĹ„. TreĹ›Ä‡ autora pozostaje dosĹ‚owna (moĹĽe zawieraÄ‡ dane innych osĂłb); brak wspĂłlnej migawki i semantycznej redakcji. Usuwanie/kopie nadal otwarte. A43.29: notatki moderation_note/note wyĹ‚Ä…czone z automatycznej projekcji i objÄ™te procedurÄ… rÄ™cznej weryfikacji podmiotu oraz redakcji. Surowe actor_ref i klucze workflow nie sÄ… wydawane. Decyzja udokumentowana; brak pending reviewed projection dla notatek. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.34: adapter zgodnie z decyzjami użytkownika, pod osobną aktywacją; zakres i pozostawione kopie: docs/compliance/A43_USUWANIE_PROFILU_I_TRESCI.md",
           "export": "partial-safe-projection",
           "erase": "pending-fence-design"
         }
@@ -2708,7 +2708,7 @@
           ],
           "export": "excluded-with-reviewed-procedure",
           "erase": "pending-fence-design",
-          "limitation": "Minimalna blokada dawnego ID, nie anonimowa. Brak automatycznego TTL do decyzji A43.40; nie kasowaÄ‡ przed zabezpieczeniem replay/restore. Bariera nie oznacza usuniÄ™cia danych. docs/A43_PROTOKOL_USUWANIA_KONTA.md"
+          "limitation": "Minimalna blokada dawnego ID, nie anonimowa. Brak automatycznego TTL do decyzji A43.40; nie kasowaÄ‡ przed zabezpieczeniem replay/restore. Bariera nie oznacza usuniÄ™cia danych. docs/compliance/A43_PROTOKOL_USUWANIA_KONTA.md"
         },
         {
           "name": "wishlist_items",
@@ -2721,7 +2721,7 @@
             "A43.30",
             "A43.34"
           ],
-          "limitation": "Brak automatycznego usuwania; wymagany plan zaleĹĽnoĹ›ci i decyzja wĹ‚aĹ›ciciela danych. A43.18 eksportuje product_id/created_at w stronach wĹ‚aĹ›ciciela; brak spĂłjnej migawki miÄ™dzy ĹĽÄ…daniami. Usuwanie i kopie nadal otwarte. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.34: adapter zgodnie z decyzjami użytkownika, pod osobną aktywacją; zakres i pozostawione kopie: docs/A43_USUWANIE_PROFILU_I_TRESCI.md",
+          "limitation": "Brak automatycznego usuwania; wymagany plan zaleĹĽnoĹ›ci i decyzja wĹ‚aĹ›ciciela danych. A43.18 eksportuje product_id/created_at w stronach wĹ‚aĹ›ciciela; brak spĂłjnej migawki miÄ™dzy ĹĽÄ…daniami. Usuwanie i kopie nadal otwarte. A43.30: kaĹĽda kolumna ma rozstrzygniÄ™tÄ… decyzjÄ™, dowĂłd i ĹşrĂłdĹ‚o w technical-data-classification.json. Kopie/klucze/stany wykonawcze poza automatycznym plikiem; unikalny kontekst osobowy przez ograniczonÄ… ocenÄ™ wedĹ‚ug grafu ĹşrĂłdĹ‚a. To nie jest zgoda na usuniÄ™cie ani zakoĹ„czenie procedur kopii/anonimizacji. A43.34: adapter zgodnie z decyzjami użytkownika, pod osobną aktywacją; zakres i pozostawione kopie: docs/compliance/A43_USUWANIE_PROFILU_I_TRESCI.md",
           "export": "partial-safe-projection",
           "erase": "pending-reviewed-plan"
         }
@@ -2806,7 +2806,7 @@
           "A43.30",
           "A43.34"
         ],
-        "limitation": "TTL nie oznacza selektywnego usuniÄ™cia kopii AOF/RDB. A43.30: klasyfikacja i dowĂłd podmiotu rozstrzygniÄ™te w macierzy, bez surowego dumpu/skanu i bez nowych eksportĂłw technicznych. RÄ™czna ocena tylko konkretnej sprawy; wĹ‚aĹ›ciwa obsĹ‚uga kopii pozostaje w A43.37â€“A43.39, polityki/aktywacje osobno. A43.34: klucze ustawień po ID usuwane; losowe wyzwania do TTL 5 min, bez logowania na dawne konto. Limity email pozostają bez zmiany. docs/A43_USUWANIE_PROFILU_I_TRESCI.md",
+        "limitation": "TTL nie oznacza selektywnego usuniÄ™cia kopii AOF/RDB. A43.30: klasyfikacja i dowĂłd podmiotu rozstrzygniÄ™te w macierzy, bez surowego dumpu/skanu i bez nowych eksportĂłw technicznych. RÄ™czna ocena tylko konkretnej sprawy; wĹ‚aĹ›ciwa obsĹ‚uga kopii pozostaje w A43.37â€“A43.39, polityki/aktywacje osobno. A43.34: klucze ustawień po ID usuwane; losowe wyzwania do TTL 5 min, bez logowania na dawne konto. Limity email pozostają bez zmiany. docs/compliance/A43_USUWANIE_PROFILU_I_TRESCI.md",
         "export": "excluded-with-reviewed-procedure",
         "erase": "pending-reviewed-plan",
         "id": "login-protection",
@@ -2829,7 +2829,7 @@
           "A43.30",
           "A43.34"
         ],
-        "limitation": "JednorazowoĹ›Ä‡/TTL; kopie i aktywne logowanie majÄ… osobny cykl. A43.30: klasyfikacja i dowĂłd podmiotu rozstrzygniÄ™te w macierzy, bez surowego dumpu/skanu i bez nowych eksportĂłw technicznych. RÄ™czna ocena tylko konkretnej sprawy; wĹ‚aĹ›ciwa obsĹ‚uga kopii pozostaje w A43.37â€“A43.39, polityki/aktywacje osobno. A43.34: klucze ustawień po ID usuwane; losowe wyzwania do TTL 5 min, bez logowania na dawne konto. Limity email pozostają bez zmiany. docs/A43_USUWANIE_PROFILU_I_TRESCI.md",
+        "limitation": "JednorazowoĹ›Ä‡/TTL; kopie i aktywne logowanie majÄ… osobny cykl. A43.30: klasyfikacja i dowĂłd podmiotu rozstrzygniÄ™te w macierzy, bez surowego dumpu/skanu i bez nowych eksportĂłw technicznych. RÄ™czna ocena tylko konkretnej sprawy; wĹ‚aĹ›ciwa obsĹ‚uga kopii pozostaje w A43.37â€“A43.39, polityki/aktywacje osobno. A43.34: klucze ustawień po ID usuwane; losowe wyzwania do TTL 5 min, bez logowania na dawne konto. Limity email pozostają bez zmiany. docs/compliance/A43_USUWANIE_PROFILU_I_TRESCI.md",
         "export": "credential-excluded",
         "erase": "pending-reviewed-plan",
         "id": "mfa-challenges",
@@ -2883,7 +2883,7 @@
         ],
         "export": "excluded-with-reviewed-procedure",
         "erase": "pending-fence-design",
-        "limitation": "Atomowa blokada przyszłej publikacji PII i dowód granicy skanu; brak TTL do A43.40, odtworzenie znaczników przed replay/restore A43.37. docs/A43_FINANSE_I_ZDARZENIA.md"
+        "limitation": "Atomowa blokada przyszłej publikacji PII i dowód granicy skanu; brak TTL do A43.40, odtworzenie znaczników przed replay/restore A43.37. docs/compliance/A43_FINANSE_I_ZDARZENIA.md"
       }
     ]
   },
@@ -2986,7 +2986,7 @@
         "A43.30",
         "A43.38"
       ],
-      "limitation": "Observe/purge i limity rozmiaru nie oznaczajÄ… zanonimizowania treĹ›ci. A43.30: klasyfikacja i dowĂłd podmiotu rozstrzygniÄ™te w macierzy, bez surowego dumpu/skanu i bez nowych eksportĂłw technicznych. RÄ™czna ocena tylko konkretnej sprawy; wĹ‚aĹ›ciwa obsĹ‚uga kopii pozostaje w A43.37â€“A43.39, polityki/aktywacje osobno. A43.38: rozliczenie kopii, ograniczenia i ręczne dowody środowiska w docs/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md; okresy/aktywacja pozostają A43.40, pełne usunięcie nie jest zadeklarowane.",
+      "limitation": "Observe/purge i limity rozmiaru nie oznaczajÄ… zanonimizowania treĹ›ci. A43.30: klasyfikacja i dowĂłd podmiotu rozstrzygniÄ™te w macierzy, bez surowego dumpu/skanu i bez nowych eksportĂłw technicznych. RÄ™czna ocena tylko konkretnej sprawy; wĹ‚aĹ›ciwa obsĹ‚uga kopii pozostaje w A43.37â€“A43.39, polityki/aktywacje osobno. A43.38: rozliczenie kopii, ograniczenia i ręczne dowody środowiska w docs/compliance/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md; okresy/aktywacja pozostają A43.40, pełne usunięcie nie jest zadeklarowane.",
       "export": "excluded-with-reviewed-procedure",
       "erase": "pending-reviewed-plan",
       "id": "cc-job-output",
@@ -3000,7 +3000,7 @@
       "sources": [
         "scripts/control-center/web/cc_job_logs.py",
         "scripts/control-center/web/cc_log_writer.py",
-        "docs/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md"
+        "docs/compliance/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md"
       ]
     },
     {
@@ -3013,7 +3013,7 @@
         "A43.30",
         "A43.38"
       ],
-      "limitation": "Limit 200 rekordĂłw; brak kompletnej procedury selektywnego eksportu/usuniÄ™cia. A43.30: klasyfikacja i dowĂłd podmiotu rozstrzygniÄ™te w macierzy, bez surowego dumpu/skanu i bez nowych eksportĂłw technicznych. RÄ™czna ocena tylko konkretnej sprawy; wĹ‚aĹ›ciwa obsĹ‚uga kopii pozostaje w A43.37â€“A43.39, polityki/aktywacje osobno. A43.38: rozliczenie kopii, ograniczenia i ręczne dowody środowiska w docs/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md; okresy/aktywacja pozostają A43.40, pełne usunięcie nie jest zadeklarowane.",
+      "limitation": "Limit 200 rekordĂłw; brak kompletnej procedury selektywnego eksportu/usuniÄ™cia. A43.30: klasyfikacja i dowĂłd podmiotu rozstrzygniÄ™te w macierzy, bez surowego dumpu/skanu i bez nowych eksportĂłw technicznych. RÄ™czna ocena tylko konkretnej sprawy; wĹ‚aĹ›ciwa obsĹ‚uga kopii pozostaje w A43.37â€“A43.39, polityki/aktywacje osobno. A43.38: rozliczenie kopii, ograniczenia i ręczne dowody środowiska w docs/compliance/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md; okresy/aktywacja pozostają A43.40, pełne usunięcie nie jest zadeklarowane.",
       "export": "excluded-with-reviewed-procedure",
       "erase": "pending-reviewed-plan",
       "id": "cc-dispatch-history",
@@ -3028,7 +3028,7 @@
       "sources": [
         "scripts/control-center/web/cc_data.py",
         "scripts/control-center/web/server.py",
-        "docs/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md",
+        "docs/compliance/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md",
         "scripts/control-center/web/cc_dispatch_history.py"
       ]
     },
@@ -3041,7 +3041,7 @@
         "A43.30",
         "A43.38"
       ],
-      "limitation": "Nie eksportowaÄ‡ sekretĂłw; nie otwieraÄ‡ istniejÄ…cych skarbcĂłw w bramce. A43.30: klasyfikacja i dowĂłd podmiotu rozstrzygniÄ™te w macierzy, bez surowego dumpu/skanu i bez nowych eksportĂłw technicznych. RÄ™czna ocena tylko konkretnej sprawy; wĹ‚aĹ›ciwa obsĹ‚uga kopii pozostaje w A43.37â€“A43.39, polityki/aktywacje osobno. A43.38: rozliczenie kopii, ograniczenia i ręczne dowody środowiska w docs/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md; okresy/aktywacja pozostają A43.40, pełne usunięcie nie jest zadeklarowane.",
+      "limitation": "Nie eksportowaÄ‡ sekretĂłw; nie otwieraÄ‡ istniejÄ…cych skarbcĂłw w bramce. A43.30: klasyfikacja i dowĂłd podmiotu rozstrzygniÄ™te w macierzy, bez surowego dumpu/skanu i bez nowych eksportĂłw technicznych. RÄ™czna ocena tylko konkretnej sprawy; wĹ‚aĹ›ciwa obsĹ‚uga kopii pozostaje w A43.37â€“A43.39, polityki/aktywacje osobno. A43.38: rozliczenie kopii, ograniczenia i ręczne dowody środowiska w docs/compliance/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md; okresy/aktywacja pozostają A43.40, pełne usunięcie nie jest zadeklarowane.",
       "export": "credential-excluded",
       "erase": "pending-reviewed-plan",
       "id": "cc-ai-settings",
@@ -3055,7 +3055,7 @@
       "sources": [
         "scripts/control-center/web/ai_settings.py",
         "scripts/control-center/web/cc_secrets.py",
-        "docs/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md"
+        "docs/compliance/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md"
       ]
     },
     {
@@ -3068,7 +3068,7 @@
         "A43.30",
         "A43.38"
       ],
-      "limitation": "Retencja aplikacyjnych/centralnych logĂłw i ich kopii wymaga inwentaryzacji Ĺ›rodowiska. A43.30: klasyfikacja i dowĂłd podmiotu rozstrzygniÄ™te w macierzy, bez surowego dumpu/skanu i bez nowych eksportĂłw technicznych. RÄ™czna ocena tylko konkretnej sprawy; wĹ‚aĹ›ciwa obsĹ‚uga kopii pozostaje w A43.37â€“A43.39, polityki/aktywacje osobno. A43.38: rozliczenie kopii, ograniczenia i ręczne dowody środowiska w docs/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md; okresy/aktywacja pozostają A43.40, pełne usunięcie nie jest zadeklarowane.",
+      "limitation": "Retencja aplikacyjnych/centralnych logĂłw i ich kopii wymaga inwentaryzacji Ĺ›rodowiska. A43.30: klasyfikacja i dowĂłd podmiotu rozstrzygniÄ™te w macierzy, bez surowego dumpu/skanu i bez nowych eksportĂłw technicznych. RÄ™czna ocena tylko konkretnej sprawy; wĹ‚aĹ›ciwa obsĹ‚uga kopii pozostaje w A43.37â€“A43.39, polityki/aktywacje osobno. A43.38: rozliczenie kopii, ograniczenia i ręczne dowody środowiska w docs/compliance/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md; okresy/aktywacja pozostają A43.40, pełne usunięcie nie jest zadeklarowane.",
       "export": "excluded-with-reviewed-procedure",
       "erase": "pending-reviewed-plan",
       "id": "application-logs",
@@ -3082,7 +3082,7 @@
       "sources": [
         "compose.apps.yaml",
         "deploy/k8s/base/deployments.yaml",
-        "docs/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md"
+        "docs/compliance/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md"
       ]
     },
     {
@@ -3094,7 +3094,7 @@
         "A43.30",
         "A43.38"
       ],
-      "limitation": "Brak deklaracji, ĹĽe kaĹĽda metryka lub zewnÄ™trzny backend sÄ… danymi konta. A43.30: klasyfikacja i dowĂłd podmiotu rozstrzygniÄ™te w macierzy, bez surowego dumpu/skanu i bez nowych eksportĂłw technicznych. RÄ™czna ocena tylko konkretnej sprawy; wĹ‚aĹ›ciwa obsĹ‚uga kopii pozostaje w A43.37â€“A43.39, polityki/aktywacje osobno. A43.38: rozliczenie kopii, ograniczenia i ręczne dowody środowiska w docs/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md; okresy/aktywacja pozostają A43.40, pełne usunięcie nie jest zadeklarowane.",
+      "limitation": "Brak deklaracji, ĹĽe kaĹĽda metryka lub zewnÄ™trzny backend sÄ… danymi konta. A43.30: klasyfikacja i dowĂłd podmiotu rozstrzygniÄ™te w macierzy, bez surowego dumpu/skanu i bez nowych eksportĂłw technicznych. RÄ™czna ocena tylko konkretnej sprawy; wĹ‚aĹ›ciwa obsĹ‚uga kopii pozostaje w A43.37â€“A43.39, polityki/aktywacje osobno. A43.38: rozliczenie kopii, ograniczenia i ręczne dowody środowiska w docs/compliance/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md; okresy/aktywacja pozostają A43.40, pełne usunięcie nie jest zadeklarowane.",
       "export": "excluded-with-reviewed-procedure",
       "erase": "pending-reviewed-plan",
       "id": "monitoring-storage",
@@ -3107,7 +3107,7 @@
       ],
       "sources": [
         "docker-compose.monitoring.yaml",
-        "docs/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md"
+        "docs/compliance/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md"
       ]
     },
     {
@@ -3122,7 +3122,7 @@
         "A43.30",
         "A43.38"
       ],
-      "limitation": "BudĹĽet/TTL cache; klient i pobrane pliki majÄ… osobny cykl. A43.30: klasyfikacja i dowĂłd podmiotu rozstrzygniÄ™te w macierzy, bez surowego dumpu/skanu i bez nowych eksportĂłw technicznych. RÄ™czna ocena tylko konkretnej sprawy; wĹ‚aĹ›ciwa obsĹ‚uga kopii pozostaje w A43.37â€“A43.39, polityki/aktywacje osobno. A43.38: rozliczenie kopii, ograniczenia i ręczne dowody środowiska w docs/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md; okresy/aktywacja pozostają A43.40, pełne usunięcie nie jest zadeklarowane.",
+      "limitation": "BudĹĽet/TTL cache; klient i pobrane pliki majÄ… osobny cykl. A43.30: klasyfikacja i dowĂłd podmiotu rozstrzygniÄ™te w macierzy, bez surowego dumpu/skanu i bez nowych eksportĂłw technicznych. RÄ™czna ocena tylko konkretnej sprawy; wĹ‚aĹ›ciwa obsĹ‚uga kopii pozostaje w A43.37â€“A43.39, polityki/aktywacje osobno. A43.38: rozliczenie kopii, ograniczenia i ręczne dowody środowiska w docs/compliance/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md; okresy/aktywacja pozostają A43.40, pełne usunięcie nie jest zadeklarowane.",
       "export": "excluded-with-reviewed-procedure",
       "erase": "pending-reviewed-plan",
       "id": "pdf-memory-cache",
@@ -3136,7 +3136,7 @@
       "sources": [
         "billing-service/src/main/java/org/demo/billingservice/billing/PdfDocumentCache.java",
         "billing-service/src/main/java/org/demo/billingservice/export/InvoiceDataExportController.java",
-        "docs/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md"
+        "docs/compliance/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md"
       ]
     },
     {
@@ -3149,7 +3149,7 @@
         "A43.30",
         "A43.38"
       ],
-      "limitation": "WykluczyÄ‡ tokeny/capabilities; brak zdalnego usuwania danych ze wszystkich urzÄ…dzeĹ„. A43.30: klasyfikacja i dowĂłd podmiotu rozstrzygniÄ™te w macierzy, bez surowego dumpu/skanu i bez nowych eksportĂłw technicznych. RÄ™czna ocena tylko konkretnej sprawy; wĹ‚aĹ›ciwa obsĹ‚uga kopii pozostaje w A43.37â€“A43.39, polityki/aktywacje osobno. A43.38: rozliczenie kopii, ograniczenia i ręczne dowody środowiska w docs/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md; okresy/aktywacja pozostają A43.40, pełne usunięcie nie jest zadeklarowane.",
+      "limitation": "WykluczyÄ‡ tokeny/capabilities; brak zdalnego usuwania danych ze wszystkich urzÄ…dzeĹ„. A43.30: klasyfikacja i dowĂłd podmiotu rozstrzygniÄ™te w macierzy, bez surowego dumpu/skanu i bez nowych eksportĂłw technicznych. RÄ™czna ocena tylko konkretnej sprawy; wĹ‚aĹ›ciwa obsĹ‚uga kopii pozostaje w A43.37â€“A43.39, polityki/aktywacje osobno. A43.38: rozliczenie kopii, ograniczenia i ręczne dowody środowiska w docs/compliance/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md; okresy/aktywacja pozostają A43.40, pełne usunięcie nie jest zadeklarowane.",
       "export": "credential-excluded",
       "erase": "pending-reviewed-plan",
       "id": "browser-state",
@@ -3164,7 +3164,7 @@
         "frontend/customer-session.js",
         "frontend/cart-storage.js",
         "frontend/chat-widget.js",
-        "docs/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md"
+        "docs/compliance/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md"
       ]
     },
     {
@@ -3191,7 +3191,7 @@
         "A43.32",
         "A43.39"
       ],
-      "limitation": "A43.39: procedura i ograniczenia w docs/A43_DOSTAWCY_PLIKI_I_DOWODY_CZATU.md. Rzeczywiste dowody odbiorników i realizacji wymagają ręcznej oceny; brak zdalnego kasowania. A05 odłożone, polityka A43.40 i pełny odbiór A43.41 otwarte.",
+      "limitation": "A43.39: procedura i ograniczenia w docs/compliance/A43_DOSTAWCY_PLIKI_I_DOWODY_CZATU.md. Rzeczywiste dowody odbiorników i realizacji wymagają ręcznej oceny; brak zdalnego kasowania. A05 odłożone, polityka A43.40 i pełny odbiór A43.41 otwarte.",
       "export": "excluded-with-reviewed-procedure",
       "erase": "pending-reviewed-plan",
       "id": "browser-downloads",
@@ -3243,8 +3243,8 @@
         "promotion-service/src/main/java/org/demo/promotionservice/export/CouponDataExportController.java",
         "customer-service/src/main/java/org/demo/customerservice/export/SecurityDataExportController.java",
         "frontend/account-export-jobs.js",
-        "docs/A43_POBIERANIE_EKSPORTU_KONTA.md",
-        "docs/A43_DOSTAWCY_PLIKI_I_DOWODY_CZATU.md"
+        "docs/compliance/A43_POBIERANIE_EKSPORTU_KONTA.md",
+        "docs/compliance/A43_DOSTAWCY_PLIKI_I_DOWODY_CZATU.md"
       ]
     },
     {
@@ -3256,7 +3256,7 @@
         "A43.30",
         "A43.39"
       ],
-      "limitation": "A43.39: procedura i ograniczenia w docs/A43_DOSTAWCY_PLIKI_I_DOWODY_CZATU.md. Rzeczywiste dowody odbiorników i realizacji wymagają ręcznej oceny; brak zdalnego kasowania. A05 odłożone, polityka A43.40 i pełny odbiór A43.41 otwarte.",
+      "limitation": "A43.39: procedura i ograniczenia w docs/compliance/A43_DOSTAWCY_PLIKI_I_DOWODY_CZATU.md. Rzeczywiste dowody odbiorników i realizacji wymagają ręcznej oceny; brak zdalnego kasowania. A05 odłożone, polityka A43.40 i pełny odbiór A43.41 otwarte.",
       "export": "excluded-with-reviewed-procedure",
       "erase": "pending-reviewed-plan",
       "id": "assistant-provider-copy",
@@ -3270,7 +3270,7 @@
       "sources": [
         "scripts/control-center/web/assistant-conversation.js",
         "scripts/control-center/web/cc_ai.py",
-        "docs/A43_DOSTAWCY_PLIKI_I_DOWODY_CZATU.md",
+        "docs/compliance/A43_DOSTAWCY_PLIKI_I_DOWODY_CZATU.md",
         "scripts/control-center/web/cc_ai_delivery.py",
         "scripts/control-center/web/assistant-delivery-review.js"
       ]
@@ -3285,7 +3285,7 @@
         "A43.30",
         "A43.39"
       ],
-      "limitation": "A43.39: procedura i ograniczenia w docs/A43_DOSTAWCY_PLIKI_I_DOWODY_CZATU.md. Rzeczywiste dowody odbiorników i realizacji wymagają ręcznej oceny; brak zdalnego kasowania. A05 odłożone, polityka A43.40 i pełny odbiór A43.41 otwarte.",
+      "limitation": "A43.39: procedura i ograniczenia w docs/compliance/A43_DOSTAWCY_PLIKI_I_DOWODY_CZATU.md. Rzeczywiste dowody odbiorników i realizacji wymagają ręcznej oceny; brak zdalnego kasowania. A05 odłożone, polityka A43.40 i pełny odbiór A43.41 otwarte.",
       "export": "excluded-with-reviewed-procedure",
       "erase": "pending-reviewed-plan",
       "id": "mail-payment-providers",
@@ -3301,7 +3301,7 @@
       "sources": [
         "notification-service/src/main/java/org/demo/notificationservice/notification/SmtpNotificationDeliveryService.java",
         "payment-service/src/main/resources/application.yaml",
-        "docs/A43_DOSTAWCY_PLIKI_I_DOWODY_CZATU.md",
+        "docs/compliance/A43_DOSTAWCY_PLIKI_I_DOWODY_CZATU.md",
         "scripts/control-center/web/cc_data.py",
         "notification-service/src/main/java/org/demo/notificationservice/notification/ExternalApiNotificationDeliveryService.java"
       ]
@@ -3321,7 +3321,7 @@
         "customer-service/src/main/java/org/demo/customerservice/mfa/MfaEncryptionService.java",
         "customer-service/src/main/java/org/demo/customerservice/auth/JwtService.java",
         "payment-service/src/main/resources/application.yaml",
-        "docs/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md"
+        "docs/compliance/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md"
       ],
       "classification": [
         "credential"
@@ -3332,7 +3332,7 @@
         "A43.30",
         "A43.38"
       ],
-      "limitation": "Rotacja i zachowanie dostÄ™pu do starszych szyfrogramĂłw wymagajÄ… osobnej polityki. A05/uzupeĹ‚nienie Stripe nadal odĹ‚oĹĽone. A43.30: klasyfikacja i dowĂłd podmiotu rozstrzygniÄ™te w macierzy, bez surowego dumpu/skanu i bez nowych eksportĂłw technicznych. RÄ™czna ocena tylko konkretnej sprawy; wĹ‚aĹ›ciwa obsĹ‚uga kopii pozostaje w A43.37â€“A43.39, polityki/aktywacje osobno. A43.38: rozliczenie kopii, ograniczenia i ręczne dowody środowiska w docs/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md; okresy/aktywacja pozostają A43.40, pełne usunięcie nie jest zadeklarowane.",
+      "limitation": "Rotacja i zachowanie dostÄ™pu do starszych szyfrogramĂłw wymagajÄ… osobnej polityki. A05/uzupeĹ‚nienie Stripe nadal odĹ‚oĹĽone. A43.30: klasyfikacja i dowĂłd podmiotu rozstrzygniÄ™te w macierzy, bez surowego dumpu/skanu i bez nowych eksportĂłw technicznych. RÄ™czna ocena tylko konkretnej sprawy; wĹ‚aĹ›ciwa obsĹ‚uga kopii pozostaje w A43.37â€“A43.39, polityki/aktywacje osobno. A43.38: rozliczenie kopii, ograniczenia i ręczne dowody środowiska w docs/compliance/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md; okresy/aktywacja pozostają A43.40, pełne usunięcie nie jest zadeklarowane.",
       "export": "credential-excluded",
       "erase": "pending-reviewed-plan"
     },
@@ -3347,7 +3347,7 @@
       ],
       "sources": [
         "scripts/control-center/web/panel_security.py",
-        "docs/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md"
+        "docs/compliance/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md"
       ],
       "classification": [
         "credential",
@@ -3359,7 +3359,7 @@
         "A43.30",
         "A43.38"
       ],
-      "limitation": "Sesje majÄ… wĹ‚asne limity/wygaĹ›niÄ™cie; bez eksportowania tokenĂłw i obietnicy usuniÄ™cia ich kopii z urzÄ…dzeĹ„. A43.30: klasyfikacja i dowĂłd podmiotu rozstrzygniÄ™te w macierzy, bez surowego dumpu/skanu i bez nowych eksportĂłw technicznych. RÄ™czna ocena tylko konkretnej sprawy; wĹ‚aĹ›ciwa obsĹ‚uga kopii pozostaje w A43.37â€“A43.39, polityki/aktywacje osobno. A43.38: rozliczenie kopii, ograniczenia i ręczne dowody środowiska w docs/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md; okresy/aktywacja pozostają A43.40, pełne usunięcie nie jest zadeklarowane.",
+      "limitation": "Sesje majÄ… wĹ‚asne limity/wygaĹ›niÄ™cie; bez eksportowania tokenĂłw i obietnicy usuniÄ™cia ich kopii z urzÄ…dzeĹ„. A43.30: klasyfikacja i dowĂłd podmiotu rozstrzygniÄ™te w macierzy, bez surowego dumpu/skanu i bez nowych eksportĂłw technicznych. RÄ™czna ocena tylko konkretnej sprawy; wĹ‚aĹ›ciwa obsĹ‚uga kopii pozostaje w A43.37â€“A43.39, polityki/aktywacje osobno. A43.38: rozliczenie kopii, ograniczenia i ręczne dowody środowiska w docs/compliance/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md; okresy/aktywacja pozostają A43.40, pełne usunięcie nie jest zadeklarowane.",
       "export": "credential-excluded",
       "erase": "pending-reviewed-plan"
     },
@@ -3375,7 +3375,7 @@
       "sources": [
         "customer-service/src/main/java/org/demo/customerservice/export/jobs/ExportJobStore.java",
         "customer-service/src/main/resources/db/migration/V18__account_export_jobs.sql",
-        "docs/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md"
+        "docs/compliance/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md"
       ],
       "classification": [
         "personal",
@@ -3389,7 +3389,7 @@
       ],
       "export": "partial-safe-projection",
       "erase": "pending-reviewed-plan",
-      "limitation": "1h dostÄ™pnoĹ›ci, ograniczony JSON i rozmiar zadania; jawne anulowanie i porcjowe czyszczenie, bez wydania lease/request UUID. Kopie w backupach wymagajÄ… wĹ‚asnej procedury. A43.38: rozliczenie kopii, ograniczenia i ręczne dowody środowiska w docs/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md; okresy/aktywacja pozostają A43.40, pełne usunięcie nie jest zadeklarowane."
+      "limitation": "1h dostÄ™pnoĹ›ci, ograniczony JSON i rozmiar zadania; jawne anulowanie i porcjowe czyszczenie, bez wydania lease/request UUID. Kopie w backupach wymagajÄ… wĹ‚asnej procedury. A43.38: rozliczenie kopii, ograniczenia i ręczne dowody środowiska w docs/compliance/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md; okresy/aktywacja pozostają A43.40, pełne usunięcie nie jest zadeklarowane."
     },
     {
       "id": "account-privacy-protocol",
@@ -3442,7 +3442,7 @@
         "chat-service/src/main/resources/db/migration/V5__account_privacy_fences.sql",
         "returns-service/src/main/resources/db/migration/V4__account_privacy_fences.sql",
         "billing-service/src/main/resources/db/migration/V12__account_privacy_fences.sql",
-        "docs/A43_PROTOKOL_USUWANIA_KONTA.md",
+        "docs/compliance/A43_PROTOKOL_USUWANIA_KONTA.md",
         "customer-service/src/main/resources/db/migration/V20__account_privacy_cleanup.sql",
         "chat-service/src/main/resources/db/migration/V6__conversation_privacy_requests.sql"
       ]
@@ -3468,7 +3468,7 @@
       "mechanisms": [
         "A43.37"
       ],
-      "limitation": "Dane pseudonimowe, bez TTL do A43.40. Osobna piecza kluczy i aktualnego wskaźnika; kopia w backupie niewystarczająca. docs/A43_BACKUPY_I_REJESTR_USUNIEC.md",
+      "limitation": "Dane pseudonimowe, bez TTL do A43.40. Osobna piecza kluczy i aktualnego wskaźnika; kopia w backupie niewystarczająca. docs/compliance/A43_BACKUPY_I_REJESTR_USUNIEC.md",
       "export": "excluded-with-reviewed-procedure",
       "erase": "pending-reviewed-plan"
     },
@@ -3484,7 +3484,7 @@
       "sources": [
         "scripts/control-center/web/operator-intents.js",
         "scripts/control-center/web/panel-operations.js",
-        "docs/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md"
+        "docs/compliance/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md"
       ],
       "classification": [
         "personal",
@@ -3497,7 +3497,7 @@
       ],
       "export": "excluded-with-reviewed-procedure",
       "erase": "pending-reviewed-plan",
-      "limitation": "Istniejący ślad odzyskania A13/A21 zachowany do uzgodnienia, bez nowej kopii lub zdalnego czyszczenia. Tylko zgodne zakończenie usuwa klucz; ręczna ocena treści i polityka A43.40. docs/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md"
+      "limitation": "Istniejący ślad odzyskania A13/A21 zachowany do uzgodnienia, bez nowej kopii lub zdalnego czyszczenia. Tylko zgodne zakończenie usuwa klucz; ręczna ocena treści i polityka A43.40. docs/compliance/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md"
     },
     {
       "id": "assistant-egress-approvals",
@@ -3511,7 +3511,7 @@
       "sources": [
         "scripts/control-center/web/cc_ai_delivery.py",
         "scripts/control-center/web/assistant-delivery-review.js",
-        "docs/A43_DOSTAWCY_PLIKI_I_DOWODY_CZATU.md"
+        "docs/compliance/A43_DOSTAWCY_PLIKI_I_DOWODY_CZATU.md"
       ],
       "classification": [
         "credential",

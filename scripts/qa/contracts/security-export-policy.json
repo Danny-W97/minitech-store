@@ -33,7 +33,7 @@
     "return_events": ["actor_ref:raw-operator-or-service-identity", "operation_id", "expected_version", "revision", "order_status", "payment_state"],
     "chatPrivateNotes": ["not-stored-no-reconstruction"]
   },
-  "procedure": "docs/A43_OCENA_NOTATEK_I_DANYCH_BEZPIECZENSTWA.md",
+  "procedure": "docs/compliance/A43_OCENA_NOTATEK_I_DANYCH_BEZPIECZENSTWA.md",
   "manualExportAutomated": false,
   "automaticEmailInference": false,
   "secretDisclosureAllowed": false,

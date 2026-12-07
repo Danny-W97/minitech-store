@@ -15,7 +15,7 @@
     {
       "type": "timeseries",
       "title": "Zaległe zadania — max z replik",
-      "description": "Instrukcje reakcji: docs/A35_ALERTY_BIZNESOWE.md. Nie sumować replik czytających tę samą bazę.",
+      "description": "Instrukcje reakcji: docs/compliance/A35_ALERTY_BIZNESOWE.md. Nie sumować replik czytających tę samą bazę.",
       "gridPos": {
         "h": 9,
         "w": 12,
@@ -99,7 +99,7 @@
       "id": 1551,
       "type": "timeseries",
       "title": "Redis pending — dostarczone bez ACK",
-      "description": "Brak serii oznacza wynik nieznany lub nieświeży. Nie zastępować braku zerem. Maksimum z replik, bez sumowania wspólnej grupy. Odczyt świeży do 120 s; szczegóły w docs/A35_REDIS_PENDING_LAG_155.md. Znacznik z przyszłości jest wykluczany.",
+      "description": "Brak serii oznacza wynik nieznany lub nieświeży. Nie zastępować braku zerem. Maksimum z replik, bez sumowania wspólnej grupy. Odczyt świeży do 120 s; szczegóły w docs/compliance/A35_REDIS_PENDING_LAG_155.md. Znacznik z przyszłości jest wykluczany.",
       "gridPos": {
         "h": 9,
         "w": 12,
@@ -118,7 +118,7 @@
       "id": 1552,
       "type": "timeseries",
       "title": "Redis lag — jeszcze niedostarczone",
-      "description": "Brak serii oznacza wynik nieznany lub nieświeży. Nie zastępować braku zerem. Maksimum z replik, bez sumowania wspólnej grupy. Odczyt świeży do 120 s; szczegóły w docs/A35_REDIS_PENDING_LAG_155.md. Znacznik z przyszłości jest wykluczany.",
+      "description": "Brak serii oznacza wynik nieznany lub nieświeży. Nie zastępować braku zerem. Maksimum z replik, bez sumowania wspólnej grupy. Odczyt świeży do 120 s; szczegóły w docs/compliance/A35_REDIS_PENDING_LAG_155.md. Znacznik z przyszłości jest wykluczany.",
       "gridPos": {
         "h": 9,
         "w": 12,
