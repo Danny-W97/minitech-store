@@ -10,7 +10,7 @@ spec=importlib.util.spec_from_file_location('readiness',ROOT/'scripts/qa/audit_r
 class ReadinessTests(unittest.TestCase):
     def setUp(self):
         self.temp=tempfile.TemporaryDirectory();self.root=Path(self.temp.name)
-        files=['scripts/qa/contracts/p1-evidence.json','docs/AUDYT_APLIKACJI_2026-10-23.md','.github/workflows/ci.yml']
+        files=['scripts/qa/contracts/p1-evidence.json','docs/compliance/AUDYT_APLIKACJI_2026-10-23.md','.github/workflows/ci.yml']
         matrix=json.loads((ROOT/files[0]).read_text(encoding='utf-8'))['findings']
         files.extend(item['path'] for entry in matrix.values() for item in entry['evidence'])
         for name in set(files):
@@ -47,7 +47,7 @@ class ReadinessTests(unittest.TestCase):
         (self.root/'scripts/qa/unit/api-config.test.cjs').write_text('',encoding='utf-8')
         with self.assertRaisesRegex(ValueError,'evidence missing'):readiness.verify(self.root)
     def test_claiming_a_fix_without_updating_evidence_fails(self):
-        path=self.root/'docs/AUDYT_APLIKACJI_2026-10-23.md';text=path.read_text(encoding='utf-8');lines=text.splitlines()
+        path=self.root/'docs/compliance/AUDYT_APLIKACJI_2026-10-23.md';text=path.read_text(encoding='utf-8');lines=text.splitlines()
         for index,line in enumerate(lines):
             if line.startswith('| [A05]'):
                 columns=line.split('|');columns[-2]=' ✅ Wykonane ';lines[index]='|'.join(columns)

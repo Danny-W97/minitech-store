@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "policyVersion": "a43.40-2026-11-02.8",
-  "policySha256": "f808aa8dbdde8eb2cb248c7b2e585144cd3d15f64809b7e54f754a227c6b2348",
+  "policySha256": "cb40386e81581d337b3f9631fc8806d2bb4f1fc893688714566787c6fda177d0",
   "environment": "qa",
   "intent": "observe",
   "settings": {

@@ -11,7 +11,7 @@
       "sources": [
         "customer-service/src/main/java/org/demo/customerservice/export/AccountDataExportService.java"
       ],
-      "procedure": "docs/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md"
+      "procedure": "docs/compliance/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md"
     },
     "export-security": {
       "decision": "exported",
@@ -20,7 +20,7 @@
       "sources": [
         "customer-service/src/main/java/org/demo/customerservice/export/SecurityDataExportService.java"
       ],
-      "procedure": "docs/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md"
+      "procedure": "docs/compliance/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md"
     },
     "export-order": {
       "decision": "exported",
@@ -29,7 +29,7 @@
       "sources": [
         "order-service/src/main/java/org/demo/orderservice/export/OrderDataExportService.java"
       ],
-      "procedure": "docs/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md"
+      "procedure": "docs/compliance/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md"
     },
     "export-billing": {
       "decision": "exported",
@@ -38,7 +38,7 @@
       "sources": [
         "billing-service/src/main/java/org/demo/billingservice/export/InvoiceDataExportService.java"
       ],
-      "procedure": "docs/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md"
+      "procedure": "docs/compliance/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md"
     },
     "export-payment": {
       "decision": "exported",
@@ -47,7 +47,7 @@
       "sources": [
         "payment-service/src/main/java/org/demo/paymentservice/export/PaymentDataExportService.java"
       ],
-      "procedure": "docs/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md"
+      "procedure": "docs/compliance/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md"
     },
     "export-notification": {
       "decision": "exported",
@@ -56,7 +56,7 @@
       "sources": [
         "notification-service/src/main/java/org/demo/notificationservice/export/NotificationDataExportService.java"
       ],
-      "procedure": "docs/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md"
+      "procedure": "docs/compliance/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md"
     },
     "export-chat": {
       "decision": "exported",
@@ -65,7 +65,7 @@
       "sources": [
         "chat-service/src/main/java/org/demo/chatservice/export/ChatDataExportService.java"
       ],
-      "procedure": "docs/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md"
+      "procedure": "docs/compliance/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md"
     },
     "export-review": {
       "decision": "exported",
@@ -74,7 +74,7 @@
       "sources": [
         "review-service/src/main/java/org/demo/reviewservice/export/ReviewDataExportService.java"
       ],
-      "procedure": "docs/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md"
+      "procedure": "docs/compliance/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md"
     },
     "export-returns": {
       "decision": "exported",
@@ -83,7 +83,7 @@
       "sources": [
         "returns-service/src/main/java/org/demo/returnsservice/export/ReturnDataExportService.java"
       ],
-      "procedure": "docs/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md"
+      "procedure": "docs/compliance/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md"
     },
     "export-inventory": {
       "decision": "exported",
@@ -92,7 +92,7 @@
       "sources": [
         "inventory-service/src/main/java/org/demo/inventoryservice/export/InventoryDataExportService.java"
       ],
-      "procedure": "docs/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md"
+      "procedure": "docs/compliance/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md"
     },
     "export-promotion": {
       "decision": "exported",
@@ -101,7 +101,7 @@
       "sources": [
         "promotion-service/src/main/java/org/demo/promotionservice/export/CouponDataExportService.java"
       ],
-      "procedure": "docs/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md"
+      "procedure": "docs/compliance/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md"
     },
     "export-wishlist": {
       "decision": "exported",
@@ -110,7 +110,7 @@
       "sources": [
         "wishlist-service/src/main/java/org/demo/wishlistservice/export/WishlistDataExportService.java"
       ],
-      "procedure": "docs/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md"
+      "procedure": "docs/compliance/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md"
     },
     "export-recommendation": {
       "decision": "exported",
@@ -119,7 +119,7 @@
       "sources": [
         "recommendation-service/src/main/java/org/demo/recommendationservice/export/RecommendationDataExportService.java"
       ],
-      "procedure": "docs/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md"
+      "procedure": "docs/compliance/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md"
     },
     "subject-relation": {
       "decision": "qualification-only",
@@ -140,17 +140,17 @@
         "wishlist-service/src/main/java/org/demo/wishlistservice/export/WishlistDataExportService.java",
         "recommendation-service/src/main/java/org/demo/recommendationservice/export/RecommendationDataExportService.java"
       ],
-      "procedure": "docs/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md"
+      "procedure": "docs/compliance/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md"
     },
     "technical-state": {
       "decision": "excluded-operational",
       "reason": "Wersja, próba, stan wykonawczy, lease, termin retry lub identyfikator techniczny nie tworzy nowego eksportu biznesowego. Osobisty kontekst konkretnej sprawy można ocenić ręcznie bez wydania kluczy.",
       "ownership": "Najpierw dowód źródła z tabeli; sam techniczny ID/status nie uprawnia.",
       "sources": [
-        "docs/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md",
+        "docs/compliance/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md",
         "platform-security/src/main/java/org/demo/platformsecurity/OrderAccess.java"
       ],
-      "procedure": "docs/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md"
+      "procedure": "docs/compliance/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md"
     },
     "auth-material": {
       "decision": "excluded-secret",
@@ -158,20 +158,20 @@
       "ownership": "Nawet potwierdzony podmiot nie nadaje prawa do ujawnienia sekretów.",
       "sources": [
         "customer-service/src/main/java/org/demo/customerservice/export/SecurityDataExportService.java",
-        "docs/A43_OCENA_NOTATEK_I_DANYCH_BEZPIECZENSTWA.md",
+        "docs/compliance/A43_OCENA_NOTATEK_I_DANYCH_BEZPIECZENSTWA.md",
         "customer-service/src/main/java/org/demo/customerservice/privacy/PrivacyRequestStore.java"
       ],
-      "procedure": "docs/A43_OCENA_NOTATEK_I_DANYCH_BEZPIECZENSTWA.md"
+      "procedure": "docs/compliance/A43_OCENA_NOTATEK_I_DANYCH_BEZPIECZENSTWA.md"
     },
     "manual-context": {
       "decision": "manual-review",
       "reason": "Swobodny opis, tożsamość innej osoby, diagnostyka lub pozostałe dane osobowe: minimalny odczyt i semantyczna ocena/redakcja konkretnej sprawy.",
       "ownership": "Potwierdzenie podmiotu według grafu tabeli; brak wnioskowania z adresu/tekstu/hasza.",
       "sources": [
-        "docs/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md",
-        "docs/A43_OCENA_NOTATEK_I_DANYCH_BEZPIECZENSTWA.md"
+        "docs/compliance/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md",
+        "docs/compliance/A43_OCENA_NOTATEK_I_DANYCH_BEZPIECZENSTWA.md"
       ],
-      "procedure": "docs/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md"
+      "procedure": "docs/compliance/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md"
     },
     "business-copy": {
       "decision": "covered-copy",
@@ -192,17 +192,17 @@
         "wishlist-service/src/main/java/org/demo/wishlistservice/export/WishlistDataExportService.java",
         "recommendation-service/src/main/java/org/demo/recommendationservice/export/RecommendationDataExportService.java"
       ],
-      "procedure": "docs/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md"
+      "procedure": "docs/compliance/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md"
     },
     "reference-global": {
       "decision": "not-account-scoped",
       "reason": "Globalny katalog, konfiguracja, stan produktu lub licznik nie są własnym rekordem klienta; nie udostępnia całej tabeli przez brak klucza konta.",
       "ownership": "Brak bezpośredniej relacji właściciela; konkretna wyjątkowa treść osobowa wymaga ręcznej oceny.",
       "sources": [
-        "docs/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md",
-        "docs/A43_EKSPORT_REZERWACJI_KUPONOW.md"
+        "docs/compliance/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md",
+        "docs/compliance/A43_EKSPORT_REZERWACJI_KUPONOW.md"
       ],
-      "procedure": "docs/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md"
+      "procedure": "docs/compliance/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md"
     },
     "identity-email-key": {
       "decision": "excluded-operational",
@@ -212,46 +212,46 @@
         "payment-service/src/main/java/org/demo/paymentservice/outbox/PaymentOutboxEvent.java",
         "platform-security/src/main/java/org/demo/platformevents/EventIdentity.java"
       ],
-      "procedure": "docs/A43_PLAN_MIGRACJI_TOZSAMOSCI_ZDARZEN.md"
+      "procedure": "docs/compliance/A43_PLAN_MIGRACJI_TOZSAMOSCI_ZDARZEN.md"
     },
     "copy-procedure": {
       "decision": "separate-copy-procedure",
       "reason": "Surowa kopia nie jest eksportem osoby. Weryfikacja zakresu/podmiotu i odpowiednia procedura kopii/dostawcy A43.37–A43.39; bez deklaracji wykonania tych etapów.",
       "ownership": "Nigdy cały backup, log, provider payload lub profil przeglądarki na podstawie samego e-maila.",
       "sources": [
-        "docs/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md",
-        "docs/A43_PLAN_ZAMKNIECIA.md"
+        "docs/compliance/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md",
+        "docs/compliance/A43_PLAN_ZAMKNIECIA.md"
       ],
-      "procedure": "docs/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md"
+      "procedure": "docs/compliance/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md"
     },
     "integration-boundary": {
       "decision": "separate-copy-procedure",
       "reason": "Koordynator A43.31 i interfejs A43.32 udostępniają zakres automatyczny. Chat wymaga osobnego tokenu, swobodna treść ręcznej oceny, kopie odrębnych procedur; complete=false. Nie deklaruje wspólnej migawki ani zamknięcia A43.",
       "ownership": "Każda usługa ma własny wymagany dowód, Chat zachowuje osobny token.",
       "sources": [
-        "docs/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md",
-        "docs/A43_PLAN_ZAMKNIECIA.md"
+        "docs/compliance/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md",
+        "docs/compliance/A43_PLAN_ZAMKNIECIA.md"
       ],
-      "procedure": "docs/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md"
+      "procedure": "docs/compliance/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md"
     },
     "snapshot-limitation": {
       "decision": "excluded-operational",
       "reason": "Brak wspólnej migawki/odtworzenia nieprzechowywanej historii. Nie rekonstruować usuniętych danych ani wykonywać skutków workflow.",
       "ownership": "Tylko zapisane i prawidłowo powiązane dane.",
       "sources": [
-        "docs/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md"
+        "docs/compliance/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md"
       ],
-      "procedure": "docs/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md"
+      "procedure": "docs/compliance/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md"
     },
     "auth-lifecycle-manual": {
       "decision": "manual-review",
       "reason": "Niesekretne metadane cyklu sesji/resetu nie mają nowego automatycznego eksportu; ocena indywidualnej sprawy bez tokenów, hashy i rodzin sesji.",
       "ownership": "Stabilne customer_id z rekordu i właściwy aktywny podmiot; nie wnioskować historii po e-mailu.",
       "sources": [
-        "docs/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md",
+        "docs/compliance/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md",
         "customer-service/src/main/java/org/demo/customerservice/export/SecurityDataExportService.java"
       ],
-      "procedure": "docs/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md"
+      "procedure": "docs/compliance/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md"
     },
     "export-delivery": {
       "decision": "exported",
@@ -260,7 +260,7 @@
       "sources": [
         "delivery-service/src/main/java/org/demo/deliveryservice/export/ShipmentDataExportService.java"
       ],
-      "procedure": "docs/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md"
+      "procedure": "docs/compliance/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md"
     },
     "export-coordinator": {
       "decision": "exported",
@@ -270,7 +270,7 @@
         "customer-service/src/main/java/org/demo/customerservice/export/jobs/ExportCoordinator.java",
         "customer-service/src/main/java/org/demo/customerservice/export/jobs/ExportJobStore.java"
       ],
-      "procedure": "docs/A43_KOORDYNATOR_EKSPORTU.md"
+      "procedure": "docs/compliance/A43_KOORDYNATOR_EKSPORTU.md"
     },
     "privacy-protocol": {
       "decision": "exported",
@@ -282,7 +282,7 @@
         "chat-service/src/main/java/org/demo/chatservice/privacy/ChatPrivacyRequestStore.java",
         "chat-service/src/main/java/org/demo/chatservice/privacy/ChatPrivacyRequestController.java"
       ],
-      "procedure": "docs/A43_PROTOKOL_USUWANIA_KONTA.md"
+      "procedure": "docs/compliance/A43_PROTOKOL_USUWANIA_KONTA.md"
     },
     "privacy-marker": {
       "decision": "excluded-operational",
@@ -290,9 +290,9 @@
       "ownership": "customer_id dawnego konta + konkretne request_id; brak dopasowania po tekście/poczcie.",
       "sources": [
         "platform-security/src/main/java/org/demo/platformsecurity/privacy/PrivacyFenceStore.java",
-        "docs/A43_PROTOKOL_USUWANIA_KONTA.md"
+        "docs/compliance/A43_PROTOKOL_USUWANIA_KONTA.md"
       ],
-      "procedure": "docs/A43_PROTOKOL_USUWANIA_KONTA.md"
+      "procedure": "docs/compliance/A43_PROTOKOL_USUWANIA_KONTA.md"
     },
     "finance-marker": {
       "decision": "excluded-operational",
@@ -303,7 +303,7 @@
         "platform-security/src/main/java/org/demo/platformevents/EventIdentity.java",
         "order-service/src/main/java/org/demo/orderservice/privacy/FinancePrivacyJobs.java"
       ],
-      "procedure": "docs/A43_FINANSE_I_ZDARZENIA.md"
+      "procedure": "docs/compliance/A43_FINANSE_I_ZDARZENIA.md"
     },
     "restore-journal": {
       "decision": "excluded-operational",
@@ -314,7 +314,7 @@
         "order-service/src/main/resources/db/migration/V26__restore_journal_receipts.sql",
         "scripts/backup/privacy-journal.py"
       ],
-      "procedure": "docs/A43_BACKUPY_I_REJESTR_USUNIEC.md"
+      "procedure": "docs/compliance/A43_BACKUPY_I_REJESTR_USUNIEC.md"
     },
     "commerce-retention-protocol": {
       "decision": "excluded-operational",
@@ -365,7 +365,7 @@
         "order-service/src/main/java/org/demo/orderservice/privacy/CommerceRetentionFieldScopeEvidence.java",
         "order-service/src/main/resources/db/migration/V34__retention_field_scope_evidence.sql"
       ],
-      "procedure": "docs/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
+      "procedure": "docs/compliance/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
     }
   },
   "tables": {
@@ -374,7 +374,7 @@
       "ownership": "Żądanie/znacznik po stabilnym ID konta; bez e-maila. Status wg podglądu/capability/roli, surowe klucze i secret hash wyłączone.",
       "sources": [
         "billing-service/src/main/resources/db/migration/V12__account_privacy_fences.sql",
-        "docs/A43_PROTOKOL_USUWANIA_KONTA.md"
+        "docs/compliance/A43_PROTOKOL_USUWANIA_KONTA.md"
       ],
       "columns": {
         "customer_id": "subject-relation",
@@ -387,7 +387,7 @@
       "ownership": "Minimalny protokół po stabilnym ID/zgodnym request i wersji albo zweryfikowany alias starego zdarzenia; kontekst/wyjątki w instrukcji A43.36.",
       "sources": [
         "billing-service/src/main/resources/db/migration/V14__finance_privacy_guards.sql",
-        "docs/A43_FINANSE_I_ZDARZENIA.md"
+        "docs/compliance/A43_FINANSE_I_ZDARZENIA.md"
       ],
       "columns": {
         "customer_id": "finance-marker",
@@ -400,7 +400,7 @@
       "ownership": "Minimalny protokół po stabilnym ID/zgodnym request i wersji albo zweryfikowany alias starego zdarzenia; kontekst/wyjątki w instrukcji A43.36.",
       "sources": [
         "billing-service/src/main/resources/db/migration/V13__event_identity_aliases.sql",
-        "docs/A43_FINANSE_I_ZDARZENIA.md"
+        "docs/compliance/A43_FINANSE_I_ZDARZENIA.md"
       ],
       "columns": {
         "alias_id": "finance-marker",
@@ -415,7 +415,7 @@
         "billing-service/src/main/resources/db/migration/V7__durable_event_inbox.sql",
         "billing-service/src/main/resources/db/migration/V14__finance_privacy_guards.sql",
         "billing-service/src/main/resources/db/migration/V15__inbox_privacy_guard.sql",
-        "docs/A43_FINANSE_I_ZDARZENIA.md"
+        "docs/compliance/A43_FINANSE_I_ZDARZENIA.md"
       ],
       "columns": {
         "diagnostics_compacted_at": "technical-state",
@@ -484,7 +484,7 @@
         "billing-service/src/main/resources/db/migration/V9__business_queue_metrics.sql",
         "billing-service/src/main/resources/db/migration/V14__finance_privacy_guards.sql",
         "billing-service/src/main/resources/db/migration/V15__inbox_privacy_guard.sql",
-        "docs/A43_FINANSE_I_ZDARZENIA.md"
+        "docs/compliance/A43_FINANSE_I_ZDARZENIA.md"
       ],
       "columns": {
         "attempts": "technical-state",
@@ -553,7 +553,7 @@
       "ownership": "Żądanie/znacznik po stabilnym ID konta; bez e-maila. Status wg podglądu/capability/roli, surowe klucze i secret hash wyłączone.",
       "sources": [
         "chat-service/src/main/resources/db/migration/V5__account_privacy_fences.sql",
-        "docs/A43_PROTOKOL_USUWANIA_KONTA.md"
+        "docs/compliance/A43_PROTOKOL_USUWANIA_KONTA.md"
       ],
       "columns": {
         "customer_id": "subject-relation",
@@ -631,7 +631,7 @@
       "sources": [
         "chat-service/src/main/resources/db/migration/V6__conversation_privacy_requests.sql",
         "chat-service/src/main/java/org/demo/chatservice/privacy/ChatPrivacyRequestStore.java",
-        "docs/A43_USUWANIE_PROFILU_I_TRESCI.md"
+        "docs/compliance/A43_USUWANIE_PROFILU_I_TRESCI.md"
       ],
       "columns": {
         "conversation_id": "privacy-protocol",
@@ -705,7 +705,7 @@
       "ownership": "Żądanie/znacznik po stabilnym ID konta; bez e-maila. Status wg podglądu/capability/roli, surowe klucze i secret hash wyłączone.",
       "sources": [
         "customer-service/src/main/resources/db/migration/V19__account_privacy_fences.sql",
-        "docs/A43_PROTOKOL_USUWANIA_KONTA.md"
+        "docs/compliance/A43_PROTOKOL_USUWANIA_KONTA.md"
       ],
       "columns": {
         "customer_id": "subject-relation",
@@ -718,15 +718,15 @@
       "ownership": "Żądanie/znacznik po stabilnym ID konta; bez e-maila. Status wg podglądu/capability/roli, surowe klucze i secret hash wyłączone.",
       "sources": [
         "customer-service/src/main/resources/db/migration/V19__account_privacy_fences.sql",
-        "docs/A43_PROTOKOL_USUWANIA_KONTA.md",
+        "docs/compliance/A43_PROTOKOL_USUWANIA_KONTA.md",
         "customer-service/src/main/resources/db/migration/V20__account_privacy_cleanup.sql",
-        "docs/A43_USUWANIE_PROFILU_I_TRESCI.md",
+        "docs/compliance/A43_USUWANIE_PROFILU_I_TRESCI.md",
         "customer-service/src/main/resources/db/migration/V21__commerce_privacy_cleanup.sql",
-        "docs/A43_USUWANIE_DANYCH_ZAMOWIEN.md",
+        "docs/compliance/A43_USUWANIE_DANYCH_ZAMOWIEN.md",
         "customer-service/src/main/resources/db/migration/V22__finance_privacy_coordination.sql",
-        "docs/A43_FINANSE_I_ZDARZENIA.md",
+        "docs/compliance/A43_FINANSE_I_ZDARZENIA.md",
         "customer-service/src/main/resources/db/migration/V23__privacy_restore_journal.sql",
-        "docs/A43_BACKUPY_I_REJESTR_USUNIEC.md"
+        "docs/compliance/A43_BACKUPY_I_REJESTR_USUNIEC.md"
       ],
       "columns": {
         "confirmed_at": "privacy-protocol",
@@ -763,11 +763,11 @@
       "ownership": "Żądanie/znacznik po stabilnym ID konta; bez e-maila. Status wg podglądu/capability/roli, surowe klucze i secret hash wyłączone.",
       "sources": [
         "customer-service/src/main/resources/db/migration/V19__account_privacy_fences.sql",
-        "docs/A43_PROTOKOL_USUWANIA_KONTA.md",
+        "docs/compliance/A43_PROTOKOL_USUWANIA_KONTA.md",
         "customer-service/src/main/resources/db/migration/V20__account_privacy_cleanup.sql",
-        "docs/A43_USUWANIE_PROFILU_I_TRESCI.md",
+        "docs/compliance/A43_USUWANIE_PROFILU_I_TRESCI.md",
         "customer-service/src/main/resources/db/migration/V21__commerce_privacy_cleanup.sql",
-        "docs/A43_USUWANIE_DANYCH_ZAMOWIEN.md"
+        "docs/compliance/A43_USUWANIE_DANYCH_ZAMOWIEN.md"
       ],
       "columns": {
         "attempts": "technical-state",
@@ -917,7 +917,7 @@
       "ownership": "Singleton środowiska, bez identyfikatorów osoby.",
       "sources": [
         "customer-service/src/main/resources/db/migration/V23__privacy_restore_journal.sql",
-        "docs/A43_BACKUPY_I_REJESTR_USUNIEC.md"
+        "docs/compliance/A43_BACKUPY_I_REJESTR_USUNIEC.md"
       ],
       "columns": {
         "id": "restore-journal",
@@ -959,7 +959,7 @@
       "ownership": "Żądanie/znacznik po stabilnym ID konta; bez e-maila. Status wg podglądu/capability/roli, surowe klucze i secret hash wyłączone.",
       "sources": [
         "delivery-service/src/main/resources/db/migration/V7__account_privacy_fences.sql",
-        "docs/A43_PROTOKOL_USUWANIA_KONTA.md"
+        "docs/compliance/A43_PROTOKOL_USUWANIA_KONTA.md"
       ],
       "columns": {
         "customer_id": "subject-relation",
@@ -972,7 +972,7 @@
       "ownership": "Stabilny order_id -> Order.customer_id, zgodny znacznik konta i request_id; bez dopasowania email.",
       "sources": [
         "delivery-service/src/main/resources/db/migration/V8__commerce_privacy_guards.sql",
-        "docs/A43_USUWANIE_DANYCH_ZAMOWIEN.md"
+        "docs/compliance/A43_USUWANIE_DANYCH_ZAMOWIEN.md"
       ],
       "columns": {
         "order_id": "privacy-marker",
@@ -1044,7 +1044,7 @@
       "ownership": "Żądanie/znacznik po stabilnym ID konta; bez e-maila. Status wg podglądu/capability/roli, surowe klucze i secret hash wyłączone.",
       "sources": [
         "inventory-service/src/main/resources/db/migration/V10__account_privacy_fences.sql",
-        "docs/A43_PROTOKOL_USUWANIA_KONTA.md"
+        "docs/compliance/A43_PROTOKOL_USUWANIA_KONTA.md"
       ],
       "columns": {
         "customer_id": "subject-relation",
@@ -1057,7 +1057,7 @@
       "ownership": "Stabilny order_id -> Order.customer_id, zgodny znacznik konta i request_id; bez dopasowania email.",
       "sources": [
         "inventory-service/src/main/resources/db/migration/V11__commerce_privacy_guards.sql",
-        "docs/A43_USUWANIE_DANYCH_ZAMOWIEN.md"
+        "docs/compliance/A43_USUWANIE_DANYCH_ZAMOWIEN.md"
       ],
       "columns": {
         "order_id": "privacy-marker",
@@ -1144,7 +1144,7 @@
       "ownership": "Minimalny protokół po stabilnym ID/zgodnym request i wersji albo zweryfikowany alias starego zdarzenia; kontekst/wyjątki w instrukcji A43.36.",
       "sources": [
         "notification-service/src/main/resources/db/migration/V16__finance_privacy_guards.sql",
-        "docs/A43_FINANSE_I_ZDARZENIA.md"
+        "docs/compliance/A43_FINANSE_I_ZDARZENIA.md"
       ],
       "columns": {
         "customer_id": "finance-marker",
@@ -1156,7 +1156,7 @@
       "ownership": "Żądanie/znacznik po stabilnym ID konta; bez e-maila. Status wg podglądu/capability/roli, surowe klucze i secret hash wyłączone.",
       "sources": [
         "notification-service/src/main/resources/db/migration/V14__account_privacy_fences.sql",
-        "docs/A43_PROTOKOL_USUWANIA_KONTA.md"
+        "docs/compliance/A43_PROTOKOL_USUWANIA_KONTA.md"
       ],
       "columns": {
         "customer_id": "subject-relation",
@@ -1169,7 +1169,7 @@
       "ownership": "Minimalny protokół po stabilnym ID/zgodnym request i wersji albo zweryfikowany alias starego zdarzenia; kontekst/wyjątki w instrukcji A43.36.",
       "sources": [
         "notification-service/src/main/resources/db/migration/V16__finance_privacy_guards.sql",
-        "docs/A43_FINANSE_I_ZDARZENIA.md"
+        "docs/compliance/A43_FINANSE_I_ZDARZENIA.md"
       ],
       "columns": {
         "customer_id": "finance-marker",
@@ -1182,7 +1182,7 @@
       "ownership": "Minimalny protokół po stabilnym ID/zgodnym request i wersji albo zweryfikowany alias starego zdarzenia; kontekst/wyjątki w instrukcji A43.36.",
       "sources": [
         "notification-service/src/main/resources/db/migration/V15__event_identity_aliases.sql",
-        "docs/A43_FINANSE_I_ZDARZENIA.md"
+        "docs/compliance/A43_FINANSE_I_ZDARZENIA.md"
       ],
       "columns": {
         "alias_id": "finance-marker",
@@ -1196,7 +1196,7 @@
         "notification-service/src/main/resources/db/migration/V11__rejected_inbox_diagnostics_retention.sql",
         "notification-service/src/main/resources/db/migration/V8__durable_event_inbox.sql",
         "notification-service/src/main/resources/db/migration/V17__inbox_privacy_guard.sql",
-        "docs/A43_FINANSE_I_ZDARZENIA.md"
+        "docs/compliance/A43_FINANSE_I_ZDARZENIA.md"
       ],
       "columns": {
         "diagnostics_compacted_at": "technical-state",
@@ -1252,7 +1252,7 @@
         "notification-service/src/main/resources/db/migration/V7__notification_delivery_lease.sql",
         "notification-service/src/main/resources/db/migration/V9__business_queue_metrics.sql",
         "notification-service/src/main/resources/db/migration/V16__finance_privacy_guards.sql",
-        "docs/A43_FINANSE_I_ZDARZENIA.md"
+        "docs/compliance/A43_FINANSE_I_ZDARZENIA.md"
       ],
       "columns": {
         "attempt_count": "technical-state",
@@ -1285,7 +1285,7 @@
       "ownership": "Żądanie/znacznik po stabilnym ID konta; bez e-maila. Status wg podglądu/capability/roli, surowe klucze i secret hash wyłączone.",
       "sources": [
         "order-service/src/main/resources/db/migration/V23__account_privacy_fences.sql",
-        "docs/A43_PROTOKOL_USUWANIA_KONTA.md"
+        "docs/compliance/A43_PROTOKOL_USUWANIA_KONTA.md"
       ],
       "columns": {
         "customer_id": "subject-relation",
@@ -1298,7 +1298,7 @@
       "ownership": "Stabilny order_id -> Order.customer_id, zgodny znacznik konta i request_id; bez dopasowania email.",
       "sources": [
         "order-service/src/main/resources/db/migration/V24__commerce_privacy_guards.sql",
-        "docs/A43_USUWANIE_DANYCH_ZAMOWIEN.md"
+        "docs/compliance/A43_USUWANIE_DANYCH_ZAMOWIEN.md"
       ],
       "columns": {
         "order_id": "privacy-marker",
@@ -1312,7 +1312,7 @@
       "sources": [
         "order-service/src/main/java/org/demo/orderservice/privacy/CommerceRetentionJobs.java",
         "order-service/src/main/resources/db/migration/V27__commerce_retention_assessment.sql",
-        "docs/A43_RETENCJA_DANYCH_HANDLOWYCH.md",
+        "docs/compliance/A43_RETENCJA_DANYCH_HANDLOWYCH.md",
         "platform-security/src/main/resources/privacy/commerce-retention-field-scope.json",
         "platform-security/src/main/java/org/demo/platformsecurity/privacy/CommerceRetentionFieldScope.java",
         "order-service/src/main/java/org/demo/orderservice/privacy/CommerceRetentionFieldScopeEvidence.java",
@@ -1337,7 +1337,7 @@
       "sources": [
         "order-service/src/main/java/org/demo/orderservice/privacy/CommerceRetentionJobs.java",
         "order-service/src/main/resources/db/migration/V27__commerce_retention_assessment.sql",
-        "docs/A43_RETENCJA_DANYCH_HANDLOWYCH.md",
+        "docs/compliance/A43_RETENCJA_DANYCH_HANDLOWYCH.md",
         "order-service/src/main/java/org/demo/orderservice/privacy/CommerceRetentionHolds.java",
         "order-service/src/main/resources/db/migration/V31__commerce_retention_holds.sql",
         "order-service/src/main/java/org/demo/orderservice/privacy/CommerceRetentionWorkflow.java",
@@ -1372,9 +1372,9 @@
       "ownership": "Minimalny protokół po stabilnym ID/zgodnym request i wersji albo zweryfikowany alias starego zdarzenia; kontekst/wyjątki w instrukcji A43.36.",
       "sources": [
         "order-service/src/main/resources/db/migration/V25__finance_privacy_protocol.sql",
-        "docs/A43_FINANSE_I_ZDARZENIA.md",
+        "docs/compliance/A43_FINANSE_I_ZDARZENIA.md",
         "order-service/src/main/resources/db/migration/V26__restore_journal_receipts.sql",
-        "docs/A43_BACKUPY_I_REJESTR_USUNIEC.md"
+        "docs/compliance/A43_BACKUPY_I_REJESTR_USUNIEC.md"
       ],
       "columns": {
         "customer_id": "finance-marker",
@@ -1390,7 +1390,7 @@
       "ownership": "Minimalny protokół po stabilnym ID/zgodnym request i wersji albo zweryfikowany alias starego zdarzenia; kontekst/wyjątki w instrukcji A43.36.",
       "sources": [
         "order-service/src/main/resources/db/migration/V25__finance_privacy_protocol.sql",
-        "docs/A43_FINANSE_I_ZDARZENIA.md"
+        "docs/compliance/A43_FINANSE_I_ZDARZENIA.md"
       ],
       "columns": {
         "attempts": "finance-marker",
@@ -1412,7 +1412,7 @@
       "ownership": "Minimalny protokół po stabilnym ID/zgodnym request i wersji albo zweryfikowany alias starego zdarzenia; kontekst/wyjątki w instrukcji A43.36.",
       "sources": [
         "order-service/src/main/resources/db/migration/V25__finance_privacy_protocol.sql",
-        "docs/A43_FINANSE_I_ZDARZENIA.md"
+        "docs/compliance/A43_FINANSE_I_ZDARZENIA.md"
       ],
       "columns": {
         "order_id": "finance-marker",
@@ -1486,7 +1486,7 @@
         "order-service/src/main/resources/db/migration/V8__add_delivery_selection.sql",
         "order-service/src/main/resources/db/migration/V9__add_delivery_schedule.sql",
         "order-service/src/main/resources/db/migration/V24__commerce_privacy_guards.sql",
-        "docs/A43_USUWANIE_DANYCH_ZAMOWIEN.md"
+        "docs/compliance/A43_USUWANIE_DANYCH_ZAMOWIEN.md"
       ],
       "columns": {
         "checkout_principal": "technical-state",
@@ -1541,7 +1541,7 @@
       "ownership": "Żądanie/znacznik po stabilnym ID konta; bez e-maila. Status wg podglądu/capability/roli, surowe klucze i secret hash wyłączone.",
       "sources": [
         "payment-service/src/main/resources/db/migration/V18__account_privacy_fences.sql",
-        "docs/A43_PROTOKOL_USUWANIA_KONTA.md"
+        "docs/compliance/A43_PROTOKOL_USUWANIA_KONTA.md"
       ],
       "columns": {
         "customer_id": "subject-relation",
@@ -1554,7 +1554,7 @@
       "ownership": "Minimalny protokół po stabilnym ID/zgodnym request i wersji albo zweryfikowany alias starego zdarzenia; kontekst/wyjątki w instrukcji A43.36.",
       "sources": [
         "payment-service/src/main/resources/db/migration/V20__finance_privacy_guards.sql",
-        "docs/A43_FINANSE_I_ZDARZENIA.md"
+        "docs/compliance/A43_FINANSE_I_ZDARZENIA.md"
       ],
       "columns": {
         "customer_id": "finance-marker",
@@ -1611,7 +1611,7 @@
         "payment-service/src/main/resources/db/migration/V6__add_invoice_id_to_outbox.sql",
         "payment-service/src/main/resources/db/migration/V9__outbox_publication_lease.sql",
         "payment-service/src/main/resources/db/migration/V19__versioned_payment_identity.sql",
-        "docs/A43_FINANSE_I_ZDARZENIA.md"
+        "docs/compliance/A43_FINANSE_I_ZDARZENIA.md"
       ],
       "columns": {
         "amount": "business-copy",
@@ -1734,7 +1734,7 @@
       "ownership": "Żądanie/znacznik po stabilnym ID konta; bez e-maila. Status wg podglądu/capability/roli, surowe klucze i secret hash wyłączone.",
       "sources": [
         "product-service/src/main/resources/db/migration/V12__account_privacy_fences.sql",
-        "docs/A43_PROTOKOL_USUWANIA_KONTA.md"
+        "docs/compliance/A43_PROTOKOL_USUWANIA_KONTA.md"
       ],
       "columns": {
         "customer_id": "subject-relation",
@@ -1814,7 +1814,7 @@
       "ownership": "Żądanie/znacznik po stabilnym ID konta; bez e-maila. Status wg podglądu/capability/roli, surowe klucze i secret hash wyłączone.",
       "sources": [
         "promotion-service/src/main/resources/db/migration/V8__account_privacy_fences.sql",
-        "docs/A43_PROTOKOL_USUWANIA_KONTA.md"
+        "docs/compliance/A43_PROTOKOL_USUWANIA_KONTA.md"
       ],
       "columns": {
         "customer_id": "subject-relation",
@@ -1827,7 +1827,7 @@
       "ownership": "Stabilny order_id -> Order.customer_id, zgodny znacznik konta i request_id; bez dopasowania email.",
       "sources": [
         "promotion-service/src/main/resources/db/migration/V9__commerce_privacy_guards.sql",
-        "docs/A43_USUWANIE_DANYCH_ZAMOWIEN.md"
+        "docs/compliance/A43_USUWANIE_DANYCH_ZAMOWIEN.md"
       ],
       "columns": {
         "order_id": "privacy-marker",
@@ -1935,7 +1935,7 @@
       "ownership": "Żądanie/znacznik po stabilnym ID konta; bez e-maila. Status wg podglądu/capability/roli, surowe klucze i secret hash wyłączone.",
       "sources": [
         "recommendation-service/src/main/resources/db/migration/V4__account_privacy_fences.sql",
-        "docs/A43_PROTOKOL_USUWANIA_KONTA.md"
+        "docs/compliance/A43_PROTOKOL_USUWANIA_KONTA.md"
       ],
       "columns": {
         "customer_id": "subject-relation",
@@ -1965,7 +1965,7 @@
       "ownership": "Żądanie/znacznik po stabilnym ID konta; bez e-maila. Status wg podglądu/capability/roli, surowe klucze i secret hash wyłączone.",
       "sources": [
         "returns-service/src/main/resources/db/migration/V4__account_privacy_fences.sql",
-        "docs/A43_PROTOKOL_USUWANIA_KONTA.md"
+        "docs/compliance/A43_PROTOKOL_USUWANIA_KONTA.md"
       ],
       "columns": {
         "customer_id": "subject-relation",
@@ -1978,7 +1978,7 @@
       "ownership": "Stabilny order_id -> Order.customer_id, zgodny znacznik konta i request_id; bez dopasowania email.",
       "sources": [
         "returns-service/src/main/resources/db/migration/V5__commerce_privacy_guards.sql",
-        "docs/A43_USUWANIE_DANYCH_ZAMOWIEN.md"
+        "docs/compliance/A43_USUWANIE_DANYCH_ZAMOWIEN.md"
       ],
       "columns": {
         "order_id": "privacy-marker",
@@ -2032,7 +2032,7 @@
         "returns-service/src/main/resources/db/migration/V2__index_return_windows.sql",
         "returns-service/src/main/resources/db/migration/V3__verified_return_workflow.sql",
         "returns-service/src/main/resources/db/migration/V5__commerce_privacy_guards.sql",
-        "docs/A43_USUWANIE_DANYCH_ZAMOWIEN.md"
+        "docs/compliance/A43_USUWANIE_DANYCH_ZAMOWIEN.md"
       ],
       "columns": {
         "created_at": "export-returns",
@@ -2057,7 +2057,7 @@
       "ownership": "Żądanie/znacznik po stabilnym ID konta; bez e-maila. Status wg podglądu/capability/roli, surowe klucze i secret hash wyłączone.",
       "sources": [
         "review-service/src/main/resources/db/migration/V3__account_privacy_fences.sql",
-        "docs/A43_PROTOKOL_USUWANIA_KONTA.md"
+        "docs/compliance/A43_PROTOKOL_USUWANIA_KONTA.md"
       ],
       "columns": {
         "customer_id": "subject-relation",
@@ -2070,7 +2070,7 @@
       "ownership": "Dawny stabilny customer_id i potwierdzony zakres recenzji; klucze pseudonimowe, bez dopasowania po email.",
       "sources": [
         "review-service/src/main/resources/db/migration/V4__review_privacy_keys.sql",
-        "docs/A43_USUWANIE_PROFILU_I_TRESCI.md"
+        "docs/compliance/A43_USUWANIE_PROFILU_I_TRESCI.md"
       ],
       "columns": {
         "customer_id": "subject-relation",
@@ -2104,7 +2104,7 @@
       "ownership": "Żądanie/znacznik po stabilnym ID konta; bez e-maila. Status wg podglądu/capability/roli, surowe klucze i secret hash wyłączone.",
       "sources": [
         "wishlist-service/src/main/resources/db/migration/V3__account_privacy_fences.sql",
-        "docs/A43_PROTOKOL_USUWANIA_KONTA.md"
+        "docs/compliance/A43_PROTOKOL_USUWANIA_KONTA.md"
       ],
       "columns": {
         "customer_id": "subject-relation",
@@ -2132,7 +2132,7 @@
       "sources": [
         "platform-security/src/main/java/org/demo/platformsecurity/privacy/CommerceRetentionSourceOutbox.java",
         "returns-service/src/main/resources/db/migration/V6__commerce_retention_source_outbox.sql",
-        "docs/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
+        "docs/compliance/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
       ],
       "columns": {
         "attempts": "commerce-retention-protocol",
@@ -2158,7 +2158,7 @@
       "sources": [
         "platform-security/src/main/java/org/demo/platformsecurity/privacy/CommerceRetentionSourceOutbox.java",
         "returns-service/src/main/resources/db/migration/V6__commerce_retention_source_outbox.sql",
-        "docs/A43_RETENCJA_DANYCH_HANDLOWYCH.md",
+        "docs/compliance/A43_RETENCJA_DANYCH_HANDLOWYCH.md",
         "returns-service/src/main/resources/db/migration/V7__trusted_peer_retention_clock.sql",
         "platform-security/src/main/java/org/demo/platformsecurity/privacy/PeerRetentionEvidence.java",
         "returns-service/src/main/resources/db/migration/V9__durable_retention_write_fence.sql",
@@ -2187,7 +2187,7 @@
       "sources": [
         "platform-security/src/main/java/org/demo/platformsecurity/privacy/CommerceRetentionSourceOutbox.java",
         "inventory-service/src/main/resources/db/migration/V12__commerce_retention_source_outbox.sql",
-        "docs/A43_RETENCJA_DANYCH_HANDLOWYCH.md",
+        "docs/compliance/A43_RETENCJA_DANYCH_HANDLOWYCH.md",
         "inventory-service/src/main/java/org/demo/inventoryservice/privacy/InventoryRetentionEvidence.java",
         "inventory-service/src/main/resources/db/migration/V13__trusted_inventory_retention_clock.sql",
         "platform-security/src/main/java/org/demo/platformsecurity/privacy/InventoryRetentionProtocol.java",
@@ -2221,7 +2221,7 @@
       "sources": [
         "platform-security/src/main/java/org/demo/platformsecurity/privacy/CommerceRetentionSourceOutbox.java",
         "inventory-service/src/main/resources/db/migration/V12__commerce_retention_source_outbox.sql",
-        "docs/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
+        "docs/compliance/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
       ],
       "columns": {
         "attempts": "commerce-retention-protocol",
@@ -2247,7 +2247,7 @@
       "sources": [
         "platform-security/src/main/java/org/demo/platformsecurity/privacy/CommerceRetentionSourceOutbox.java",
         "promotion-service/src/main/resources/db/migration/V10__commerce_retention_source_outbox.sql",
-        "docs/A43_RETENCJA_DANYCH_HANDLOWYCH.md",
+        "docs/compliance/A43_RETENCJA_DANYCH_HANDLOWYCH.md",
         "promotion-service/src/main/resources/db/migration/V11__trusted_peer_retention_clock.sql",
         "platform-security/src/main/java/org/demo/platformsecurity/privacy/PeerRetentionEvidence.java",
         "promotion-service/src/main/resources/db/migration/V12__durable_retention_write_fence.sql",
@@ -2276,7 +2276,7 @@
       "sources": [
         "platform-security/src/main/java/org/demo/platformsecurity/privacy/CommerceRetentionSourceOutbox.java",
         "promotion-service/src/main/resources/db/migration/V10__commerce_retention_source_outbox.sql",
-        "docs/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
+        "docs/compliance/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
       ],
       "columns": {
         "attempts": "commerce-retention-protocol",
@@ -2302,7 +2302,7 @@
       "sources": [
         "platform-security/src/main/java/org/demo/platformsecurity/privacy/CommerceRetentionSourceOutbox.java",
         "delivery-service/src/main/resources/db/migration/V9__commerce_retention_source_outbox.sql",
-        "docs/A43_RETENCJA_DANYCH_HANDLOWYCH.md",
+        "docs/compliance/A43_RETENCJA_DANYCH_HANDLOWYCH.md",
         "delivery-service/src/main/resources/db/migration/V10__trusted_peer_retention_clock.sql",
         "platform-security/src/main/java/org/demo/platformsecurity/privacy/PeerRetentionEvidence.java",
         "delivery-service/src/main/resources/db/migration/V12__durable_retention_write_fence.sql",
@@ -2331,7 +2331,7 @@
       "sources": [
         "platform-security/src/main/java/org/demo/platformsecurity/privacy/CommerceRetentionSourceOutbox.java",
         "delivery-service/src/main/resources/db/migration/V9__commerce_retention_source_outbox.sql",
-        "docs/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
+        "docs/compliance/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
       ],
       "columns": {
         "attempts": "commerce-retention-protocol",
@@ -2357,7 +2357,7 @@
       "sources": [
         "platform-security/src/main/java/org/demo/platformsecurity/privacy/CommerceRetentionSourceOutbox.java",
         "payment-service/src/main/resources/db/migration/V21__commerce_retention_source_outbox.sql",
-        "docs/A43_RETENCJA_DANYCH_HANDLOWYCH.md",
+        "docs/compliance/A43_RETENCJA_DANYCH_HANDLOWYCH.md",
         "payment-service/src/main/resources/db/migration/V22__trusted_peer_retention_clock.sql",
         "platform-security/src/main/java/org/demo/platformsecurity/privacy/PeerRetentionEvidence.java",
         "payment-service/src/main/resources/db/migration/V23__durable_retention_write_fence.sql",
@@ -2386,7 +2386,7 @@
       "sources": [
         "platform-security/src/main/java/org/demo/platformsecurity/privacy/CommerceRetentionSourceOutbox.java",
         "payment-service/src/main/resources/db/migration/V21__commerce_retention_source_outbox.sql",
-        "docs/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
+        "docs/compliance/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
       ],
       "columns": {
         "attempts": "commerce-retention-protocol",
@@ -2412,7 +2412,7 @@
       "sources": [
         "platform-security/src/main/java/org/demo/platformsecurity/privacy/CommerceRetentionSourceOutbox.java",
         "billing-service/src/main/resources/db/migration/V16__commerce_retention_source_outbox.sql",
-        "docs/A43_RETENCJA_DANYCH_HANDLOWYCH.md",
+        "docs/compliance/A43_RETENCJA_DANYCH_HANDLOWYCH.md",
         "billing-service/src/main/resources/db/migration/V17__trusted_peer_retention_clock.sql",
         "platform-security/src/main/java/org/demo/platformsecurity/privacy/PeerRetentionEvidence.java",
         "billing-service/src/main/resources/db/migration/V18__durable_retention_write_fence.sql",
@@ -2441,7 +2441,7 @@
       "sources": [
         "platform-security/src/main/java/org/demo/platformsecurity/privacy/CommerceRetentionSourceOutbox.java",
         "billing-service/src/main/resources/db/migration/V16__commerce_retention_source_outbox.sql",
-        "docs/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
+        "docs/compliance/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
       ],
       "columns": {
         "attempts": "commerce-retention-protocol",
@@ -2467,7 +2467,7 @@
       "sources": [
         "platform-security/src/main/java/org/demo/platformsecurity/privacy/CommerceRetentionSourceOutbox.java",
         "notification-service/src/main/resources/db/migration/V18__commerce_retention_source_outbox.sql",
-        "docs/A43_RETENCJA_DANYCH_HANDLOWYCH.md",
+        "docs/compliance/A43_RETENCJA_DANYCH_HANDLOWYCH.md",
         "notification-service/src/main/resources/db/migration/V19__trusted_peer_retention_clock.sql",
         "platform-security/src/main/java/org/demo/platformsecurity/privacy/PeerRetentionEvidence.java",
         "notification-service/src/main/resources/db/migration/V20__durable_retention_write_fence.sql",
@@ -2496,7 +2496,7 @@
       "sources": [
         "platform-security/src/main/java/org/demo/platformsecurity/privacy/CommerceRetentionSourceOutbox.java",
         "notification-service/src/main/resources/db/migration/V18__commerce_retention_source_outbox.sql",
-        "docs/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
+        "docs/compliance/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
       ],
       "columns": {
         "attempts": "commerce-retention-protocol",
@@ -2522,7 +2522,7 @@
       "sources": [
         "order-service/src/main/java/org/demo/orderservice/privacy/CommerceRetentionBindings.java",
         "order-service/src/main/resources/db/migration/V28__commerce_retention_bindings.sql",
-        "docs/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
+        "docs/compliance/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
       ],
       "columns": {
         "attempts": "commerce-retention-protocol",
@@ -2552,7 +2552,7 @@
       "sources": [
         "order-service/src/main/java/org/demo/orderservice/privacy/CommerceRetentionOrderEvidence.java",
         "order-service/src/main/resources/db/migration/V29__trusted_order_retention_clock.sql",
-        "docs/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
+        "docs/compliance/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
       ],
       "columns": {
         "created_at": "commerce-retention-protocol",
@@ -2570,7 +2570,7 @@
       "sources": [
         "order-service/src/main/java/org/demo/orderservice/privacy/CommerceRetentionPeerCollector.java",
         "order-service/src/main/resources/db/migration/V30__peer_retention_receipts.sql",
-        "docs/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
+        "docs/compliance/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
       ],
       "columns": {
         "binding_epoch": "commerce-retention-protocol",
@@ -2591,7 +2591,7 @@
       "sources": [
         "order-service/src/main/java/org/demo/orderservice/privacy/CommerceRetentionHolds.java",
         "order-service/src/main/resources/db/migration/V31__commerce_retention_holds.sql",
-        "docs/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
+        "docs/compliance/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
       ],
       "columns": {
         "created_at": "commerce-retention-protocol",
@@ -2608,7 +2608,7 @@
       "sources": [
         "order-service/src/main/java/org/demo/orderservice/privacy/CommerceRetentionHolds.java",
         "order-service/src/main/resources/db/migration/V31__commerce_retention_holds.sql",
-        "docs/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
+        "docs/compliance/A43_RETENCJA_DANYCH_HANDLOWYCH.md"
       ],
       "columns": {
         "created_at": "commerce-retention-protocol",
@@ -2626,12 +2626,12 @@
       "sources": [
         "order-service/src/main/java/org/demo/orderservice/privacy/CommerceRetentionSourceReceipts.java",
         "order-service/src/main/resources/db/migration/V38__source_guard_observation_receipts.sql",
-        "docs/A43_TRWALE_OBSERWACJE_ZRODEL_127.md",
+        "docs/compliance/A43_TRWALE_OBSERWACJE_ZRODEL_127.md",
         "order-service/src/main/resources/db/migration/V42__inventory_guard_observation_receipt.sql",
         "inventory-service/src/main/java/org/demo/inventoryservice/privacy/InventoryRetentionController.java",
-        "docs/A43_POKRYCIE_BLOKAD_D02_136.md",
+        "docs/compliance/A43_POKRYCIE_BLOKAD_D02_136.md",
         "order-service/src/main/resources/db/migration/V43__source_hold_observation_state.sql",
-        "docs/A43_TRWALE_BLOKADY_RETURNS_137.md"
+        "docs/compliance/A43_TRWALE_BLOKADY_RETURNS_137.md"
       ],
       "columns": {
         "binding_epoch": "commerce-retention-protocol",
@@ -2657,7 +2657,7 @@
       "sources": [
         "order-service/src/main/java/org/demo/orderservice/privacy/CommerceRetentionIntents.java",
         "order-service/src/main/resources/db/migration/V39__retention_intent_registry.sql",
-        "docs/A43_REJESTR_INTENCJI_D02_128.md"
+        "docs/compliance/A43_REJESTR_INTENCJI_D02_128.md"
       ],
       "columns": {
         "created_at": "commerce-retention-protocol",
@@ -2683,7 +2683,7 @@
       "sources": [
         "order-service/src/main/java/org/demo/orderservice/privacy/CommerceRetentionIntents.java",
         "order-service/src/main/resources/db/migration/V39__retention_intent_registry.sql",
-        "docs/A43_REJESTR_INTENCJI_D02_128.md"
+        "docs/compliance/A43_REJESTR_INTENCJI_D02_128.md"
       ],
       "columns": {
         "created_at": "commerce-retention-protocol",
@@ -2699,10 +2699,10 @@
       "sources": [
         "order-service/src/main/java/org/demo/orderservice/privacy/CommerceRetentionObservationRounds.java",
         "order-service/src/main/resources/db/migration/V40__retention_observation_rounds.sql",
-        "docs/A43_TRWALY_REJESTR_RUND_OBSERWACJI_132.md",
+        "docs/compliance/A43_TRWALY_REJESTR_RUND_OBSERWACJI_132.md",
         "order-service/src/main/java/org/demo/orderservice/privacy/CommerceRetentionRoundRecovery.java",
         "order-service/src/main/resources/db/migration/V41__retention_round_recovery_claim.sql",
-        "docs/A43_ODZYSKIWANIE_RUND_TYLKO_RELEASE_134.md"
+        "docs/compliance/A43_ODZYSKIWANIE_RUND_TYLKO_RELEASE_134.md"
       ],
       "columns": {
         "created_at": "commerce-retention-protocol",
@@ -2724,7 +2724,7 @@
       "sources": [
         "order-service/src/main/java/org/demo/orderservice/privacy/CommerceRetentionObservationRounds.java",
         "order-service/src/main/resources/db/migration/V40__retention_observation_rounds.sql",
-        "docs/A43_TRWALY_REJESTR_RUND_OBSERWACJI_132.md"
+        "docs/compliance/A43_TRWALY_REJESTR_RUND_OBSERWACJI_132.md"
       ],
       "columns": {
         "binding_epoch": "commerce-retention-protocol",
@@ -2741,7 +2741,7 @@
       "sources": [
         "platform-security/src/main/java/org/demo/platformsecurity/privacy/CommerceRetentionWriteFence.java",
         "returns-service/src/main/resources/db/migration/V11__retention_fence_replay_markers.sql",
-        "docs/A43_OCHRONA_POWTORZEN_PREPARE_133.md"
+        "docs/compliance/A43_OCHRONA_POWTORZEN_PREPARE_133.md"
       ],
       "columns": {
         "binding_epoch": "commerce-retention-protocol",
@@ -2756,7 +2756,7 @@
       "sources": [
         "platform-security/src/main/java/org/demo/platformsecurity/privacy/CommerceRetentionWriteFence.java",
         "payment-service/src/main/resources/db/migration/V24__retention_fence_replay_markers.sql",
-        "docs/A43_OCHRONA_POWTORZEN_PREPARE_133.md"
+        "docs/compliance/A43_OCHRONA_POWTORZEN_PREPARE_133.md"
       ],
       "columns": {
         "binding_epoch": "commerce-retention-protocol",
@@ -2771,7 +2771,7 @@
       "sources": [
         "platform-security/src/main/java/org/demo/platformsecurity/privacy/CommerceRetentionWriteFence.java",
         "inventory-service/src/main/resources/db/migration/V15__retention_fence_replay_markers.sql",
-        "docs/A43_OCHRONA_POWTORZEN_PREPARE_133.md"
+        "docs/compliance/A43_OCHRONA_POWTORZEN_PREPARE_133.md"
       ],
       "columns": {
         "binding_epoch": "commerce-retention-protocol",
@@ -2786,7 +2786,7 @@
       "sources": [
         "platform-security/src/main/java/org/demo/platformsecurity/privacy/CommerceRetentionWriteFence.java",
         "promotion-service/src/main/resources/db/migration/V13__retention_fence_replay_markers.sql",
-        "docs/A43_OCHRONA_POWTORZEN_PREPARE_133.md"
+        "docs/compliance/A43_OCHRONA_POWTORZEN_PREPARE_133.md"
       ],
       "columns": {
         "binding_epoch": "commerce-retention-protocol",
@@ -2801,7 +2801,7 @@
       "sources": [
         "platform-security/src/main/java/org/demo/platformsecurity/privacy/CommerceRetentionWriteFence.java",
         "delivery-service/src/main/resources/db/migration/V13__retention_fence_replay_markers.sql",
-        "docs/A43_OCHRONA_POWTORZEN_PREPARE_133.md"
+        "docs/compliance/A43_OCHRONA_POWTORZEN_PREPARE_133.md"
       ],
       "columns": {
         "binding_epoch": "commerce-retention-protocol",
@@ -2816,7 +2816,7 @@
       "sources": [
         "platform-security/src/main/java/org/demo/platformsecurity/privacy/CommerceRetentionWriteFence.java",
         "billing-service/src/main/resources/db/migration/V19__retention_fence_replay_markers.sql",
-        "docs/A43_OCHRONA_POWTORZEN_PREPARE_133.md"
+        "docs/compliance/A43_OCHRONA_POWTORZEN_PREPARE_133.md"
       ],
       "columns": {
         "binding_epoch": "commerce-retention-protocol",
@@ -2831,7 +2831,7 @@
       "sources": [
         "platform-security/src/main/java/org/demo/platformsecurity/privacy/CommerceRetentionWriteFence.java",
         "notification-service/src/main/resources/db/migration/V21__retention_fence_replay_markers.sql",
-        "docs/A43_OCHRONA_POWTORZEN_PREPARE_133.md"
+        "docs/compliance/A43_OCHRONA_POWTORZEN_PREPARE_133.md"
       ],
       "columns": {
         "binding_epoch": "commerce-retention-protocol",
@@ -2846,7 +2846,7 @@
       "sources": [
         "platform-security/src/main/java/org/demo/platformsecurity/privacy/CommerceRetentionSourceHolds.java",
         "returns-service/src/main/resources/db/migration/V12__durable_source_retention_holds.sql",
-        "docs/A43_TRWALE_BLOKADY_WSZYSTKICH_ZRODEL_138.md"
+        "docs/compliance/A43_TRWALE_BLOKADY_WSZYSTKICH_ZRODEL_138.md"
       ],
       "columns": {
         "hold_id": "commerce-retention-protocol",
@@ -2864,7 +2864,7 @@
       "sources": [
         "platform-security/src/main/java/org/demo/platformsecurity/privacy/CommerceRetentionSourceHolds.java",
         "payment-service/src/main/resources/db/migration/V25__durable_source_retention_holds.sql",
-        "docs/A43_TRWALE_BLOKADY_WSZYSTKICH_ZRODEL_138.md"
+        "docs/compliance/A43_TRWALE_BLOKADY_WSZYSTKICH_ZRODEL_138.md"
       ],
       "columns": {
         "hold_id": "commerce-retention-protocol",
@@ -2882,7 +2882,7 @@
       "sources": [
         "platform-security/src/main/java/org/demo/platformsecurity/privacy/CommerceRetentionSourceHolds.java",
         "inventory-service/src/main/resources/db/migration/V16__durable_source_retention_holds.sql",
-        "docs/A43_TRWALE_BLOKADY_WSZYSTKICH_ZRODEL_138.md"
+        "docs/compliance/A43_TRWALE_BLOKADY_WSZYSTKICH_ZRODEL_138.md"
       ],
       "columns": {
         "hold_id": "commerce-retention-protocol",
@@ -2900,7 +2900,7 @@
       "sources": [
         "platform-security/src/main/java/org/demo/platformsecurity/privacy/CommerceRetentionSourceHolds.java",
         "promotion-service/src/main/resources/db/migration/V14__durable_source_retention_holds.sql",
-        "docs/A43_TRWALE_BLOKADY_WSZYSTKICH_ZRODEL_138.md"
+        "docs/compliance/A43_TRWALE_BLOKADY_WSZYSTKICH_ZRODEL_138.md"
       ],
       "columns": {
         "hold_id": "commerce-retention-protocol",
@@ -2918,7 +2918,7 @@
       "sources": [
         "platform-security/src/main/java/org/demo/platformsecurity/privacy/CommerceRetentionSourceHolds.java",
         "delivery-service/src/main/resources/db/migration/V14__durable_source_retention_holds.sql",
-        "docs/A43_TRWALE_BLOKADY_WSZYSTKICH_ZRODEL_138.md"
+        "docs/compliance/A43_TRWALE_BLOKADY_WSZYSTKICH_ZRODEL_138.md"
       ],
       "columns": {
         "hold_id": "commerce-retention-protocol",
@@ -2936,7 +2936,7 @@
       "sources": [
         "platform-security/src/main/java/org/demo/platformsecurity/privacy/CommerceRetentionSourceHolds.java",
         "billing-service/src/main/resources/db/migration/V20__durable_source_retention_holds.sql",
-        "docs/A43_TRWALE_BLOKADY_WSZYSTKICH_ZRODEL_138.md"
+        "docs/compliance/A43_TRWALE_BLOKADY_WSZYSTKICH_ZRODEL_138.md"
       ],
       "columns": {
         "hold_id": "commerce-retention-protocol",
@@ -2954,7 +2954,7 @@
       "sources": [
         "platform-security/src/main/java/org/demo/platformsecurity/privacy/CommerceRetentionSourceHolds.java",
         "notification-service/src/main/resources/db/migration/V22__durable_source_retention_holds.sql",
-        "docs/A43_TRWALE_BLOKADY_WSZYSTKICH_ZRODEL_138.md"
+        "docs/compliance/A43_TRWALE_BLOKADY_WSZYSTKICH_ZRODEL_138.md"
       ],
       "columns": {
         "hold_id": "commerce-retention-protocol",
@@ -2972,7 +2972,7 @@
       "sources": [
         "order-service/src/main/java/org/demo/orderservice/privacy/CommerceRetentionHoldIntake.java",
         "order-service/src/main/resources/db/migration/V44__retention_hold_request_intake.sql",
-        "docs/A43_PRZYJMOWANIE_WNIOSKOW_BLOKAD_139.md"
+        "docs/compliance/A43_PRZYJMOWANIE_WNIOSKOW_BLOKAD_139.md"
       ],
       "columns": {
         "request_id": "commerce-retention-protocol",
@@ -2991,7 +2991,7 @@
       "sources": [
         "order-service/src/main/java/org/demo/orderservice/privacy/CommerceRetentionHoldIntake.java",
         "order-service/src/main/resources/db/migration/V44__retention_hold_request_intake.sql",
-        "docs/A43_PRZYJMOWANIE_WNIOSKOW_BLOKAD_139.md"
+        "docs/compliance/A43_PRZYJMOWANIE_WNIOSKOW_BLOKAD_139.md"
       ],
       "columns": {
         "request_id": "commerce-retention-protocol",
@@ -3006,7 +3006,7 @@
       "sources": [
         "order-service/src/main/java/org/demo/orderservice/privacy/CommerceRetentionHoldDelivery.java",
         "order-service/src/main/resources/db/migration/V45__retention_hold_delivery_history.sql",
-        "docs/A43_DOSTARCZANIE_BLOKAD_DO_ZRODEL_140.md"
+        "docs/compliance/A43_DOSTARCZANIE_BLOKAD_DO_ZRODEL_140.md"
       ],
       "columns": {
         "request_id": "commerce-retention-protocol",
@@ -3022,7 +3022,7 @@
       "sources": [
         "order-service/src/main/java/org/demo/orderservice/privacy/CommerceRetentionHoldDelivery.java",
         "order-service/src/main/resources/db/migration/V45__retention_hold_delivery_history.sql",
-        "docs/A43_DOSTARCZANIE_BLOKAD_DO_ZRODEL_140.md"
+        "docs/compliance/A43_DOSTARCZANIE_BLOKAD_DO_ZRODEL_140.md"
       ],
       "columns": {
         "request_id": "commerce-retention-protocol",
@@ -3039,7 +3039,7 @@
       "sources": [
         "order-service/src/main/java/org/demo/orderservice/privacy/CommerceRetentionHoldReconciliationHistory.java",
         "order-service/src/main/resources/db/migration/V46__hold_reconciliation_history.sql",
-        "docs/A43_TRWALA_HISTORIA_POROWNAN_BLOKAD_143.md"
+        "docs/compliance/A43_TRWALA_HISTORIA_POROWNAN_BLOKAD_143.md"
       ],
       "columns": {
         "request_id": "commerce-retention-protocol",
@@ -3057,7 +3057,7 @@
       "sources": [
         "order-service/src/main/java/org/demo/orderservice/privacy/CommerceRetentionHoldReconciliationHistory.java",
         "order-service/src/main/resources/db/migration/V46__hold_reconciliation_history.sql",
-        "docs/A43_TRWALA_HISTORIA_POROWNAN_BLOKAD_143.md"
+        "docs/compliance/A43_TRWALA_HISTORIA_POROWNAN_BLOKAD_143.md"
       ],
       "columns": {
         "probe_id": "commerce-retention-protocol",
@@ -3074,7 +3074,7 @@
       "sources": [
         "order-service/src/main/java/org/demo/orderservice/privacy/CommerceRetentionHoldRecoveryPlanning.java",
         "order-service/src/main/resources/db/migration/V47__hold_probe_resolution_and_repair_intents.sql",
-        "docs/A43_ROZLICZANIE_PENDING_I_INTENCJE_NAPRAWY_145.md"
+        "docs/compliance/A43_ROZLICZANIE_PENDING_I_INTENCJE_NAPRAWY_145.md"
       ],
       "columns": {
         "probe_id": "commerce-retention-protocol",
@@ -3089,7 +3089,7 @@
       "sources": [
         "order-service/src/main/java/org/demo/orderservice/privacy/CommerceRetentionHoldRecoveryPlanning.java",
         "order-service/src/main/resources/db/migration/V47__hold_probe_resolution_and_repair_intents.sql",
-        "docs/A43_ROZLICZANIE_PENDING_I_INTENCJE_NAPRAWY_145.md"
+        "docs/compliance/A43_ROZLICZANIE_PENDING_I_INTENCJE_NAPRAWY_145.md"
       ],
       "columns": {
         "intent_id": "commerce-retention-protocol",
@@ -3107,7 +3107,7 @@
       "sources": [
         "platform-security/src/main/java/org/demo/platformsecurity/privacy/SourceHoldRestorer.java",
         "returns-service/src/main/resources/db/migration/V13__source_hold_restoration_receipts.sql",
-        "docs/A43_ATOMOWE_ODTWARZANIE_BLOKAD_ZRODLA_146.md"
+        "docs/compliance/A43_ATOMOWE_ODTWARZANIE_BLOKAD_ZRODLA_146.md"
       ],
       "columns": {
         "intent_id": "commerce-retention-protocol",
@@ -3127,7 +3127,7 @@
       "sources": [
         "platform-security/src/main/java/org/demo/platformsecurity/privacy/SourceHoldRestorer.java",
         "inventory-service/src/main/resources/db/migration/V17__source_hold_restoration_receipts.sql",
-        "docs/A43_ATOMOWE_ODTWARZANIE_BLOKAD_ZRODLA_146.md"
+        "docs/compliance/A43_ATOMOWE_ODTWARZANIE_BLOKAD_ZRODLA_146.md"
       ],
       "columns": {
         "intent_id": "commerce-retention-protocol",
@@ -3147,7 +3147,7 @@
       "sources": [
         "platform-security/src/main/java/org/demo/platformsecurity/privacy/SourceHoldRestorer.java",
         "promotion-service/src/main/resources/db/migration/V15__source_hold_restoration_receipts.sql",
-        "docs/A43_ATOMOWE_ODTWARZANIE_BLOKAD_ZRODLA_146.md"
+        "docs/compliance/A43_ATOMOWE_ODTWARZANIE_BLOKAD_ZRODLA_146.md"
       ],
       "columns": {
         "intent_id": "commerce-retention-protocol",
@@ -3167,7 +3167,7 @@
       "sources": [
         "platform-security/src/main/java/org/demo/platformsecurity/privacy/SourceHoldRestorer.java",
         "delivery-service/src/main/resources/db/migration/V15__source_hold_restoration_receipts.sql",
-        "docs/A43_ATOMOWE_ODTWARZANIE_BLOKAD_ZRODLA_146.md"
+        "docs/compliance/A43_ATOMOWE_ODTWARZANIE_BLOKAD_ZRODLA_146.md"
       ],
       "columns": {
         "intent_id": "commerce-retention-protocol",
@@ -3187,7 +3187,7 @@
       "sources": [
         "platform-security/src/main/java/org/demo/platformsecurity/privacy/SourceHoldRestorer.java",
         "payment-service/src/main/resources/db/migration/V26__source_hold_restoration_receipts.sql",
-        "docs/A43_ATOMOWE_ODTWARZANIE_BLOKAD_ZRODLA_146.md"
+        "docs/compliance/A43_ATOMOWE_ODTWARZANIE_BLOKAD_ZRODLA_146.md"
       ],
       "columns": {
         "intent_id": "commerce-retention-protocol",
@@ -3207,7 +3207,7 @@
       "sources": [
         "platform-security/src/main/java/org/demo/platformsecurity/privacy/SourceHoldRestorer.java",
         "billing-service/src/main/resources/db/migration/V21__source_hold_restoration_receipts.sql",
-        "docs/A43_ATOMOWE_ODTWARZANIE_BLOKAD_ZRODLA_146.md"
+        "docs/compliance/A43_ATOMOWE_ODTWARZANIE_BLOKAD_ZRODLA_146.md"
       ],
       "columns": {
         "intent_id": "commerce-retention-protocol",
@@ -3227,7 +3227,7 @@
       "sources": [
         "platform-security/src/main/java/org/demo/platformsecurity/privacy/SourceHoldRestorer.java",
         "notification-service/src/main/resources/db/migration/V23__source_hold_restoration_receipts.sql",
-        "docs/A43_ATOMOWE_ODTWARZANIE_BLOKAD_ZRODLA_146.md"
+        "docs/compliance/A43_ATOMOWE_ODTWARZANIE_BLOKAD_ZRODLA_146.md"
       ],
       "columns": {
         "intent_id": "commerce-retention-protocol",
@@ -3247,7 +3247,7 @@
       "sources": [
         "order-service/src/main/java/org/demo/orderservice/privacy/CommerceRetentionHoldRestorationDispatch.java",
         "order-service/src/main/resources/db/migration/V48__hold_restoration_dispatch_history.sql",
-        "docs/A43_TRWALE_PROBY_I_POTWIERDZENIA_ORDER_147.md"
+        "docs/compliance/A43_TRWALE_PROBY_I_POTWIERDZENIA_ORDER_147.md"
       ],
       "columns": {
         "intent_id": "commerce-retention-protocol",
@@ -3265,7 +3265,7 @@
       "sources": [
         "order-service/src/main/java/org/demo/orderservice/privacy/CommerceRetentionHoldRestorationDispatch.java",
         "order-service/src/main/resources/db/migration/V48__hold_restoration_dispatch_history.sql",
-        "docs/A43_TRWALE_PROBY_I_POTWIERDZENIA_ORDER_147.md"
+        "docs/compliance/A43_TRWALE_PROBY_I_POTWIERDZENIA_ORDER_147.md"
       ],
       "columns": {
         "attempt_id": "commerce-retention-protocol",
@@ -3282,7 +3282,7 @@
       "sources": [
         "order-service/src/main/java/org/demo/orderservice/privacy/CommerceRetentionHoldRestorationDispatch.java",
         "order-service/src/main/resources/db/migration/V48__hold_restoration_dispatch_history.sql",
-        "docs/A43_TRWALE_PROBY_I_POTWIERDZENIA_ORDER_147.md"
+        "docs/compliance/A43_TRWALE_PROBY_I_POTWIERDZENIA_ORDER_147.md"
       ],
       "columns": {
         "intent_id": "commerce-retention-protocol",
@@ -3296,7 +3296,7 @@
       "sources": [
         "order-service/src/main/java/org/demo/orderservice/privacy/CommerceRetentionHoldReviewVersions.java",
         "order-service/src/main/resources/db/migration/V49__hold_review_versions.sql",
-        "docs/A43_WERSJONOWANIE_PRZEGLADU_I_KONTROLA_AKTUALNOSCI_150.md"
+        "docs/compliance/A43_WERSJONOWANIE_PRZEGLADU_I_KONTROLA_AKTUALNOSCI_150.md"
       ],
       "columns": {
         "review_id": "commerce-retention-protocol",
@@ -3318,7 +3318,7 @@
       "sources": [
         "order-service/src/main/java/org/demo/orderservice/privacy/CommerceRetentionVersionedHoldInspection.java",
         "order-service/src/main/resources/db/migration/V50__versioned_hold_inspections.sql",
-        "docs/A43_ATOMOWA_INSPEKCJA_POWIAZANA_Z_WERSJA_151.md"
+        "docs/compliance/A43_ATOMOWA_INSPEKCJA_POWIAZANA_Z_WERSJA_151.md"
       ],
       "columns": {
         "step_id": "commerce-retention-protocol",
@@ -3359,7 +3359,7 @@
       ],
       "rule": "technical-state",
       "ownership": "Email klucza nie dowodzi historii konta ani wszystkich osób; ręczna weryfikacja czasu/podmiotu.",
-      "reason": "Wersja, próba, stan wykonawczy, lease, termin retry lub identyfikator techniczny nie tworzy nowego eksportu biznesowego. Osobisty kontekst konkretnej sprawy można ocenić ręcznie bez wydania kluczy. Bez skanu, trim, ACK, kasowania ani zmiany TTL. A43.34 zachowuje istniejące czasowe limity email, również dla ponownej rejestracji. docs/A43_USUWANIE_PROFILU_I_TRESCI.md"
+      "reason": "Wersja, próba, stan wykonawczy, lease, termin retry lub identyfikator techniczny nie tworzy nowego eksportu biznesowego. Osobisty kontekst konkretnej sprawy można ocenić ręcznie bez wydania kluczy. Bez skanu, trim, ACK, kasowania ani zmiany TTL. A43.34 zachowuje istniejące czasowe limity email, również dla ponownej rejestracji. docs/compliance/A43_USUWANIE_PROFILU_I_TRESCI.md"
     },
     "mfa-challenges": {
       "owners": [
@@ -3367,7 +3367,7 @@
       ],
       "rule": "auth-material",
       "ownership": "Challenge/sekret nie jest eksportowany; bezpieczne metadane w Customer.",
-      "reason": "Materiał uwierzytelniający, klucze/attestation, tokeny/linki i hashe wyłączone z wydania; nie należy kopiować ich do materiału ręcznego. Bez skanu, trim, ACK, kasowania ani zmiany TTL. A43.34 usuwa wyłącznie dwa klucze ustawień po ID; losowe klucze do istniejącego TTL, brak aktywnego konta uniemożliwia logowanie. Bez globalnego skanu. docs/A43_USUWANIE_PROFILU_I_TRESCI.md"
+      "reason": "Materiał uwierzytelniający, klucze/attestation, tokeny/linki i hashe wyłączone z wydania; nie należy kopiować ich do materiału ręcznego. Bez skanu, trim, ACK, kasowania ani zmiany TTL. A43.34 usuwa wyłącznie dwa klucze ustawień po ID; losowe klucze do istniejącego TTL, brak aktywnego konta uniemożliwia logowanie. Bez globalnego skanu. docs/compliance/A43_USUWANIE_PROFILU_I_TRESCI.md"
     },
     "gateway-rate-limit": {
       "owners": [
@@ -3418,7 +3418,7 @@
       ],
       "rule": "copy-procedure",
       "ownership": "Logi poleceń mogą obejmować dane wielu klientów.",
-      "reason": "Surowa kopia nie jest eksportem osoby. Weryfikacja zakresu/podmiotu i odpowiednia procedura kopii/dostawcy A43.37–A43.39; bez deklaracji wykonania tych etapów. Szczegóły i dalszy etap: Observe/purge i limity rozmiaru nie oznaczają zanonimizowania treści. A43.30: klasyfikacja i dowód podmiotu rozstrzygnięte w macierzy, bez surowego dumpu/skanu i bez nowych eksportów technicznych. Ręczna ocena tylko konkretnej sprawy; właściwa obsługa kopii pozostaje w A43.37–A43.39, polityki/aktywacje osobno. A43.38: docs/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md; wdrożenie lokalnych ograniczeń nie jest potwierdzeniem zdalnego usunięcia ani aktywacji polityki."
+      "reason": "Surowa kopia nie jest eksportem osoby. Weryfikacja zakresu/podmiotu i odpowiednia procedura kopii/dostawcy A43.37–A43.39; bez deklaracji wykonania tych etapów. Szczegóły i dalszy etap: Observe/purge i limity rozmiaru nie oznaczają zanonimizowania treści. A43.30: klasyfikacja i dowód podmiotu rozstrzygnięte w macierzy, bez surowego dumpu/skanu i bez nowych eksportów technicznych. Ręczna ocena tylko konkretnej sprawy; właściwa obsługa kopii pozostaje w A43.37–A43.39, polityki/aktywacje osobno. A43.38: docs/compliance/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md; wdrożenie lokalnych ograniczeń nie jest potwierdzeniem zdalnego usunięcia ani aktywacji polityki."
     },
     "cc-dispatch-history": {
       "owners": [
@@ -3426,7 +3426,7 @@
       ],
       "rule": "copy-procedure",
       "ownership": "Adresat oraz identyfikatory dokumentów wymagają zweryfikowanego powiązania.",
-      "reason": "Surowa kopia nie jest eksportem osoby. Weryfikacja zakresu/podmiotu i odpowiednia procedura kopii/dostawcy A43.37–A43.39; bez deklaracji wykonania tych etapów. Szczegóły i dalszy etap: Limit 200 rekordów; brak kompletnej procedury selektywnego eksportu/usunięcia. A43.30: klasyfikacja i dowód podmiotu rozstrzygnięte w macierzy, bez surowego dumpu/skanu i bez nowych eksportów technicznych. Ręczna ocena tylko konkretnej sprawy; właściwa obsługa kopii pozostaje w A43.37–A43.39, polityki/aktywacje osobno. A43.38: docs/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md; wdrożenie lokalnych ograniczeń nie jest potwierdzeniem zdalnego usunięcia ani aktywacji polityki."
+      "reason": "Surowa kopia nie jest eksportem osoby. Weryfikacja zakresu/podmiotu i odpowiednia procedura kopii/dostawcy A43.37–A43.39; bez deklaracji wykonania tych etapów. Szczegóły i dalszy etap: Limit 200 rekordów; brak kompletnej procedury selektywnego eksportu/usunięcia. A43.30: klasyfikacja i dowód podmiotu rozstrzygnięte w macierzy, bez surowego dumpu/skanu i bez nowych eksportów technicznych. Ręczna ocena tylko konkretnej sprawy; właściwa obsługa kopii pozostaje w A43.37–A43.39, polityki/aktywacje osobno. A43.38: docs/compliance/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md; wdrożenie lokalnych ograniczeń nie jest potwierdzeniem zdalnego usunięcia ani aktywacji polityki."
     },
     "cc-ai-settings": {
       "owners": [
@@ -3434,7 +3434,7 @@
       ],
       "rule": "auth-material",
       "ownership": "Ustawienia/klucze operatora, nie dane profilu klienta.",
-      "reason": "Materiał uwierzytelniający, klucze/attestation, tokeny/linki i hashe wyłączone z wydania; nie należy kopiować ich do materiału ręcznego. Szczegóły i dalszy etap: Nie eksportować sekretów; nie otwierać istniejących skarbców w bramce. A43.30: klasyfikacja i dowód podmiotu rozstrzygnięte w macierzy, bez surowego dumpu/skanu i bez nowych eksportów technicznych. Ręczna ocena tylko konkretnej sprawy; właściwa obsługa kopii pozostaje w A43.37–A43.39, polityki/aktywacje osobno. A43.38: docs/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md; wdrożenie lokalnych ograniczeń nie jest potwierdzeniem zdalnego usunięcia ani aktywacji polityki."
+      "reason": "Materiał uwierzytelniający, klucze/attestation, tokeny/linki i hashe wyłączone z wydania; nie należy kopiować ich do materiału ręcznego. Szczegóły i dalszy etap: Nie eksportować sekretów; nie otwierać istniejących skarbców w bramce. A43.30: klasyfikacja i dowód podmiotu rozstrzygnięte w macierzy, bez surowego dumpu/skanu i bez nowych eksportów technicznych. Ręczna ocena tylko konkretnej sprawy; właściwa obsługa kopii pozostaje w A43.37–A43.39, polityki/aktywacje osobno. A43.38: docs/compliance/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md; wdrożenie lokalnych ograniczeń nie jest potwierdzeniem zdalnego usunięcia ani aktywacji polityki."
     },
     "application-logs": {
       "owners": [
@@ -3442,7 +3442,7 @@
       ],
       "rule": "copy-procedure",
       "ownership": "Korelacja, błędy i dane różnych osób wymagają redakcji.",
-      "reason": "Surowa kopia nie jest eksportem osoby. Weryfikacja zakresu/podmiotu i odpowiednia procedura kopii/dostawcy A43.37–A43.39; bez deklaracji wykonania tych etapów. Szczegóły i dalszy etap: Retencja aplikacyjnych/centralnych logów i ich kopii wymaga inwentaryzacji środowiska. A43.30: klasyfikacja i dowód podmiotu rozstrzygnięte w macierzy, bez surowego dumpu/skanu i bez nowych eksportów technicznych. Ręczna ocena tylko konkretnej sprawy; właściwa obsługa kopii pozostaje w A43.37–A43.39, polityki/aktywacje osobno. A43.38: docs/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md; wdrożenie lokalnych ograniczeń nie jest potwierdzeniem zdalnego usunięcia ani aktywacji polityki."
+      "reason": "Surowa kopia nie jest eksportem osoby. Weryfikacja zakresu/podmiotu i odpowiednia procedura kopii/dostawcy A43.37–A43.39; bez deklaracji wykonania tych etapów. Szczegóły i dalszy etap: Retencja aplikacyjnych/centralnych logów i ich kopii wymaga inwentaryzacji środowiska. A43.30: klasyfikacja i dowód podmiotu rozstrzygnięte w macierzy, bez surowego dumpu/skanu i bez nowych eksportów technicznych. Ręczna ocena tylko konkretnej sprawy; właściwa obsługa kopii pozostaje w A43.37–A43.39, polityki/aktywacje osobno. A43.38: docs/compliance/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md; wdrożenie lokalnych ograniczeń nie jest potwierdzeniem zdalnego usunięcia ani aktywacji polityki."
     },
     "monitoring-storage": {
       "owners": [
@@ -3450,7 +3450,7 @@
       ],
       "rule": "copy-procedure",
       "ownership": "Zbiorcza telemetria; powiązanie z osobą wymaga osobnej weryfikacji.",
-      "reason": "Surowa kopia nie jest eksportem osoby. Weryfikacja zakresu/podmiotu i odpowiednia procedura kopii/dostawcy A43.37–A43.39; bez deklaracji wykonania tych etapów. Szczegóły i dalszy etap: Brak deklaracji, że każda metryka lub zewnętrzny backend są danymi konta. A43.30: klasyfikacja i dowód podmiotu rozstrzygnięte w macierzy, bez surowego dumpu/skanu i bez nowych eksportów technicznych. Ręczna ocena tylko konkretnej sprawy; właściwa obsługa kopii pozostaje w A43.37–A43.39, polityki/aktywacje osobno. A43.38: docs/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md; wdrożenie lokalnych ograniczeń nie jest potwierdzeniem zdalnego usunięcia ani aktywacji polityki."
+      "reason": "Surowa kopia nie jest eksportem osoby. Weryfikacja zakresu/podmiotu i odpowiednia procedura kopii/dostawcy A43.37–A43.39; bez deklaracji wykonania tych etapów. Szczegóły i dalszy etap: Brak deklaracji, że każda metryka lub zewnętrzny backend są danymi konta. A43.30: klasyfikacja i dowód podmiotu rozstrzygnięte w macierzy, bez surowego dumpu/skanu i bez nowych eksportów technicznych. Ręczna ocena tylko konkretnej sprawy; właściwa obsługa kopii pozostaje w A43.37–A43.39, polityki/aktywacje osobno. A43.38: docs/compliance/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md; wdrożenie lokalnych ograniczeń nie jest potwierdzeniem zdalnego usunięcia ani aktywacji polityki."
     },
     "pdf-memory-cache": {
       "owners": [
@@ -3458,7 +3458,7 @@
       ],
       "rule": "copy-procedure",
       "ownership": "Dokument -> Invoice -> Order/Customer.",
-      "reason": "Surowa kopia nie jest eksportem osoby. Weryfikacja zakresu/podmiotu i odpowiednia procedura kopii/dostawcy A43.37–A43.39; bez deklaracji wykonania tych etapów. Szczegóły i dalszy etap: Budżet/TTL cache; klient i pobrane pliki mają osobny cykl. A43.30: klasyfikacja i dowód podmiotu rozstrzygnięte w macierzy, bez surowego dumpu/skanu i bez nowych eksportów technicznych. Ręczna ocena tylko konkretnej sprawy; właściwa obsługa kopii pozostaje w A43.37–A43.39, polityki/aktywacje osobno. A43.38: docs/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md; wdrożenie lokalnych ograniczeń nie jest potwierdzeniem zdalnego usunięcia ani aktywacji polityki."
+      "reason": "Surowa kopia nie jest eksportem osoby. Weryfikacja zakresu/podmiotu i odpowiednia procedura kopii/dostawcy A43.37–A43.39; bez deklaracji wykonania tych etapów. Szczegóły i dalszy etap: Budżet/TTL cache; klient i pobrane pliki mają osobny cykl. A43.30: klasyfikacja i dowód podmiotu rozstrzygnięte w macierzy, bez surowego dumpu/skanu i bez nowych eksportów technicznych. Ręczna ocena tylko konkretnej sprawy; właściwa obsługa kopii pozostaje w A43.37–A43.39, polityki/aktywacje osobno. A43.38: docs/compliance/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md; wdrożenie lokalnych ograniczeń nie jest potwierdzeniem zdalnego usunięcia ani aktywacji polityki."
     },
     "browser-state": {
       "owners": [
@@ -3466,7 +3466,7 @@
       ],
       "rule": "auth-material",
       "ownership": "Stan danego urządzenia/rozmowy; sam email nie potwierdza własności.",
-      "reason": "Materiał uwierzytelniający, klucze/attestation, tokeny/linki i hashe wyłączone z wydania; nie należy kopiować ich do materiału ręcznego. Szczegóły i dalszy etap: Wykluczyć tokeny/capabilities; brak zdalnego usuwania danych ze wszystkich urządzeń. A43.30: klasyfikacja i dowód podmiotu rozstrzygnięte w macierzy, bez surowego dumpu/skanu i bez nowych eksportów technicznych. Ręczna ocena tylko konkretnej sprawy; właściwa obsługa kopii pozostaje w A43.37–A43.39, polityki/aktywacje osobno. A43.38: docs/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md; wdrożenie lokalnych ograniczeń nie jest potwierdzeniem zdalnego usunięcia ani aktywacji polityki."
+      "reason": "Materiał uwierzytelniający, klucze/attestation, tokeny/linki i hashe wyłączone z wydania; nie należy kopiować ich do materiału ręcznego. Szczegóły i dalszy etap: Wykluczyć tokeny/capabilities; brak zdalnego usuwania danych ze wszystkich urządzeń. A43.30: klasyfikacja i dowód podmiotu rozstrzygnięte w macierzy, bez surowego dumpu/skanu i bez nowych eksportów technicznych. Ręczna ocena tylko konkretnej sprawy; właściwa obsługa kopii pozostaje w A43.37–A43.39, polityki/aktywacje osobno. A43.38: docs/compliance/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md; wdrożenie lokalnych ograniczeń nie jest potwierdzeniem zdalnego usunięcia ani aktywacji polityki."
     },
     "browser-downloads": {
       "owners": [
@@ -3487,7 +3487,7 @@
       ],
       "rule": "copy-procedure",
       "ownership": "Dokumenty otrzymane przez uprawnionego odbiorcę.",
-      "reason": "A43.39: procedura i ograniczenia w docs/A43_DOSTAWCY_PLIKI_I_DOWODY_CZATU.md. Rzeczywiste dowody odbiorników i realizacji wymagają ręcznej oceny; brak zdalnego kasowania. A05 odłożone, polityka A43.40 i pełny odbiór A43.41 otwarte."
+      "reason": "A43.39: procedura i ograniczenia w docs/compliance/A43_DOSTAWCY_PLIKI_I_DOWODY_CZATU.md. Rzeczywiste dowody odbiorników i realizacji wymagają ręcznej oceny; brak zdalnego kasowania. A05 odłożone, polityka A43.40 i pełny odbiór A43.41 otwarte."
     },
     "assistant-provider-copy": {
       "owners": [
@@ -3495,7 +3495,7 @@
       ],
       "rule": "copy-procedure",
       "ownership": "Treści wpisane przez operatora mogą dotyczyć wielu osób.",
-      "reason": "A43.39: procedura i ograniczenia w docs/A43_DOSTAWCY_PLIKI_I_DOWODY_CZATU.md. Rzeczywiste dowody odbiorników i realizacji wymagają ręcznej oceny; brak zdalnego kasowania. A05 odłożone, polityka A43.40 i pełny odbiór A43.41 otwarte."
+      "reason": "A43.39: procedura i ograniczenia w docs/compliance/A43_DOSTAWCY_PLIKI_I_DOWODY_CZATU.md. Rzeczywiste dowody odbiorników i realizacji wymagają ręcznej oceny; brak zdalnego kasowania. A05 odłożone, polityka A43.40 i pełny odbiór A43.41 otwarte."
     },
     "mail-payment-providers": {
       "owners": [
@@ -3505,7 +3505,7 @@
       ],
       "rule": "copy-procedure",
       "ownership": "Odbiorca/dokument/transakcja; potwierdzenie własności poza prostym emailem.",
-      "reason": "A43.39: procedura i ograniczenia w docs/A43_DOSTAWCY_PLIKI_I_DOWODY_CZATU.md. Rzeczywiste dowody odbiorników i realizacji wymagają ręcznej oceny; brak zdalnego kasowania. A05 odłożone, polityka A43.40 i pełny odbiór A43.41 otwarte."
+      "reason": "A43.39: procedura i ograniczenia w docs/compliance/A43_DOSTAWCY_PLIKI_I_DOWODY_CZATU.md. Rzeczywiste dowody odbiorników i realizacji wymagają ręcznej oceny; brak zdalnego kasowania. A05 odłożone, polityka A43.40 i pełny odbiór A43.41 otwarte."
     },
     "service-keyrings": {
       "owners": [
@@ -3515,7 +3515,7 @@
       ],
       "rule": "auth-material",
       "ownership": "Klucze usług/operatora obejmują wiele kont; nie są danymi profilu do surowego eksportu.",
-      "reason": "Materiał uwierzytelniający, klucze/attestation, tokeny/linki i hashe wyłączone z wydania; nie należy kopiować ich do materiału ręcznego. Szczegóły i dalszy etap: Rotacja i zachowanie dostępu do starszych szyfrogramów wymagają osobnej polityki. A05/uzupełnienie Stripe nadal odłożone. A43.30: klasyfikacja i dowód podmiotu rozstrzygnięte w macierzy, bez surowego dumpu/skanu i bez nowych eksportów technicznych. Ręczna ocena tylko konkretnej sprawy; właściwa obsługa kopii pozostaje w A43.37–A43.39, polityki/aktywacje osobno. A43.38: docs/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md; wdrożenie lokalnych ograniczeń nie jest potwierdzeniem zdalnego usunięcia ani aktywacji polityki."
+      "reason": "Materiał uwierzytelniający, klucze/attestation, tokeny/linki i hashe wyłączone z wydania; nie należy kopiować ich do materiału ręcznego. Szczegóły i dalszy etap: Rotacja i zachowanie dostępu do starszych szyfrogramów wymagają osobnej polityki. A05/uzupełnienie Stripe nadal odłożone. A43.30: klasyfikacja i dowód podmiotu rozstrzygnięte w macierzy, bez surowego dumpu/skanu i bez nowych eksportów technicznych. Ręczna ocena tylko konkretnej sprawy; właściwa obsługa kopii pozostaje w A43.37–A43.39, polityki/aktywacje osobno. A43.38: docs/compliance/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md; wdrożenie lokalnych ograniczeń nie jest potwierdzeniem zdalnego usunięcia ani aktywacji polityki."
     },
     "cc-operator-sessions": {
       "owners": [
@@ -3523,7 +3523,7 @@
       ],
       "rule": "auth-material",
       "ownership": "Sesja operatora i jej metadane nie dowodzą własności danych klienta.",
-      "reason": "Materiał uwierzytelniający, klucze/attestation, tokeny/linki i hashe wyłączone z wydania; nie należy kopiować ich do materiału ręcznego. Szczegóły i dalszy etap: Sesje mają własne limity/wygaśnięcie; bez eksportowania tokenów i obietnicy usunięcia ich kopii z urządzeń. A43.30: klasyfikacja i dowód podmiotu rozstrzygnięte w macierzy, bez surowego dumpu/skanu i bez nowych eksportów technicznych. Ręczna ocena tylko konkretnej sprawy; właściwa obsługa kopii pozostaje w A43.37–A43.39, polityki/aktywacje osobno. A43.38: docs/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md; wdrożenie lokalnych ograniczeń nie jest potwierdzeniem zdalnego usunięcia ani aktywacji polityki."
+      "reason": "Materiał uwierzytelniający, klucze/attestation, tokeny/linki i hashe wyłączone z wydania; nie należy kopiować ich do materiału ręcznego. Szczegóły i dalszy etap: Sesje mają własne limity/wygaśnięcie; bez eksportowania tokenów i obietnicy usunięcia ich kopii z urządzeń. A43.30: klasyfikacja i dowód podmiotu rozstrzygnięte w macierzy, bez surowego dumpu/skanu i bez nowych eksportów technicznych. Ręczna ocena tylko konkretnej sprawy; właściwa obsługa kopii pozostaje w A43.37–A43.39, polityki/aktywacje osobno. A43.38: docs/compliance/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md; wdrożenie lokalnych ograniczeń nie jest potwierdzeniem zdalnego usunięcia ani aktywacji polityki."
     },
     "account-export-chunks": {
       "rule": "export-coordinator",
@@ -3531,7 +3531,7 @@
         "customer-service"
       ],
       "ownership": "job.customer_id + aktualny principal, ID/email/aktywny w SQL",
-      "reason": "Wybrana tymczasowa kopia 1h. Dostępne tylko własne bezpieczne metadane/projekcje, bez request IDs i lease; fizyczne usuwanie asynchroniczne, kopie backupów odrębne. A43.38: docs/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md; wdrożenie lokalnych ograniczeń nie jest potwierdzeniem zdalnego usunięcia ani aktywacji polityki."
+      "reason": "Wybrana tymczasowa kopia 1h. Dostępne tylko własne bezpieczne metadane/projekcje, bez request IDs i lease; fizyczne usuwanie asynchroniczne, kopie backupów odrębne. A43.38: docs/compliance/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md; wdrożenie lokalnych ograniczeń nie jest potwierdzeniem zdalnego usunięcia ani aktywacji polityki."
     },
     "account-privacy-protocol": {
       "owners": [
@@ -3568,7 +3568,7 @@
       ],
       "rule": "copy-procedure",
       "ownership": "Konkretny profil i dokument/produkt operacji operatora. Powód korekty jest swobodną treścią; nie przypisywać przez e-mail lub sam numer.",
-      "reason": "Istniejący ślad odzyskania A13/A21 zachowany do uzgodnienia, bez nowej kopii lub zdalnego czyszczenia. Tylko zgodne zakończenie usuwa klucz; ręczna ocena treści i polityka A43.40. docs/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md"
+      "reason": "Istniejący ślad odzyskania A13/A21 zachowany do uzgodnienia, bez nowej kopii lub zdalnego czyszczenia. Tylko zgodne zakończenie usuwa klucz; ręczna ocena treści i polityka A43.40. docs/compliance/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md"
     },
     "assistant-egress-approvals": {
       "owners": [
@@ -4786,7 +4786,7 @@
   "identityMigration": {
     "stage": "A43.36",
     "implemented": true,
-    "plan": "docs/A43_FINANSE_I_ZDARZENIA.md",
+    "plan": "docs/compliance/A43_FINANSE_I_ZDARZENIA.md",
     "compatibility": {
       "producerDefaultEnabled": false,
       "backlogProtocol": "unchanged-v1",

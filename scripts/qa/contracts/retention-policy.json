@@ -78,7 +78,7 @@
       "copies": "independent-copy-policy",
       "privacyRequestHandling": "existing-A43.33-A43.39-unchanged",
       "sources": [
-        "docs/A43_FINANSE_I_ZDARZENIA.md"
+        "docs/compliance/A43_FINANSE_I_ZDARZENIA.md"
       ]
     },
     "replay-markers": {
@@ -175,7 +175,7 @@
       "copies": "independent-copy-policy",
       "privacyRequestHandling": "existing-A43.33-A43.39-unchanged",
       "sources": [
-        "docs/A43_DOSTAWCY_PLIKI_I_DOWODY_CZATU.md"
+        "docs/compliance/A43_DOSTAWCY_PLIKI_I_DOWODY_CZATU.md"
       ]
     },
     "reference-lifecycle": {
@@ -198,7 +198,7 @@
       "copies": "independent-copy-policy",
       "privacyRequestHandling": "existing-A43.33-A43.39-unchanged",
       "sources": [
-        "docs/A43_REJESTR_CYKLU_ZYCIA_DANYCH.md"
+        "docs/compliance/A43_REJESTR_CYKLU_ZYCIA_DANYCH.md"
       ]
     },
     "operational-review": {
@@ -221,7 +221,7 @@
       "copies": "independent-copy-policy",
       "privacyRequestHandling": "existing-A43.33-A43.39-unchanged",
       "sources": [
-        "docs/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md"
+        "docs/compliance/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md"
       ]
     },
     "security-sql": {
@@ -456,7 +456,7 @@
       "copies": "independent-copy-policy",
       "privacyRequestHandling": "existing-A43.33-A43.39-unchanged",
       "sources": [
-        "docs/A43_PROTOKOL_USUWANIA_KONTA.md"
+        "docs/compliance/A43_PROTOKOL_USUWANIA_KONTA.md"
       ]
     },
     "job-logs": {
@@ -600,7 +600,7 @@
       "copies": "independent-copy-policy",
       "privacyRequestHandling": "existing-A43.33-A43.39-unchanged",
       "sources": [
-        "docs/A43_DOSTAWCY_PLIKI_I_DOWODY_CZATU.md"
+        "docs/compliance/A43_DOSTAWCY_PLIKI_I_DOWODY_CZATU.md"
       ]
     },
     "device-copies": {
@@ -623,8 +623,8 @@
       "copies": "independent-copy-policy",
       "privacyRequestHandling": "existing-A43.33-A43.39-unchanged",
       "sources": [
-        "docs/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md",
-        "docs/A43_DOSTAWCY_PLIKI_I_DOWODY_CZATU.md"
+        "docs/compliance/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md",
+        "docs/compliance/A43_DOSTAWCY_PLIKI_I_DOWODY_CZATU.md"
       ]
     },
     "log-monitoring-copies": {
@@ -648,7 +648,7 @@
       "privacyRequestHandling": "existing-A43.33-A43.39-unchanged",
       "sources": [
         "docker-compose.monitoring.yaml",
-        "docs/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md"
+        "docs/compliance/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md"
       ]
     },
     "keyrings-and-legacy": {
@@ -671,7 +671,7 @@
       "copies": "independent-copy-policy",
       "privacyRequestHandling": "existing-A43.33-A43.39-unchanged",
       "sources": [
-        "docs/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md"
+        "docs/compliance/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md"
       ]
     }
   },
@@ -3848,12 +3848,12 @@
     "customer-service/src/main/resources/application.yaml": "27ac2afe46175acf1e6ee03780b67890ab2a95ec4933049fb450c8e9703f4d53",
     "deploy/k8s/base/configmap.yaml": "ba06bed91e79ce33d042ad2ba93ed981388e1f3329a3e0892488f6ceccacfcbc",
     "docker-compose.monitoring.yaml": "0cd84db6cd6fff17ce8b2bcdd05450f17ab32146b6f00641aa40d147ec0a604a",
-    "docs/A43_DOSTAWCY_PLIKI_I_DOWODY_CZATU.md": "e25a9300b201a85b2899bcba582f787af17ea4ff87a79cbfbf93b8fdab3499a6",
-    "docs/A43_FINANSE_I_ZDARZENIA.md": "dbaf7965330a9ac27de64e6b2667ff0b58ae1d47c74d81165ceea36c4b6797bc",
-    "docs/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md": "57275bf7c5d5af76e6c0fb9058be545bfb84f094833485213ba14acc5c7f0a53",
-    "docs/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md": "ae985c8b3474908cf9796b215662bfbb48a662a02c1a5467b2af86c2c4675908",
-    "docs/A43_PROTOKOL_USUWANIA_KONTA.md": "bbef7d0c59f9faad6fbcdbaa2fc837cd1b534d88750c5ef5c7c4bab05d293fbe",
-    "docs/A43_REJESTR_CYKLU_ZYCIA_DANYCH.md": "80dd4be157aa84b2591b15da40be80781ce61802adedfe21f83f42c3337f9452",
+    "docs/compliance/A43_DOSTAWCY_PLIKI_I_DOWODY_CZATU.md": "e25a9300b201a85b2899bcba582f787af17ea4ff87a79cbfbf93b8fdab3499a6",
+    "docs/compliance/A43_FINANSE_I_ZDARZENIA.md": "dbaf7965330a9ac27de64e6b2667ff0b58ae1d47c74d81165ceea36c4b6797bc",
+    "docs/compliance/A43_KLASYFIKACJA_DANYCH_TECHNICZNYCH.md": "57275bf7c5d5af76e6c0fb9058be545bfb84f094833485213ba14acc5c7f0a53",
+    "docs/compliance/A43_KOPIE_WEWNETRZNE_I_STAN_URZADZEN.md": "ae985c8b3474908cf9796b215662bfbb48a662a02c1a5467b2af86c2c4675908",
+    "docs/compliance/A43_PROTOKOL_USUWANIA_KONTA.md": "bbef7d0c59f9faad6fbcdbaa2fc837cd1b534d88750c5ef5c7c4bab05d293fbe",
+    "docs/compliance/A43_REJESTR_CYKLU_ZYCIA_DANYCH.md": "80dd4be157aa84b2591b15da40be80781ce61802adedfe21f83f42c3337f9452",
     "notification-service/src/main/java/org/demo/notificationservice/messaging/retention/RejectedInboxRetentionRepository.java": "ccf51e490d4dc57225f2d1cadda47bbeb28a5fbfb877b2f7a507b537b7b20ceb",
     "notification-service/src/main/java/org/demo/notificationservice/notification/retention/ResolvedDeadLetterRetentionRepository.java": "7ba5acde32eaf82be4316ea89ce28beca61fd2b1bb1eb466b5a6e2202ef630bf",
     "notification-service/src/main/java/org/demo/notificationservice/notification/retention/SentNotificationRetentionRepository.java": "5b2323fa0baa1df320dd9757ab2a49310581879bb63e977a24b2690198baa3f1",
@@ -3875,9 +3875,9 @@
     "scripts/control-center/web/cc_ai_delivery.py": "1dd4633aa3c160a29ced5146373e15043b9e07a53fb080bfc4402d4ba25ae220",
     "scripts/control-center/web/cc_job_logs.py": "e539865b4f0282e16e31ff30970db00789db95935af4cb1a4f84814beca93d02",
     "scripts/control-center/web/panel_security.py": "aa3151fad8a164e08a0f3221ed19afd79016f9ad57334ac541897e4540844566",
-    "scripts/qa/contracts/data-lifecycle.json": "a5d20541a402f2f72ae28ab2f1a398c6b624784d07a17d92abaa6fb844bea490",
-    "scripts/qa/contracts/external-copies.json": "e63ebfc9f3e03f5a927420ecc1839ab00a128a69e19e7838ec44caa2c7874479",
-    "scripts/qa/contracts/technical-data-classification.json": "101f02695cd210316222d4ab16fcef23f7f944dd02f227c93174dc46413873a2",
+    "scripts/qa/contracts/data-lifecycle.json": "cbc17536c0bae4d1d6b9b76bb21024a77195f5bd3a5e6245914d5213b000fdb1",
+    "scripts/qa/contracts/external-copies.json": "366524deeaaead0ef3c81bc4cdcfcfc2cc9df684ddb79199cf33b66514cc8b60",
+    "scripts/qa/contracts/technical-data-classification.json": "4869e97511bbeaebba70e51d5856df53236476773821ecd7e8ba9db51d777ff8",
     "scripts/qa/contracts/retention-decisions.json": "86c5aa4cd1bf904b06cf32cdba868e00ec8a2ca5204692616eeb3475bcf345bc",
     "order-service/src/main/resources/db/migration/V14__saga_processing_lease.sql": "e7498c419edcbe83f3b1b08dda459e4c42d3e6caf85ae7d5bef04217c558a724",
     "returns-service/src/main/resources/db/migration/V3__verified_return_workflow.sql": "3a7d1e71085787b1b2c590643b39398b84ebf539f38e9b3cb8b7e2c53db935ce",
@@ -4192,6 +4192,6 @@
     "test": "pending",
     "prod": "pending"
   },
-  "stopProcedure": "docs/A43_POLITYKA_RETENCJI_I_AKTYWACJA.md",
+  "stopProcedure": "docs/compliance/A43_POLITYKA_RETENCJI_I_AKTYWACJA.md",
   "decisionReceipt": "scripts/qa/contracts/retention-decisions.json"
 }

@@ -228,8 +228,8 @@ bash scripts/control-center/control-center.sh --list
 ## Documentation & Security Rules
 
 - **Operating Manuals:** [General_Instruction_EN.md](docs/General_Instruction_EN.md) (English) | [General_Instruction.md](docs/General_Instruction.md) (Polish)
-- **Detailed Architecture, Module & Rollout Notes:** [docs/IMPLEMENTATION_AND_AUDIT_NOTES.md](docs/IMPLEMENTATION_AND_AUDIT_NOTES.md)
-- **Access Control & Security Model:** [docs/A01_A02_KONTROLA_DOSTEPU.md](docs/A01_A02_KONTROLA_DOSTEPU.md)
+- **Detailed Architecture, Module & Rollout Notes:** [docs/compliance/IMPLEMENTATION_AND_AUDIT_NOTES.md](docs/compliance/IMPLEMENTATION_AND_AUDIT_NOTES.md)
+- **Access Control & Security Model:** [docs/compliance/A01_A02_KONTROLA_DOSTEPU.md](docs/compliance/A01_A02_KONTROLA_DOSTEPU.md)
 - **Service Endpoints & Startup Reference:** [order-service/README.md](order-service/README.md) | [infra/vault/README.md](infra/vault/README.md)
 
 **Repository hygiene:** Never commit `gitIgnoreOwn/`, local `.env` files, real `*.env.sops` vaults, age/JWT keys, private certificates, kubeconfig files, database backups, logs, or runtime reports. Run `bash scripts/control-center/control-center.sh github-check` before pushing.

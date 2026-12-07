@@ -13,7 +13,7 @@ BROWSER_CI_COMMANDS=(
 
 def verify(root=ROOT,release=False):
     root=Path(root);matrix=json.loads((root/'scripts/qa/contracts/p1-evidence.json').read_text(encoding='utf-8'))['findings']
-    audit=(root/'docs/AUDYT_APLIKACJI_2026-10-23.md').read_text(encoding='utf-8');ci=(root/'.github/workflows/ci.yml').read_text(encoding='utf-8')
+    audit=(root/'docs/compliance/AUDYT_APLIKACJI_2026-10-23.md').read_text(encoding='utf-8');ci=(root/'.github/workflows/ci.yml').read_text(encoding='utf-8')
     actual={}
     for line in audit.splitlines():
         if re.match(r'\| \[A\d+\].*?\| P1 \|',line):
