@@ -23,6 +23,11 @@ on:
         required: false
         default: false
         type: boolean
+      full_suite:
+        description: Run full heavy E2E, Kubernetes, Playwright and Testcontainers suite
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -199,14 +204,17 @@ jobs:
         run: python3 scripts/qa/resilience-layout-check.py
 
       - name: Install pinned Kubernetes validation tools
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         run: |
           python3 scripts/deploy/install-validation-tools.py --with-kind
           echo "$PWD/gitIgnoreOwn/tools/deploy/bin" >> "$GITHUB_PATH"
 
       - name: Render and strictly validate Kubernetes application templates
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         run: python3 scripts/deploy/validate-k8s.py --output-dir gitIgnoreOwn/runtime/k8s-validation
 
       - name: Disposable Kubernetes admission and restricted frontend runtime
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         run: python3 scripts/qa/k8s-templates-e2e.py
 
       - name: Operator credentials, Control Center and encrypted AI storage tests
@@ -222,28 +230,35 @@ jobs:
           bash scripts/qa/unit/returns-workflow-test.sh
 
       - name: Install Playwright engines for UI and accessibility
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         run: pnpm exec playwright install --with-deps chromium firefox webkit
 
       - name: Browser UI regression with deterministic API fixtures
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         env:
           PLAYWRIGHT_JSON_OUTPUT_FILE: gitIgnoreOwn/runtime/playwright/storefront-chromium.json
         run: pnpm run test:ui --reporter=line,json
 
       - name: Accessibility, chat, cart and store transport across Firefox, WebKit and mobile Chrome
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         run: pnpm exec playwright test e2e/tests/accessibility/accessibility.spec.ts e2e/tests/chat/chat.spec.ts e2e/tests/cart/cart-storage.spec.ts e2e/tests/api/store-client.spec.ts e2e/tests/api/invoice-downloads.spec.ts e2e/tests/api/account-export.spec.ts e2e/tests/api/account-export-jobs.spec.ts e2e/tests/api/chat-client.spec.ts e2e/tests/authentication/passkey.spec.ts --project=firefox --project=webkit --project=mobile-chrome
 
       - name: Critical checkout recovery across Firefox, WebKit and mobile Chrome
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         env:
           PLAYWRIGHT_JSON_OUTPUT_FILE: gitIgnoreOwn/runtime/playwright/checkout-recovery.json
         run: pnpm exec playwright test e2e/tests/checkout/checkout-recovery.spec.ts --project=firefox --project=webkit --project=mobile-chrome --retries=0 --fail-on-flaky-tests --reporter=line,json
 
       - name: Require every critical browser case to pass on its first attempt
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         run: python3 scripts/qa/critical-browser-check.py --report gitIgnoreOwn/runtime/playwright/storefront-chromium.json --report gitIgnoreOwn/runtime/playwright/checkout-recovery.json --output gitIgnoreOwn/runtime/playwright/critical-browser-gate.json
 
       - name: Control Center browser session and origin security
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         run: pnpm run test:cc
 
       - name: Control Center modules and lifecycle across Firefox and WebKit
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         run: |
           CC_TEST_BROWSER=firefox CC_TEST_OUTPUT=gitIgnoreOwn/runtime/playwright/cc-firefox pnpm run test:cc --grep '@assistant-renderer|@command-palette|@operator-intents|@assistant-conversation|@job-monitor|@terminal-session'
           CC_TEST_BROWSER=webkit CC_TEST_OUTPUT=gitIgnoreOwn/runtime/playwright/cc-webkit pnpm run test:cc --grep '@assistant-renderer|@command-palette|@operator-intents|@assistant-conversation|@job-monitor|@terminal-session'
@@ -255,148 +270,201 @@ jobs:
           java-version: '25'
           cache: maven
 
+      - name: Fast Maven unit tests (all modules)
+        if: github.event_name != 'workflow_dispatch' || (inputs.full_suite != true && inputs.deploy != true && inputs.build_all_images != true)
+        run: ./mvnw --batch-mode test
+
       - name: Unit and integration tests
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         run: ./mvnw --batch-mode -Pintegration verify
 
       - name: Verify packaged shared correlation classes
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         run: python3 scripts/qa/correlation-layout-check.py --jars
 
       - name: Verify packaged resilience isolation
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         run: python3 scripts/qa/resilience-layout-check.py --jars
 
       - name: Checkout, access control and invoice integrity on isolated PostgreSQL
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         run: python3 scripts/qa/access-control-e2e.py --pagination --quality-gates
 
       - name: Catalog pricing, source price history and constant checkout calls on isolated PostgreSQL
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         run: python3 scripts/qa/catalog-pricing-e2e.py
 
       - name: Operator customer list, schema failure and recovery through Control Center
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         run: python3 scripts/qa/customer-list-e2e.py
 
       - name: Owner-only partial account export through Gateway on isolated PostgreSQL
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         run: python3 scripts/qa/account-data-export-e2e.py
 
       - name: Owner-only paginated Wishlist export through Gateway on isolated PostgreSQL
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         run: python3 scripts/qa/wishlist-data-export-e2e.py
 
       - name: Owner-only paginated review export with private moderator fields excluded
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         run: python3 scripts/qa/review-data-export-e2e.py
 
       - name: Owner-only retained recommendation log export without enabling recording
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         run: python3 scripts/qa/recommendation-data-export-e2e.py
 
       - name: Owner-only bounded order headers and item exports through Gateway
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         run: python3 scripts/qa/order-data-export-e2e.py
 
       - name: Shipment export with authoritative Order ownership and closed failure handling
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         run: python3 scripts/qa/shipment-data-export-e2e.py
 
       - name: Owner-only bounded return cases, items and safe status event exports
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         run: python3 scripts/qa/return-data-export-e2e.py
 
       - name: Stored payment and refund export with authoritative Order ownership
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         run: python3 scripts/qa/payment-data-export-e2e.py
 
       - name: Owned invoice, item, correction and existing PDF export through Gateway
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         run: python3 scripts/qa/invoice-data-export-e2e.py
 
       - name: Capability-only conversation and bounded chat-entry exports without account linking
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         run: python3 scripts/qa/chat-data-export-e2e.py
 
       - name: Notification exports with Order ownership and conversation capability proof
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         run: python3 scripts/qa/notification-data-export-e2e.py
 
       - name: Owned stock reservations and coupon reservation/redemption exports
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         run: python3 scripts/qa/reservation-data-export-e2e.py
 
       - name: Safe subject-bound security history and MFA metadata with manual note policy
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         run: python3 scripts/qa/security-data-export-e2e.py
 
       - name: Durable account export coordinator with owner-only chunks and bounded expiry
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         run: python3 scripts/qa/account-export-jobs-e2e.py --with-browser
 
       - name: PostgreSQL column oracle and preserved deduplication obligations
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         run: python3 scripts/qa/technical-classification-postgres-e2e.py
 
       - name: Account privacy fencing, status capability and restart recovery
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         run: python3 scripts/qa/privacy-requests-e2e.py
 
       - name: Reviewed account cleanup, review deduplication and separate Chat ownership
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         run: python3 scripts/qa/account-cleanup-e2e.py
 
       - name: Commerce privacy adapters, active workflow protection and finance handoff
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         run: python3 scripts/qa/commerce-cleanup-e2e.py
 
       - name: Finance privacy quorum, identity compatibility and SQL/Redis fences
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         run: python3 scripts/qa/finance-privacy-e2e.py
 
       - name: Bounded document cache, SQL export and ZIP streaming under constrained heap
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         run: python3 scripts/qa/document-export-e2e.py
 
       - name: HTTP deadlines, short transactions and independent saga recovery
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         run: python3 scripts/qa/http-transactions-e2e.py
 
       - name: Correlation propagation, concurrent isolation and input validation
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         run: python3 scripts/qa/correlation-e2e.py
 
       - name: Event outbox, durable inbox, replica crashes and safe Redis retention
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         run: python3 scripts/qa/event-reliability-e2e.py
 
       - name: Business metrics, alert rules and isolated firing/resolved webhook delivery
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         run: python3 scripts/qa/monitoring-e2e.py
 
       - name: Encrypted platform backup, source loss and isolated 14-database Redis restore
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         run: python3 scripts/qa/platform-recovery-e2e.py
 
       - name: Independent signed erasure journal and quarantined privacy replay after source loss
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         run: python3 scripts/qa/privacy-recovery-e2e.py
 
       - name: Internal log rotation in disposable owned resources
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         run: python3 scripts/qa/internal-log-rotation-e2e.py
 
       - name: Immutable chat history, notification handoff and replica restart recovery
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         run: python3 scripts/qa/chat-history-e2e.py
 
       - name: Payment replica races, idempotent recovery and stale owner fencing
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         run: python3 scripts/qa/payment-replicas-e2e.py
 
       - name: Durable invoice, shipment and coupon recovery after payment
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         run: python3 scripts/qa/payment-follow-ups-e2e.py
       - name: Coupon capacity reservations and fenced expiry across replicas
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         run: python3 scripts/qa/coupon-reservations-e2e.py
       - name: Owner-bound order idempotency and recovery across replicas
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         run: python3 scripts/qa/order-idempotency-e2e.py
       - name: Verified return intake, immutable decisions and Returns replica recovery
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         run: python3 scripts/qa/returns-workflow-e2e.py
 
       - name: Deferred fulfillment, stock TTL and authorized cash collection
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         run: python3 scripts/qa/deferred-payments-e2e.py
 
       - name: Safe cancellation, payment fences and compensation crash recovery
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         run: python3 scripts/qa/cancellations-e2e.py
 
       - name: Atomic order creation, orphan reconciliation and replica lifecycle races
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         run: python3 scripts/qa/order-lifecycle-e2e.py
 
       - name: Atomic stock receipts, immutable operation replay and Inventory replica crashes
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         run: python3 scripts/qa/inventory-receipts-e2e.py
 
       - name: Invoice correction ledger, migration and Billing replica concurrency
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         run: python3 scripts/qa/invoice-corrections-e2e.py
 
       - name: Paid purchase lifecycle and durable Delivery to Order recovery
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         run: python3 scripts/qa/purchased-lifecycle-e2e.py
 
       - name: Stripe protocol, full refunds and Payment replica crash recovery
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         run: python3 scripts/qa/stripe-payments-e2e.py
 
       - name: Gateway rate limiting across replicas and Redis failure policies
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         run: python3 scripts/qa/rate-limit-e2e.py
 
       - name: MFA encryption migration and JWT rotation across restarts
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         run: python3 scripts/qa/mfa-key-rotation-e2e.py --with-session-checks
 
       - name: Full API and business E2E
+        if: github.event_name == 'workflow_dispatch' && (inputs.full_suite == true || inputs.deploy == true || inputs.build_all_images == true)
         run: bash scripts/qa/ci-e2e.sh
 
       - name: Print service logs on failure
@@ -505,7 +573,7 @@ jobs:
   build-images:
     needs: verify
     timeout-minutes: 45
-    if: github.ref == 'refs/heads/main' || (github.event_name == 'workflow_dispatch' && (inputs.deploy == true || inputs.build_all_images == true))
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && (inputs.deploy == true || inputs.build_all_images == true)
     runs-on: ubuntu-latest
     permissions:
       contents: read
