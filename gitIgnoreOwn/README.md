@@ -1,7 +1,7 @@
 # gitIgnoreOwn
 
-Opis katalogu lokalnych danych wyłączonych z repozytorium znajduje się w głównym podręczniku projektu:
+Intentional local workspace for private runtime artifacts (`backups/`, `certs/`, `env/`, `jwt/`, `keys/`, `kube/`, `logs/`, `runtime/`, `secrets/`).
 
-- [General_Instruction.md — katalog `gitIgnoreOwn`](../docs/General_Instruction.md#katalog-gitignoreown)
-
-Ten plik pozostaje jako wskaźnik dla osób szukających README w katalogu.
+- Only this `README.md` and the empty `.gitkeep` directory markers are tracked in Git (see [`.gitignore`](../.gitignore)).
+- All files created inside these subdirectories are strictly git-ignored so local secrets, keys, dumps, and logs cannot be committed accidentally.
+- Full local environment and secret-handling instructions: [General_Instruction_EN.md](../docs/General_Instruction_EN.md) (English) | [General_Instruction.md](../docs/General_Instruction.md) (Polish).

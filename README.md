@@ -10,6 +10,7 @@ The platform consists of **15 independently deployable services** (14 domain mic
 ![Redis Streams](https://img.shields.io/badge/Redis-Streams-DC382D?logo=redis)
 ![Playwright](https://img.shields.io/badge/Playwright-E2E-2EAD33?logo=playwright)
 ![Docker](https://img.shields.io/badge/Docker%20%26%20K8s-Ready-2496ED?logo=docker)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 ---
 
@@ -126,7 +127,7 @@ Shared infrastructure (bound exclusively to `127.0.0.1`):
 
 ## Quick Start
 
-> **Environment note:** The `dev` and `test` profiles run locally on WSL2 / Linux / macOS via Control Center using **SOPS + age** vaults stored outside the repository. The `prod` profile contains validated Kubernetes/OpenBao/TLS templates and is intentionally blocked for local execution until target cluster secrets and payment/SMTP providers are provisioned.
+> **Environment & resource note:** The full local stack runs **15 Spring Boot services + 14 PostgreSQL databases + Redis + Mailpit + Nginx** (~32 containers, ~8 GB RAM recommended) on WSL2 / Linux / macOS via Control Center using **SOPS + age** encrypted vaults stored outside the repository. Reviewers looking for a quick architecture walkthrough can review the Mermaid diagram, service ownership table, visual showcase, and green GitHub Actions CI above without provisioning the full cluster. The `prod` profile contains validated Kubernetes/OpenBao/TLS templates and is intentionally blocked for local execution until target cluster secrets and payment/SMTP providers are provisioned.
 
 ### 1. Start Control Center (Recommended)
 
@@ -233,3 +234,9 @@ bash scripts/control-center/control-center.sh --list
 - **Service Endpoints & Startup Reference:** [order-service/README.md](order-service/README.md) | [infra/vault/README.md](infra/vault/README.md)
 
 **Repository hygiene:** Never commit `gitIgnoreOwn/`, local `.env` files, real `*.env.sops` vaults, age/JWT keys, private certificates, kubeconfig files, database backups, logs, or runtime reports. Run `bash scripts/control-center/control-center.sh github-check` before pushing.
+
+---
+
+## License
+
+This repository is distributed under the MIT License. See [LICENSE](LICENSE).

@@ -36,12 +36,7 @@ keys and credential configuration are described in
 Checkout enforces the guest limit using server product prices: orders above
 PLN 1,000 require an account. Store pickup uses the active Delivery Service
 catalog (`GET /deliveries/pickup-locations`); invalid or inactive locations are
-rejected. Implementation status and verification are tracked in
-[the audit checklist](AUDIT_0.1_POSTEP.md).
-
-For the current stopping point, implemented changes and remaining work, see
-[the audit handover and status notes](PRZEKAZANIE_AUDYTU_STAN_I_DALSZE_PRACE.md)
-(Polish; security corrections in package 123, 1 November 2026; full A43 remains open).
+rejected. Security audit findings and verification status are tracked in [AUDYT_APLIKACJI_2026-10-23.md](AUDYT_APLIKACJI_2026-10-23.md).
 
 ## Visual Showcase
 
@@ -50,15 +45,15 @@ For the current stopping point, implemented changes and remaining work, see
 The frontend client application (`http://127.0.0.1:18070`) delivers a modern, responsive e-commerce user experience connected directly through the API Gateway:
 
 #### Main Storefront & Promotions
-![MiniTech Storefront Homepage](screenshots/storefront-home.png)
+![MiniTech Storefront Homepage](../screenshots/storefront-home.png)
 *Storefront featuring daily product rotation, Hot Shot ("Gorący Strzał") deals, category filters, and live cart management.*
 
 #### Customer Authentication & Account Management
-![Customer Authentication Modal](screenshots/storefront-auth.png)
+![Customer Authentication Modal](../screenshots/storefront-auth.png)
 *Secure JWT authentication supporting login, account creation, password reset flows, and brute-force protection.*
 
 #### Real-time Customer Support Chat
-![Live Support Chat](screenshots/storefront-chat.png)
+![Live Support Chat](../screenshots/storefront-chat.png)
 *Integrated support chat widget connected with Chat Service, Notification Service, and operator replies via Control Center.*
 
 ---
@@ -68,19 +63,19 @@ The frontend client application (`http://127.0.0.1:18070`) delivers a modern, re
 The dark-themed web management dashboard (`http://127.0.0.1:18100`) provides comprehensive operational control over the entire microservice ecosystem locally without leaving your browser:
 
 #### 1. Operations Dashboard
-![Control Center Dashboard](screenshots/control-center-dashboard.png)
+![Control Center Dashboard](../screenshots/control-center-dashboard.png)
 *Real-time overview of 15 microservices with latency tracking, 14 independent PostgreSQL databases, Redis Outbox broker status, 1-Click Fresh Start, system diagnostics, and top-bar quick links (Command Palette, Swagger UI, Storefront, Mailpit, Environment Report).*
 
 #### 2. Allow-listed Operations & Secrets Management
-![Control Center Operations](screenshots/control-center-operations.png)
+![Control Center Operations](../screenshots/control-center-operations.png)
 *Searchable allow-listed operations organized by category (`Applications`, `Demo data`, `Startup & diagnostics`, `Profiles & secrets`), direct Swagger UI gateway integration, Docker and WSL process lifecycle controls, and SOPS + age encrypted secrets management.*
 
 #### 3. Quality Gates & Test Suite
-![Control Center Tests](screenshots/control-center-tests.png)
+![Control Center Tests](../screenshots/control-center-tests.png)
 *One-click test runners: API smoke tests, OpenAPI v1 contract validation, security scans (OWASP ZAP DAST), k6/JMeter load tests, full E2E API checkout, Playwright browser regressions (Chromium, Firefox, WebKit, Mobile), interactive Playwright Inspector, HTML reports, and Chaos Resilience tests.*
 
 #### 4. Business Data Explorer (Business Data Inspector)
-![Control Center Business Data](screenshots/control-center-data.png)
+![Control Center Business Data](../screenshots/control-center-data.png)
 *Live cross-database inspector with dedicated subtabs for Orders, Invoices, Document Dispatch, Inventory, and Customers. Supports real-time status filtering (`PENDING`, `PAID`, `COMPLETED`, `CANCELLED`), search, sorting, direct VAT invoice generation (`➕ Issue`), PDF downloads, and SMTP email dispatch.*
 
 ## Publishing to GitHub
@@ -98,11 +93,11 @@ Do not push the contents of `gitIgnoreOwn/`, local `.env` files, real
 database backups, logs, tokens, runtime reports, `target/`, `.m2/` or `.idea/`
 directories to GitHub.
 
-The rules are defined in [`.gitignore`](<../.gitignore>). The ignored directory
+The rules are defined in [`.gitignore`](../../.gitignore). The ignored directory
 layout and privacy rules are described in
-[`gitIgnoreOwn/README.md`](<../gitIgnoreOwn/README.md>). Comprehensive project instructions
-are available in [`docs/General_Instruction.md`](<General_Instruction.md>) (Polish)
-and [`docs/General_Instruction_EN.md`](<General_Instruction_EN.md>) (English).
+[`gitIgnoreOwn/README.md`](../../gitIgnoreOwn/README.md). Comprehensive project instructions
+are available in [`docs/General_Instruction.md`](../General_Instruction.md) (Polish)
+and [`docs/General_Instruction_EN.md`](../General_Instruction_EN.md) (English).
 
 The SOPS + age vault is stored outside the project by default. On Windows it is
 stored in WSL, on Linux in `~/.config/mini-order-platform`, and on macOS in
@@ -134,58 +129,58 @@ common versions and build settings and does not start an application of its own.
 Build a selected service from the repository root with `./mvnw -pl chat-service -am package`.
 Before running a module separately, install its build prerequisites with
 `./mvnw -pl platform-security -am -DskipTests install`; Control Center does this automatically.
-See [A42 — shared Maven parent](A42_WSPOLNY_PARENT_MAVEN.md) for the scope and checks.
+See A42 — shared Maven parent for the scope and checks.
 Request correlation uses one shared context, filter and HTTP interceptor while
 preserving service filter registration and Customer audit metadata. See
-[A42.2 — shared correlation](A42_WSPOLNA_KORELACJA.md) for the clean build and checks.
+A42.2 — shared correlation for the clean build and checks.
 Gateway, Order, Payment and Customer share opt-in HTTP resilience implementation
 and configuration. Their retry decisions remain at the call sites; other services
 receive no additional Resilience4j runtime libraries. See
-[A42.3 — shared HTTP resilience](A42_WSPOLNA_ODPORNOSC_HTTP.md).
+A42.3 — shared HTTP resilience.
 The storefront and product page share a native ES module for scoped cart storage,
 legacy migration and safe persistence. See
-[A42.4 — cart storage module](A42_MODUL_PAMIECI_KOSZYKA.md) for loading and browser checks.
+A42.4 — cart storage module for loading and browser checks.
 Control Center uses an independent ES module for authenticated JSON and binary
 requests, with a private in-memory session and protection against late responses.
-See [A42.5 — Control Center API module](A42_MODUL_API_CONTROL_CENTER.md).
+See A42.5 — Control Center API module.
 Control Center dictionaries, static labels and historical job titles have their
 own ES module with a PL/EN completeness check. See
-[A42.6 — Control Center translations](A42_MODUL_TLUMACZEN_CONTROL_CENTER.md).
+A42.6 — Control Center translations.
 Control Center cursor lists share a separate module that cancels superseded
 reads and resets cursors when filters change. See
-[A42.7 — Control Center list module](A42_MODUL_LIST_CONTROL_CENTER.md).
+A42.7 — Control Center list module.
 The storefront, product details and order details share a JSON HTTP client with
 session refresh coordination, consistent errors and guest order headers. See
-[A42.8 — shared store HTTP client](A42_WSPOLNY_KLIENT_HTTP_SKLEPU.md).
+A42.8 — shared store HTTP client.
 Invoice PDFs use the same transport with a separate download lifecycle, shared
 pending requests and cancellation on logout. See
-[A42.9 — invoice downloads](A42_MODUL_POBIERANIA_FAKTUR.md).
+A42.9 — invoice downloads.
 Chat uses the shared HTTP client through a capability-only transport, with
 read cancellation and protection against late responses from an old conversation.
-See [A42.10 — chat transport](A42_MODUL_TRANSPORTU_CZATU.md).
+See A42.10 — chat transport.
 WebAuthn option conversion and credential serialization use a separate module
-with bounded binary encoding. See [A42.11 — passkey module](A42_MODUL_PASSKEY.md).
+with bounded binary encoding. See A42.11 — passkey module.
 Control Center assistant replies use an independent inert Markdown renderer,
 with code blocks protected from further formatting. See
-[A42.12 — assistant reply renderer](A42_RENDERER_ODPOWIEDZI_AI_CC.md).
+A42.12 — assistant reply renderer.
 Control Center command search uses a separate module with stable operation IDs,
 keyboard navigation and focus handling. See
-[A42.13 — command palette](A42_MODUL_PALETY_POLECEN_CC.md).
+A42.13 — command palette.
 Control Center stock receipts and invoice corrections share a persistent command
 store with cross-tab locks and cleanup tied to the original profile and operation ID.
-See [A42.14 — operator commands](A42_MODUL_OPERACJI_OPERATORA_CC.md).
+See A42.14 — operator commands.
 The assistant conversation has one active turn, bounded completed history and
 cancellation on reset or session expiry. See
-[A42.15 — assistant conversation](A42_KONTROLER_ROZMOWY_ASYSTENTA_CC.md).
+A42.15 — assistant conversation.
 Control Center job monitoring uses a single observation with cancelled stale reads,
 queued/running polling and one completion notification. See
-[A42.16 — job monitor](A42_MONITOR_ZADAN_CC.md).
+A42.16 — job monitor.
 A42 is complete through A42.21. Storefront features, checkout, account security,
 translations and dialogs use native ES modules, with a shared customer session
 refresh critical section. Control Center has separate routing, operation, data
 and terminal modules; its Python server composes independently testable features
 behind one HTTP policy. CI checks import graphs, matching module versions and
-thin service facades. See [A42 completion and validation](A42_DOMKNIECIE_MODULOW.md)
+thin service facades. See A42 completion and validation
 for the module map, full browser regression and coordinated deployment files.
 Every service except API Gateway owns a separate
 PostgreSQL database; no service shares another service's tables.
@@ -200,7 +195,7 @@ technical parameters, price and the `active` status.
 Single-product reads load one product and reuse a bounded, database-versioned
 ID index. Checkout resolves up to 100 cart lines through one authenticated
 product batch call; prices remain uncached. Deploy Product (Flyway V10) before
-Order. See [catalog reads and rollout](A27_ODCZYTY_KATALOGU.md).
+Order. See catalog reads and rollout.
 
 Order Service has its own PostgreSQL database on host port `15432`. When an
 order is created, it obtains the product and price from Product Service and
@@ -214,49 +209,49 @@ The storefront enriches visible catalog cards through availability batches
 of up to 100 IDs, with two requests in flight. Stock/history failures do not
 block product rendering, and checkout forces a fresh availability read.
 Deploy Inventory before the updated frontend bundle; see
-[catalog availability](A28_DOSTEPNOSC_KATALOGU.md).
+catalog availability.
 
 Business lists use bounded cursor pages (`size=1..200`, default 50) and return
 `X-Has-More` / `X-Next-Cursor` headers. Store history, Control Center and CLI
 provide access to subsequent pages; review summaries use SQL aggregates.
-Coordinate service and client deployment; see [A29 pagination](A29_PAGINACJA_LIST.md).
+Coordinate service and client deployment; see A29 pagination.
 
 Invoice/correction PDFs share a 32 MiB cache with TTL. ZIP exports read bounded
 SQL windows and stream through Gateway without buffering the complete archive.
 CC and CLI accept date ranges; exports above 10,000 invoices require a narrower
-range. See [A30 document export](A30_PDF_CACHE_EKSPORT.md) for limits and rollout.
+range. See A30 document export for limits and rollout.
 
 HTTP dependencies share propagated deadlines and connect/read/body limits.
 Payment, notification, product pricing and saga orchestration perform network
 calls outside short state transactions. Recovery jobs have bounded workers
-and DB leases; see [A31 HTTP and transactions](A31_HTTP_TRANSAKCJE.md)
+and DB leases; see A31 HTTP and transactions
 for settings, migration requirements and the coordinated rollout.
 
 A32 adds leased Payment/Billing outbox publication, transactional invoice events,
 durable consumer inboxes and Redis pending recovery. ACK follows SQL commit;
 uncertain SMTP delivery is quarantined for manual review. See
-[A32 events and replicas](A32_ZDARZENIA_REPLIKI.md) for migrations, Redis
+A32 events and replicas for migrations, Redis
 persistence, safe retention and replica/crash tests.
 
 A33 adds response-schema contracts for all 14 services, strict security/load/chaos
 gates and a P1 evidence inventory. Production checks reject unfinished P1 work;
-the audit remains partially open. See [A33 quality gates](A33_BRAMKI_JAKOSCI.md)
+the audit remains partially open. See A33 quality gates
 for QA dependencies, thresholds, reports and remaining acceptance conditions.
 
 A08 coordinates payment commands through SQL across replicas, persists provider
 authorization and replays committed outcomes. Identical concurrent commands wait
-up to five seconds; changed commands return 409. See [A08 payment replicas](A08_PLATNOSCI_REPLIKI.md)
+up to five seconds; changed commands return 409. See A08 payment replicas
 for the V10 migration, coordinated rollout and two-JVM crash regression. Real
 provider integration remains open in A05. A09 adds durable independent follow-up
 tasks committed with payment success, automatic retries, dead letters and operator
 replay in Control Center. Invoice notifications wait for the PDF document ID.
-See [A09 durable payment effects](A09_TRWALE_SKUTKI_PLATNOSCI.md) for Payment V11,
+See A09 durable payment effects for Payment V11,
 rollout, limits and real dependency/replica crash tests.
 
 A10 separates deferred fulfillment from cash settlement: accepted cash orders
 retain confirmed stock, get tracking and remain `COLLECTION_DUE` until an operator
 records the exact PLN amount and receipt after handover. Invoice issuance waits
-for settlement. Control Center provides cash collection; see [A10 cash fulfillment](A10_POBRANIE_I_REALIZACJA.md)
+for settlement. Control Center provides cash collection; see A10 cash fulfillment
 for Order V15/Payment V12, rollout and two-replica PostgreSQL tests. Internet
 payments still require a real provider in production.
 
@@ -264,19 +259,19 @@ A11 implements the audit's MVP cancellation boundary: paid/accepted orders canno
 be falsely cancelled. Unpaid cancellation fences all Payment replicas before
 releasing stock, with durable recovery after dependency/process failure.
 Control Center provides `order-cancel <order-id>`; refunds remain unavailable.
-See [A11 safe cancellation](A11_BEZPIECZNE_ANULOWANIE.md) for Payment V13,
+See A11 safe cancellation for Payment V13,
 deployment order and the exact supported scope.
 
 A06 completes atomic order/saga recovery with versioned lifecycle transitions,
 bounded orphan scans and operator reconciliation. Historical records requiring
 verification expose `lifecycleReviewRequired` and cannot start new payments or
 business effects. Control Center provides `order-sagas` and `order-reconcile`.
-See [A06 order consistency](A06_SPOJNOSC_ZAMOWIEN.md) for Order V16 and rollout.
+See A06 order consistency for Order V16 and rollout.
 
 A21 adds atomic stock receipts with immutable UUID-based results and a movement
 ledger. Control Center preserves pending receipt IDs across reply loss/reload.
 Absolute stock corrections require an expected version and operation UUID;
-legacy unconditional PATCH is rejected. See [A21 stock operations](A21_PRZYJECIA_MAGAZYNOWE.md)
+legacy unconditional PATCH is rejected. See A21 stock operations
 for Inventory V8, CLI commands, compatibility and replica/crash tests.
 
 
@@ -332,7 +327,7 @@ database keeps an optional technical request log and does not copy catalogue or
 payment data. Per-request persistence is disabled by default; bounded-cardinality
 metrics record successful responses and result counts. A scheduled worker removes
 expired diagnostic rows in small transactions (default retention: seven days).
-See [A43.1 — recommendation log retention](A43_RETENCJA_LOGU_REKOMENDACJI.md)
+See A43.1 — recommendation log retention
 for configuration, monitoring and PostgreSQL acceptance.
 
 The frontend also provides a product comparison feature. A maximum of four
@@ -357,7 +352,7 @@ also restores stock and cancels an unfulfilled failed Checkout. An operator refu
 keeps other business effects under review rather than claiming a complete cancellation.
 The user must manually add `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` to both
 `dev.env.sops` and `test.env.sops`; external sandbox acceptance is still required.
-See [A05 operations and remaining manual steps](A05_STRIPE_CHECKOUT.md).
+See A05 operations and remaining manual steps.
 
 Billing Service verifies every invoice command against Order Service over an
 authenticated internal connection. The order must be `PAID`, `SHIPPED` or
@@ -369,112 +364,112 @@ documents without items are no longer backfilled from caller-supplied data.
 Customer Service requires an independent 32-byte MFA encryption key in every
 profile. Control Center provisions it in SOPS and preserves the old derived
 key before JWT rotation. Versioned MFA ciphertexts are migrated atomically at
-startup; missing decryption keys prevent startup. See the [A22 rotation and
-migration procedure](A22_MFA_KLUCZE_ROTACJA.md) before upgrading existing
+startup; missing decryption keys prevent startup. See the A22 rotation and
+migration procedure before upgrading existing
 data. `mfa-rotate dev` retains previous keys for migration; JWT rotation uses
 PKCS#8 and preserves previous RSA verification keys.
 
 Refresh tokens rotate once within a login family; replay revokes that family's
 refresh tokens. TOTP/recovery consumption is serialized across Customer Service
 instances. TOTP setup expires after ten minutes, and recovery-code regeneration
-requires a fresh TOTP code. See the [A23 session and MFA contract](A23_SESJE_I_MFA.md)
+requires a fresh TOTP code. See the A23 session and MFA contract
 for API changes, replay behavior and the coordinated upgrade procedure.
 
 Customer Service removes expired authentication records in bounded transactions
 after a configurable grace period (default: seven days). Live refresh families
 retain replay evidence; active TOTP and unused recovery codes remain protected.
-See [A43.2 — authentication data retention](A43_RETENCJA_TOKENOW_I_MFA.md)
+See A43.2 — authentication data retention
 for configuration, metrics and PostgreSQL acceptance.
 
 Expired account-verification hashes and old metadata on confirmed accounts are
 also cleared in bounded batches. Pending accounts retain resend eligibility and
 throttling; confirmation and resend serialize on the customer row. See
-[A43.3 — verification marker retention](A43_RETENCJA_WERYFIKACJI_KONT.md).
+A43.3 — verification marker retention.
 
 The security audit log has an independent retention module. Its default
 `observe` mode reports old entries without deleting them; an operator can select
 the retention period and enable bounded `purge` explicitly. See
-[A43.4 — security audit retention](A43_RETENCJA_AUDYTU_BEZPIECZENSTWA.md)
+A43.4 — security audit retention
 for modes, configuration and metrics.
 
 Billing can compact old, published invoice-event payloads while retaining their
 unique event IDs and publication metadata. The default mode only observes;
 pending/failed records and leases remain protected. See
-[A43.5 — invoice outbox payload retention](A43_RETENCJA_TRESCI_OUTBOXU_FAKTUR.md)
+A43.5 — invoice outbox payload retention
 before enabling compaction or upgrading Billing.
 
 Payment can compact recipient/delivery-address copies in old published outbox
 records. It defaults to observation and preserves the original deduplication key,
 which still contains the recipient email. See
-[A43.9 — payment outbox contact retention](A43_RETENCJA_DANYCH_OUTBOXU_PLATNOSCI.md)
+A43.9 — payment outbox contact retention
 for activation, migration and the remaining data lifecycle scope.
 
 Notification can compact old rejected-event diagnostics in its inbox while
 keeping event IDs and payload hashes for deduplication. It defaults to observation;
 accepted messages and delivery retries remain protected. See
-[A43.10 — rejected inbox diagnostics](A43_RETENCJA_ODRZUCONYCH_ZDARZEN_NOTIFICATION.md)
+A43.10 — rejected inbox diagnostics
 before activating compaction.
 
 Billing has an independent equivalent for rejected payment-event diagnostics:
-[A43.11 — Billing rejected inbox](A43_RETENCJA_ODRZUCONYCH_ZDARZEN_BILLING.md).
+A43.11 — Billing rejected inbox.
 It also defaults to observation and preserves receipt IDs/hashes. Its mode and
 age are separate from published invoice outbox retention.
 
 Notification also supports compacting old confirmed-SENT subjects and bodies,
 defaulting to observation. Identity and recipient deduplication remain; API
 responses explicitly mark removed content. See
-[A43.12 — sent notification content](A43_RETENCJA_TRESCI_WYSLANYCH_POWIADOMIEN.md)
+A43.12 — sent notification content
 for activation, protected retry states and other copies that remain.
 
 Resolved DLQ copies have a separate observation-first policy, requiring an old
 confirmed-SENT parent. Version checks and refreshed replay state protect against
 stale writes restoring removed content. See
-[A43.13 — resolved DLQ content](A43_RETENCJA_TRESCI_ZAMKNIETYCH_DLQ.md).
+A43.13 — resolved DLQ content.
 
 The invoice Redis stream has independent observation and bounded retention.
 Deleting entries requires an explicit recipient policy and protects unread and
 pending messages in every existing group. See
-[A43.14 — invoice stream retention](A43_RETENCJA_STREAMU_FAKTUR.md)
+A43.14 — invoice stream retention
 before selecting an age, declaring groups or enabling trim.
 
-The reviewed [data lifecycle inventory](../scripts/qa/contracts/data-lifecycle.json)
+The reviewed [data lifecycle inventory](../../scripts/qa/contracts/data-lifecycle.json)
 covers database ownership, known Redis namespaces and copied data. CI detects
 unreviewed schema/Redis changes without accessing live data. See
 [A43.15 — inventory and completeness gate](A43_REJESTR_CYKLU_ZYCIA_DANYCH.md).
 The owner-only `GET /api/v1/customers/me/data-export` downloads a
 **partial** profile and security summary as JSON, with credential fields excluded,
 private/no-store headers and an explicit omissions manifest. See
-[A43.16 — account profile export](A43_EKSPORT_PROFILU_KONTA.md).
+A43.16 — account profile export.
 Customers can also download it from the store profile panel; its label explains
-the partial scope. See [A43.17 — store profile download](A43_POBIERANIE_PROFILU_W_SKLEPIE.md).
+the partial scope. See A43.17 — store profile download.
 The separately authenticated Wishlist export provides bounded pages with an
-explicit non-snapshot warning; see [A43.18 — Wishlist export](A43_EKSPORT_WISHLISTY.md).
+explicit non-snapshot warning; see A43.18 — Wishlist export.
 Own review text, ratings and publication statuses can be exported in bounded
 pages with moderator notes and order links excluded; see
-[A43.19 — review export](A43_EKSPORT_RECENZJI.md).
+A43.19 — review export.
 Retained account-linked recommendation log rows have a separate paged export;
 recording remains optional and the response does not claim complete activity
-history. See [A43.20 — retained recommendation log export](A43_EKSPORT_LOGU_REKOMENDACJI.md).
+history. See A43.20 — retained recommendation log export.
 Own order headers and item lines have separate bounded exports, with access
 secrets/workflow internals excluded and legacy single-line values preserved;
-see [A43.21 — order export](A43_EKSPORT_ZAMOWIEN.md).
+see A43.21 — order export.
 Shipment export verifies the customer owner through Order on every request;
-see [A43.22 — shipment export](A43_EKSPORT_PRZESYLEK.md).
+see A43.22 — shipment export.
 Own returns and complaints have bounded exports of cases, items and safe status
-events; see [A43.23 — return export](A43_EKSPORT_ZWROTOW.md).
+events; see A43.23 — return export.
 Stored payment and optional refund data can be exported per owned order,
-with no provider calls; see [A43.24 — payment export](A43_EKSPORT_PLATNOSCI.md).
+with no provider calls; see A43.24 — payment export.
 Owned invoice headers, bounded item/correction pages and existing PDF renderings
-use authoritative Order ownership; see [A43.25 — invoice export](A43_EKSPORT_FAKTUR.md).
+use authoritative Order ownership; see A43.25 — invoice export.
 Chat conversation and message exports require the individual conversation token,
-without account/email linking; see [A43.26 — chat export](A43_EKSPORT_CZATU.md).
+without account/email linking; see A43.26 — chat export.
 Full cross-service account export/erasure and backup handling remain open.
 The [A43 closure plan](A43_PLAN_ZAMKNIECIA.md) defines the remaining
 7 stages, A43.35–A43.41, including dependencies and acceptance criteria.
 A43.27 is complete locally: order notifications require current Order ownership;
 chat reply notifications require the conversation capability. The user selected
 customer-directed notifications only. 297 Java, 246 Python and 11 isolated HTTP
-check groups passed. See [notification export](A43_EKSPORT_POWIADOMIEN.md).
+check groups passed. See notification export.
 Own stock reservations/items and coupon reservations/redemptions now have
 bounded exports with authoritative Order ownership (A43.28). 238 Java,
 246 Python and 10 isolated HTTP check groups passed, without changing stock,
@@ -517,8 +512,8 @@ See [scope and decisions](A43_USUWANIE_PROFILU_I_TRESCI.md).
 
 Gateway rate limiting uses one atomic Redis budget per client IP across API
 routes and replicas. Forwarded addresses are accepted only from explicitly
-configured proxy IPs/CIDRs; the default trusts no proxy. See the [A24 configuration
-and rollout procedure](A24_LIMITOWANIE_ZADAN.md) for trusted proxy chains,
+configured proxy IPs/CIDRs; the default trusts no proxy. See the A24 configuration
+and rollout procedure for trusted proxy chains,
 Redis failure policies, timeouts and CORS response headers.
 
 Notification Service has its own PostgreSQL database on host port `15436`. It
@@ -555,7 +550,7 @@ verifies a paid order through the synchronous API; invoice/correction transactio
 save their events to an outbox, published later to `invoice-events`.
 
 Endpoint and service-startup details are available in
-[order-service/README.md](<../order-service/README.md>).
+[order-service/README.md](../../order-service/README.md).
 
 ## Profiles and Mailpit
 
@@ -602,22 +597,22 @@ and an embedded WSL terminal. Host/Origin checks and expiring in-memory sessions
 protect the local API, including reads and downloads. Tasks and terminals have
 capacity and lifetime limits; reloading/stopping CC ends its active tasks and
 PTYs, including services running as foreground tasks. See
-[CC sessions and limits](A25_CONTROL_CENTER_SESJE.md).
+CC sessions and limits.
 Completed job logs have a separate retention module, defaulting to observation.
 It protects retained history and inherited writers, and exposes authenticated
 status at `GET /api/jobs/retention`. See
-[A43.6 — CC job log retention](A43_RETENCJA_LOGOW_ZADAN_CC.md) before enabling purge.
+A43.6 — CC job log retention before enabling purge.
 Job lists skip log reads for successful/active tasks. Failed diagnoses use a
 bounded sample and a per-job cache; details show a bounded head/tail with an
-omission notice. See [A43.7 — bounded log reads](A43_ODCZYT_LOGOW_I_CACHE_DIAGNOZ_CC.md).
+omission notice. See A43.7 — bounded log reads.
 New jobs on supported Linux/WSL hosts also have bounded stdout capture (default
 log size: 1 MiB). Detached sinks preserve descendant output across CC reloads;
 eight shared slots bound their number. See
-[A43.8 — bounded log writes](A43_LIMIT_ZAPISU_LOGOW_CC.md) for modes and limits.
+A43.8 — bounded log writes for modes and limits.
 AI keys entered in the
 dashboard are stored in a separate SOPS vault per profile/provider. Environment
 keys stay in memory; preferences contain no API key. See
-[AI key storage and migration](A26_KLUCZE_AI.md). Start the original terminal menu with:
+AI key storage and migration. Start the original terminal menu with:
 
 ```bash
 bash ./scripts/start.sh --cli
@@ -706,7 +701,7 @@ bash scripts/control-center/control-center.sh ui-test-report
 The interactive path is `Projects and applications → Testing and API quality →
 11–19`. Test artifacts are written under `gitIgnoreOwn/runtime/playwright/`.
 The complete test matrix and prerequisites are documented in
-[docs/General_Instruction_EN.md](<General_Instruction_EN.md#playwright-ui-tests>).
+[docs/General_Instruction_EN.md](../General_Instruction_EN.md#playwright-ui-tests).
 
 Run a full diagnostic of the active environment with:
 
@@ -721,10 +716,10 @@ Infrastructure ports are bound only to `127.0.0.1`, so PostgreSQL, Redis and
 Mailpit are available locally and are not exposed on network interfaces.
 
 Profiles, Mailpit and further instructions are described in
-[docs/General_Instruction_EN.md](<General_Instruction_EN.md>) and
-[docs/General_Instruction.md](<General_Instruction.md>).
+[docs/General_Instruction_EN.md](../General_Instruction_EN.md) and
+[docs/General_Instruction.md](../General_Instruction.md).
 WSL uses local SOPS + age, while production Vault preparation is documented in
-[infra/vault/README.md](<../infra/vault/README.md>). The local-only `docs/TODOList.md` file
+[infra/vault/README.md](../../infra/vault/README.md). The local-only `docs/TODOList.md` file
 is deliberately ignored by Git and is not published to GitHub.
 
 ## Docker and Kubernetes deployments
@@ -752,7 +747,7 @@ bash scripts/control-center/control-center.sh docker-apps-down
 ```
 
 The 16 Kubernetes application components and their communication dependencies
-are listed in [deploy/components.json](../deploy/components.json). Generate and
+are listed in [deploy/components.json](../../deploy/components.json). Generate and
 strictly validate their manifests with:
 
 ```bash
@@ -769,7 +764,7 @@ The locked tool installer targets Linux amd64 (including WSL). Validation checks
 rendered Kubernetes schemas, all service/database bindings, restricted pod
 settings and the network dependency graph. It does not deploy the templates.
 Target configuration, infrastructure labels and remaining acceptance work are
-described in [A34.1 — Kubernetes templates](A34_SZABLONY_WDROZENIOWE.md).
+described in A34.1 — Kubernetes templates.
 
 The GitHub Actions pipeline scans images with Trivy, signs them with Cosign via
 GitHub OIDC and publishes them to GHCR. A manual deployment to a cluster
@@ -797,7 +792,7 @@ for acceptance evidence and the remaining tracing/production integration work.
 A36.1 adds `platform-backup`, `platform-restore-drill` and `platform-backup-prune`
 to CLI/web Control Center. A set covers 14 databases and Redis with an encrypted
 completion manifest; restore drills use new containers without networking or
-host ports. These are independent snapshots. See the [recovery runbook](A36_ODTWARZANIE_PLATFORMY.md)
+host ports. These are independent snapshots. See the recovery runbook
 for consistency limits, business witnesses and the remaining full A36 acceptance.
 
 Notification Service has a durable DLQ in its database. After retries are
@@ -808,7 +803,7 @@ with `dlq-replay <id>`.
 
 A37 adds native dialogs, keyboard focus/return handling, checkout and MFA keyboard
 support, visible focus and contrast fixes. Accessibility tests cover Chromium,
-Firefox, WebKit and mobile Chrome. See [A37 scope and evidence](A37_DOSTEPNOSC_SKLEPU.md)
+Firefox, WebKit and mobile Chrome. See A37 scope and evidence
 for tested states and the limits of automated WCAG checks. Photo assets and their
 loading/geometry are unchanged by this stage.
 
