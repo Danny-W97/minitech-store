@@ -81,7 +81,7 @@ def select(root, changed, force_all=False, fallback=None):
             elif path == 'scripts/qa/contracts/technical-data-classification.json':
                 add('PACKAGED_CUSTOMER_POLICY', {'customer-service'})
             elif path.startswith(('docs/', 'e2e/', 'scripts/qa/')) or path in {
-                    'README.md', '.gitignore', 'package.json', 'pnpm-lock.yaml',
+                    'README.md', 'LICENSE', '.gitignore', 'package.json', 'pnpm-lock.yaml',
                     'playwright.config.ts', 'playwright.control-center.config.ts'}:
                 # These inputs are not copied into either production image; verify still runs.
                 continue
