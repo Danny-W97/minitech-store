@@ -131,7 +131,7 @@ class SupplyPinTests(unittest.TestCase):
 
     def test_real_lock_and_source_match_without_network(self):
         with patch('socket.socket',side_effect=AssertionError('network forbidden')):result=pins.check()
-        self.assertEqual('PASS',result['status']);self.assertEqual(8,result['directActions']);self.assertFalse(result['automaticMerge'])
+        self.assertEqual('PASS',result['status']);self.assertEqual(9,result['directActions']);self.assertFalse(result['automaticMerge'])
 
     def test_floating_action_base_wrong_apk_hash_and_wrapper_drift_fail(self):
         for name,before,after in [('.github/workflows/ci.yml','actions/checkout@'+json.loads((ROOT/'scripts/deploy/supply-chain.lock.json').read_text())['actions']['actions/checkout']['sha'],'actions/checkout@v4'),

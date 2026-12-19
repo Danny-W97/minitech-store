@@ -11,6 +11,7 @@ The platform consists of **15 independently deployable services** (14 domain mic
 ![Playwright](https://img.shields.io/badge/Playwright-E2E-2EAD33?logo=playwright)
 ![Docker](https://img.shields.io/badge/Docker%20%26%20K8s-Ready-2496ED?logo=docker)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![MiniTech Store CI](https://github.com/Danny-W97/minitech-store/actions/workflows/ci.yml/badge.svg)](https://github.com/Danny-W97/minitech-store/actions/workflows/ci.yml)
 
 ---
 

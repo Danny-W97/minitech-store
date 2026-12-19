@@ -96,13 +96,29 @@ jobs:
         if: inputs.k8s == true
         run: python3 scripts/qa/k8s-templates-e2e.py
 
+      - name: Cache Playwright browsers
+        if: inputs.playwright == true || inputs.e2e_python == true
+        id: playwright-cache
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ inputs.playwright == true && 'all' || 'chromium' }}-${{ hashFiles('package.json', 'pnpm-lock.yaml') }}
+
       - name: Install Playwright engines for UI and accessibility
-        if: inputs.playwright == true
+        if: inputs.playwright == true && steps.playwright-cache.outputs.cache-hit != 'true'
         run: pnpm exec playwright install --with-deps chromium firefox webkit
 
+      - name: Install Playwright OS dependencies (cached browsers)
+        if: inputs.playwright == true && steps.playwright-cache.outputs.cache-hit == 'true'
+        run: pnpm exec playwright install-deps chromium firefox webkit
+
       - name: Install Chromium for Full System E2E
-        if: inputs.playwright != true && inputs.e2e_python == true
+        if: inputs.playwright != true && inputs.e2e_python == true && steps.playwright-cache.outputs.cache-hit != 'true'
         run: pnpm exec playwright install --with-deps chromium
+
+      - name: Install Chromium OS dependencies (cached browser)
+        if: inputs.playwright != true && inputs.e2e_python == true && steps.playwright-cache.outputs.cache-hit == 'true'
+        run: pnpm exec playwright install-deps chromium
 
       - name: Browser UI regression with deterministic API fixtures
         if: inputs.playwright == true

@@ -27,6 +27,11 @@
       "sha": "ea165f8d65b6e75b540449e92b4886f43607fa02",
       "source": "https://github.com/actions/upload-artifact/tree/ea165f8d65b6e75b540449e92b4886f43607fa02"
     },
+    "actions/cache": {
+      "tag": "v4.3.0",
+      "sha": "0057852bfaa89a56745cba8c7296529d2fc39830",
+      "source": "https://github.com/actions/cache/tree/0057852bfaa89a56745cba8c7296529d2fc39830"
+    },
     "docker/setup-buildx-action": {
       "tag": "v3",
       "sha": "8d2750c68a42422c14e847fe6c8ac0403b4cbd6f",
