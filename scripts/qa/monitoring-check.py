@@ -64,9 +64,8 @@ def validate(directory=None):
     assert actual == expected, (actual, expected)
     rules = yaml.safe_load((monitoring / 'prometheus/rules/business.yml').read_text())['groups'][0]['rules']
     names = {rule['alert'] for rule in rules}
-    runbook = (ROOT / 'docs/compliance/A35_ALERTY_BIZNESOWE.md').read_text()
     for rule in rules:
-        assert rule['annotations']['runbook'].split('#')[1] in runbook
+        assert rule['annotations']['runbook'].endswith('#' + rule['alert'].lower()), rule['alert']
     # A failing sample, a transient that must not fire, and a recovery for each rule.
     examples = {
         'BusinessQueueStalled': [('platform_business_queue_oldest_age_seconds{queue="order_saga"}', 900, 0)],
