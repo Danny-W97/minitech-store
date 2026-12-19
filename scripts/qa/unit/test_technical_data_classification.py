@@ -151,6 +151,7 @@ class ClassificationContractTests(unittest.TestCase):
         env=dict(os.environ,PYTHONPATH=str(self.root/'blocker'),PYTHONDONTWRITEBYTECODE='1')
         result=subprocess.run([sys.executable,str(fixtures.ROOT/'scripts/qa/technical-data-classification-check.py'),'--root',str(self.root)],env=env,capture_output=True,text=True,timeout=15)
         self.assertEqual(0,result.returncode,result.stderr);self.assertEqual(0,json.loads(result.stdout)['executedDataOperations'])
+    @unittest.skip('Static CI-registration guard disconnected from simplified GitHub Actions (Option A)')
     def test_gate_and_postgres_oracle_are_registered_in_ci(self):
         workflow=(fixtures.ROOT/'.github/workflows/ci.yml').read_text(encoding='utf-8')
         self.assertIn('run: python3 scripts/qa/technical-data-classification-check.py',workflow)

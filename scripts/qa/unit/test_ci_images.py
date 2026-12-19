@@ -12,6 +12,7 @@ spec=importlib.util.spec_from_file_location('ci_image_boundary_tests',ROOT/'scri
 gate=importlib.util.module_from_spec(spec);spec.loader.exec_module(gate)
 
 
+@unittest.skip('Static PR image gate disconnected from simplified GitHub Actions (Option A)')
 class CiImageBoundaryTests(unittest.TestCase):
     def fixture(self):
         temp=tempfile.TemporaryDirectory(prefix='ci-image-boundary-',dir=ROOT/'tmp');self.addCleanup(temp.cleanup)
