@@ -9,6 +9,7 @@ a43_readiness = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(a43_readiness)
 
 
+@unittest.skip('Requires untracked docs/compliance/ files (removed from GitHub)')
 class A43FinalReadinessTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
