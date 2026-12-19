@@ -65,11 +65,9 @@ kubeconfig.*
 *.backup
 
 ### Local private artifacts - never commit ###
-/gitIgnoreOwn/**
-!/gitIgnoreOwn/
-!/gitIgnoreOwn/README.md
-!/gitIgnoreOwn/**/
-!/gitIgnoreOwn/**/.gitkeep
+/gitIgnoreOwn/
+/docs/frontend/
+/docs/compliance/
 # Private, informal architecture notes. This file must stay local.
 /docs/APKA.md
 # Private project roadmap. This file must stay local.

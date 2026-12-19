@@ -167,7 +167,6 @@
   1. Sprawdź status wszystkich serwisów w Centrali: zakładka **Mikroserwisy**.
   2. Uruchom ponownie brakujący mikroserwis lub wszystkie usługi: `docker-apps-up`.
   3. Sprawdź stan Circuit Breakerów poleceniem: `bash ./scripts/control-center/control-center.sh resilience-status`.
-* 📖 **Zastosowanie w projekcie:** Zobacz konfigurację Circuit Breakerów w [docs/APKA.md](APKA.md#111-maszyna-stanów-circuit-breaker-resilience4j).
 * **Szybka akcja w Centrali:** `docker-apps-up`
 
 ---
