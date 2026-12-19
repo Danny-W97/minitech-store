@@ -77,13 +77,13 @@ in-memory token protects reads and writes; reload the page after 30 minutes
 without HTTP requests or 8 hours since issue. Jobs and terminals have capacity
 and lifetime limits. Reloading/stopping CC ends its active jobs and PTYs,
 including services started as foreground tasks. Configuration and checks:
-[A25 — Control Center sessions and limits](A25_CONTROL_CENTER_SESJE.md).
+A25 — Control Center sessions and limits.
 
 Keys entered in `AI Settings` are encrypted with SOPS/age separately for each
 active profile and provider. `ai-config.json` contains ordinary preferences;
 environment keys stay in memory. An empty field preserves the key, while
 removing a vault entry requires the dedicated checkbox. Legacy `apiKey` fields
-are removed after verified migration: [A26 — AI keys](A26_KLUCZE_AI.md).
+are removed after verified migration: A26 — AI keys.
 
 First-time secret setup is also available in the browser: start the dashboard,
 choose `Operations → Profiles and secrets → Create DEV secrets` or `Create TEST
@@ -633,7 +633,7 @@ Single-product reads load one product; checkout uses an internal 1–100 ID batc
 available only to Order Service. A bounded, versioned cache stores ID positions,
 while prices and offers remain current. The ID index defaults to a 30-second
 TTL and 10,000 entries. Deploy Product with migration V10 before updating Order;
-see [A27 rollout and verification](A27_ODCZYTY_KATALOGU.md). Photos are outside
+see A27 rollout and verification. Photos are outside
 this optimization's scope.
 
 Main API:
@@ -650,7 +650,7 @@ follow `X-Next-Cursor` as a string while `X-Has-More` is true. Responses remain
 JSON arrays. Filtering happens on the server; CC sorting and KPIs describe
 the current page. Older store orders/reviews have a load button. Deploy the
 new internal Order aggregate before Recommendation and coordinate the other
-services, Gateway, CC/CLI and frontend. See [A29](A29_PAGINACJA_LIST.md) for
+services, Gateway, CC/CLI and frontend. See A29 for
 filters, indexes, tests and the migration procedure. Photo changes stay deferred.
 
 ### Document cache and ZIP exports (A30)
@@ -660,17 +660,17 @@ Document PDFs use a shared byte/entry/TTL cache (default 32 MiB, 512 entries,
 Gateway with an independent concurrency limit and no automatic retries.
 CC/CLI accept optional date ranges; the default archive limit is 10,000 invoices.
 Deploy Billing, Gateway and CC/CLI together; no DB migration is needed.
-See [A30 document export](A30_PDF_CACHE_EKSPORT.md). Photo changes remain deferred.
+See A30 document export. Photo changes remain deferred.
 
 A31 adds shared HTTP deadlines, bounded response-body reads and short local
 state transactions around network calls. Saga recovery and notification retry
-use bounded workers and database leases. See [A31 HTTP and transactions](A31_HTTP_TRANSAKCJE.md)
+use bounded workers and database leases. See A31 HTTP and transactions
 for settings, Order V14/Payment V8/Notification V7 migrations and coordinated
 worker replacement. Photo changes remain deferred.
 
 A32 adds leased outbox publication, transactional invoice/correction events,
 durable inboxes and Redis pending recovery. ACK follows SQL commit. An uncertain
-SMTP outcome is quarantined for manual review. See [A32 events and replicas](A32_ZDARZENIA_REPLIKI.md)
+SMTP outcome is quarantined for manual review. See A32 events and replicas
 for Payment V9/Billing V6–V7/Notification V8 migrations, broker persistence,
 safe retention and replica/crash tests.
 
@@ -678,26 +678,26 @@ A33 adds schema contracts for 14 services, strict security/load/failure-recovery
 gates and P1 evidence checks in CI. The standalone gates require the pinned QA
 Python dependencies and an operator credential; Control Center reads the local
 profile for trusted local targets. Chaos uses its own disposable platform.
-See [A33 quality gates](A33_BRAMKI_JAKOSCI.md) for budgets and reports. The full
+See A33 quality gates for budgets and reports. The full
 A33 acceptance remains open until the unfinished P1 work is implemented and tested.
 
 A08 replaces payment JVM locking with SQL coordination, immutable command checks,
 persisted authorization and result replay. Concurrent identical requests wait up
 to five seconds, then return the committed result or 409 with Retry-After. A
 shorter request deadline returns 504. Apply Payment V10 during a coordinated
-replacement of all Payment replicas. See [A08 payment replicas](A08_PLATNOSCI_REPLIKI.md)
+replacement of all Payment replicas. See A08 payment replicas
 for migrations and isolated two-process crash tests. Real provider integration
 remains in A05. A09 persists invoice/shipment/coupon tasks with payment success,
 retries them independently of e-mail and holds invoice notifications until the
 document ID is available. Control Center's Monitoring operations provide task
-listing and dead-letter replay. See [A09 durable effects](A09_TRWALE_SKUTKI_PLATNOSCI.md)
+listing and dead-letter replay. See A09 durable effects
 for Payment V11, rollout, retry limits and the two-replica outage/crash regression.
 
 A10 confirms inventory before accepting cash fulfillment and exposes
 `COLLECTION_DUE` independently of delivery status. Control Center records an
 operator's exact PLN collection and receipt after delivery/pickup; the CLI is
 `payment-collect <payment-id> <PLN-amount> <receipt-reference>`. Invoice issuance
-waits for settlement. See [A10 cash fulfillment](A10_POBRANIE_I_REALIZACJA.md)
+waits for settlement. See A10 cash fulfillment
 for Order V15/Payment V12 and the coordinated shared-security rollout.
 
 A11 adds **Cancel unpaid order** in Control Center and
@@ -705,21 +705,21 @@ A11 adds **Cancel unpaid order** in Control Center and
 confirms stock release and only then records CANCELLED. Pending/paid payments
 and accepted cash fulfillment return 409; dependency outages remain recoverable.
 Refunds are unavailable. Deploy Payment V13 across the fleet before Order.
-See [A11 MVP cancellation boundary](A11_BEZPIECZNE_ANULOWANIE.md).
+See A11 MVP cancellation boundary.
 
 A06 adds versioned lifecycle transitions, bounded orphan scanning and
 `lifecycleReviewRequired`. Control Center provides `order-sagas [state] [size] [cursor]`
 and `order-reconcile <order-id>`. Only verified historical unpaid CONFIRMED orders
 can resume; other ambiguous history retains its facts for financial reconciliation.
 Deploy Payment/Billing/Review consumers first, then the complete Order V16 fleet.
-See [A06 order consistency](A06_SPOJNOSC_ZAMOWIEN.md).
+See A06 order consistency.
 
 A21 replaces read/add/PATCH replenishment with atomic receipts. The +10/+50 panel
 retains the UUID after reply loss and reload. CLI commands `inventory-receive`,
 `inventory-operation` and `inventory-operations` handle receipt, status and ledger.
 `inventory-adjust` requires the version from `inventory-item` and an operation UUID.
 Legacy PATCH without expectedVersion/operationId is rejected. Deploy Inventory V8
-across the writer fleet before using corrections. [A21 protocol](A21_PRZYJECIA_MAGAZYNOWE.md).
+across the writer fleet before using corrections. A21 protocol.
 
 
 ### Inventory Service
@@ -731,7 +731,7 @@ reservations and makes reserve/confirm/release operations idempotent.
 The storefront renders the catalog before availability/history and enriches
 the first group and cards entering the viewport with at most two stock requests
 in flight. Checkout forces fresh data. Deploy Inventory before the updated
-frontend; see [A28 availability](A28_DOSTEPNOSC_KATALOGU.md).
+frontend; see A28 availability.
 
 Main API:
 
@@ -953,7 +953,7 @@ Refresh rotation is serialized across instances. Reusing an already rotated
 token returns 401 and revokes its login family, including newly issued refresh
 tokens; other login families remain independent. The storefront serializes
 refreshes within a document and across tabs when Web Locks is available.
-See the [A23 contract and upgrade procedure](A23_SESJE_I_MFA.md).
+See the A23 contract and upgrade procedure.
 
 The storefront also enforces a 30-minute inactivity timeout. It stores only the
 last activity timestamp under `minitech-auth:last-activity` in browser
@@ -984,7 +984,7 @@ matching pending Redis secret. HTTP 410 requires starting setup again. TOTP and
 recovery-code consumption is serialized across instances. Recovery-code
 regeneration requires a fresh TOTP code in the request body (`{"code":"123456"}`).
 An independent 32-byte MFA encryption key is mandatory in every profile;
-Control Center provisions it in SOPS. Follow the [A22 migration procedure](A22_MFA_KLUCZE_ROTACJA.md)
+Control Center provisions it in SOPS. Follow the A22 migration procedure
 when upgrading existing data or rotating encryption keys.
 
 ### Passkey / WebAuthn
@@ -1012,7 +1012,7 @@ has a minimum interval and an hourly attempt limit.
 
 Gateway uses one atomic Redis request budget per client IP across routes and
 replicas. Only explicitly trusted proxy IPs/CIDRs may supply forwarded client
-addresses; chains are evaluated from the right. See [A24](A24_LIMITOWANIE_ZADAN.md)
+addresses; chains are evaluated from the right. See A24
 for configuration, timeouts, CORS and rollout. Customer uses Redis TTL keys for
 failed-login counters and temporary locks. Redis failure behavior in the local
 Gateway is configurable and defaults to fail-open to preserve development
@@ -1075,7 +1075,7 @@ correction events transactionally in its own outbox. Both consumers commit
 inbox state before ACK; Notification queues delivery durably in that transaction.
 Known preparation failures can be retried. An uncertain SMTP result or interrupted
 started attempt goes directly to the existing DLQ for manual review before replay.
-See [A32](A32_ZDARZENIA_REPLIKI.md) for recovery and retention.
+See A32 for recovery and retention.
 
 ### BOOTSTRAP Initialization Event in Redis Streams
 
@@ -1094,7 +1094,7 @@ the consumer acknowledges and skips them. Control Center retains its yellow
 
 A37 adds native dialog focus loops, Escape/return handling, keyboard checkout/MFA,
 visible focus and contrast fixes. Accessibility tests cover Chromium, Firefox,
-WebKit and mobile Chrome. See [A37 scope and verification](A37_DOSTEPNOSC_SKLEPU.md)
+WebKit and mobile Chrome. See A37 scope and verification
 for test commands and the limits of automated checks.
 
 The frontend is plain HTML/CSS/JavaScript and is served by a small no-cache
@@ -1300,7 +1300,7 @@ A35.1 adds Alertmanager (`http://127.0.0.1:19093`), ten alert rules and a busine
 dashboard. CLI and web Control Center expose `monitoring-check` and
 `monitoring-alerts`; `monitoring-up` validates the configuration and rules first.
 The default receiver shows local alerts without sending external messages.
-See [A35 scope, acceptance and runbooks](A35_ALERTY_BIZNESOWE.md) for remaining work.
+See A35 scope, acceptance and runbooks for remaining work.
 
 Monitoring uses a separate Compose file:
 
@@ -1341,13 +1341,13 @@ bash scripts/control-center/control-center.sh stream-read 20
 A43.37 defaults backup expiry to preview (`observe`); deletion awaits the
 A43.40 policy. Erasure requires acknowledgement from an independent signed
 journal. Privacy restore remains quarantined; see the
-[configuration and limits](A43_BACKUPY_I_REJESTR_USUNIEC.md).
+configuration and limits.
 
 A36.1 adds `platform-backup`, `platform-restore-drill latest [order-id]` and
 `platform-backup-prune 14` in Control Center's backup group. The set covers 14
 databases and Redis with an encrypted manifest; drills create fresh containers
 without networking or host ports. Snapshots are independent. The existing
-single-database backup schedule is unchanged. See the [A36 recovery runbook](A36_ODTWARZANIE_PLATFORMY.md).
+single-database backup schedule is unchanged. See the A36 recovery runbook.
 
 Backups are stored outside tracked files, normally under `gitIgnoreOwn/`.
 Control Center supports manual backup, backup of all databases, listing,
@@ -1452,7 +1452,7 @@ validation now checks strict schemas and service/database/secret bindings.
 Pods and the frontend container run as UID 10001 with a read-only root and a
 bounded writable `/tmp`. Target configuration and preproduction acceptance
 remain open; the local prod profile remains unavailable. See
-[A34 deployment templates](A34_SZABLONY_WDROZENIOWE.md) for tools and limits.
+A34 deployment templates for tools and limits.
 
 The platform container architecture relies on strictly isolated Docker images built in compliance with cloud-native security best practices (non-root execution, minimal footprint, and zero build toolchains in runtime images).
 

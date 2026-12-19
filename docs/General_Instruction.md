@@ -512,8 +512,7 @@ manifesty, testy, dokumentacja i skrypty. Nie mogą trafić:
 - `.env.dev`, `.env.test`, `.env.prod` ani rzeczywiste `*.env.sops`,
 - klucze age, klucze JWT, certyfikaty prywatne, kubeconfig i hasła,
 - backupy baz, logi, raporty runtime, dane Mailpit i lokalne tokeny,
-- katalogi `target/`, `.m2/`, `.idea/` oraz zawartość `gitIgnoreOwn/` poza
-  opisem i pustymi `.gitkeep`.
+- katalogi `target/`, `.m2/`, `.idea/` oraz katalog `gitIgnoreOwn/`.
 
 Reguły są w [`.gitignore`](../.gitignore), a przeznaczenie katalogu opisano w
 sekcji [Katalog `gitIgnoreOwn/`](#katalog-gitignoreown). Przed utworzeniem
@@ -1242,7 +1241,7 @@ Wszystkie 15 mikroserwisów Spring Boot (API Gateway oraz 14 mikroserwisów dome
 Obraz kontenera frontendu jest **całkowicie odmienny** od backendu:
 * **Obraz bazowy:** `nginx:1.29-alpine` — ultralekka dystrybucja Alpine Linux ze zoptymalizowanym serwerem HTTP Nginx (waga ~30-40 MB).
 * **Brak Javy i środowiska Node.js:** Ponieważ interfejs sklepu został zrealizowany w architekturze Vanilla JS (czysty HTML5, CSS3 i JavaScript bez ciężkich bundlerów), kontener nie wymaga środowisk uruchomieniowych takich jak Node.js czy JDK.
-* **Zawartość obrazu:** Kopiuje statyczny katalog `frontend/` bezpośrednio do `/usr/share/nginx/html/` oraz wstrzykuje plik konfiguracyjny [deploy/docker/nginx.frontend.conf](file:///c:/Dysk%20D/stuff/Mini%20Order%20Platform/deploy/docker/nginx.frontend.conf) odpowiedzialny za routing SPA, kompresję gzip i nagłówki bezpieczeństwa.
+* **Zawartość obrazu:** Kopiuje statyczny katalog `frontend/` bezpośrednio do `/usr/share/nginx/html/` oraz wstrzykuje plik konfiguracyjny [deploy/docker/nginx.frontend.conf](../deploy/docker/nginx.frontend.conf) odpowiedzialny za routing SPA, kompresję gzip i nagłówki bezpieczeństwa.
 
 ### 3. Zestawienie kontenerów w platformie
 
@@ -2260,9 +2259,6 @@ bash scripts/control-center/control-center.sh app-status-all
 bash scripts/control-center/control-center.sh app-logs inventory
 bash scripts/control-center/control-center.sh app-stop-all
 ```
-
-Szczegółowe zadania i odłożone decyzje znajdują się w
-[TODOList.md](TODOList.md).
 
 ## Monitoring i Dead Letter Queue
 

@@ -926,13 +926,6 @@ github_check() {
     fi
   done
 
-  if [[ -f "$PROJECT_ROOT/gitIgnoreOwn/README.md" ]]; then
-    printf '%-24s OK\n' 'gitIgnoreOwn/README.md'
-  else
-    printf '%-24s BRAK\n' 'gitIgnoreOwn/README.md'
-    failures=$((failures + 1))
-  fi
-
   for file in "$PROJECT_ROOT/.gitattributes" "$PROJECT_ROOT/.github/workflows/ci.yml"; do
     if [[ -f "$file" ]]; then
       printf '%-24s OK\n' "${file#"$PROJECT_ROOT/"}"
