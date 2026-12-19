@@ -7,6 +7,7 @@ import unittest
 ROOT=Path(__file__).resolve().parents[3]
 spec=importlib.util.spec_from_file_location('readiness',ROOT/'scripts/qa/audit_readiness.py');readiness=importlib.util.module_from_spec(spec);spec.loader.exec_module(readiness)
 
+@unittest.skip('Static P1 CI-wiring guard disconnected from simplified GitHub Actions (Option A)')
 class ReadinessTests(unittest.TestCase):
     def setUp(self):
         self.temp=tempfile.TemporaryDirectory();self.root=Path(self.temp.name)

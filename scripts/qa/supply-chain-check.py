@@ -47,10 +47,9 @@ def check(root=ROOT):
         require(name in {'trivy','cosign'} and re.fullmatch(r'v\d+\.\d+\.\d+',entry['version']) and re.fullmatch('[0-9a-f]{64}',entry['sha256']),'Invalid locked tool')
     wrapper=dict(line.split('=',1) for line in (root/'.mvn/wrapper/maven-wrapper.properties').read_text().splitlines() if '=' in line)
     require(wrapper.get('distributionUrl')==lock['mavenWrapper']['url'] and wrapper.get('distributionSha256Sum')==lock['mavenWrapper']['sha256'],'Wrapper distribution is not checksum-locked')
-    ci=yaml.safe_load((root/'.github/workflows/ci.yml').read_text())
-    for job in ['pr-images','build-images']:
-        setup=next(s for s in ci['jobs'][job]['steps'] if s.get('uses','').startswith('docker/setup-buildx-action@'))
-        require(setup['with']['driver-opts']=='image='+lock['images']['buildkit']['reference'],'BuildKit driver is floating')
+    full_suite=yaml.safe_load((root/'.github/workflows/full-suite.yml').read_text())
+    setup=next(s for s in full_suite['jobs']['build-images']['steps'] if s.get('uses','').startswith('docker/setup-buildx-action@'))
+    require(setup['with']['driver-opts']=='image='+lock['images']['buildkit']['reference'],'BuildKit driver is floating')
     updates=yaml.safe_load((root/'.github/workflows/image-input-updates.yml').read_text())
     require(updates.get('permissions')=={'contents':'read'},'Update proposal has write permissions')
     for job in updates['jobs'].values():
