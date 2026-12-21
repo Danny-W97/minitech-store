@@ -501,7 +501,7 @@ konfiguracji uprawnień systemowych. Te elementy trzeba uruchomić lub ustawić
 | Frontend | demonstracyjny sklep serwowany z `frontend` pod `18070` |
 | Prometheus + Grafana | metryki Micrometer i dashboard lokalny |
 | SOPS + age | lokalne szyfrowanie sekretów poza repozytorium |
-| Maven/Testcontainers/CI | testy jednostkowe, integracyjne, kontraktowe, E2E i DAST |
+| Maven/Testcontainers/CI | testy jednostkowe i integracyjne (Testcontainers) oraz lekkie testy JS |
 
 ## Przygotowanie repozytorium do GitHub
 
@@ -776,27 +776,6 @@ Notification Service. `jwt-smoke` wymaga istniejącego, aktywnego i
 potwierdzonego konta oraz interaktywnie pobiera hasło; sprawdza login, `/me`,
 refresh i logout. `health all` jest diagnostyką dostępności, a nie testem
 biznesowym.
-
-### Wynik ostatniego pełnego przebiegu lokalnego
-
-W dniu `2026-08-19` wykonano:
-
-- `./mvnw test`: **49 testów, 0 failures, 0 errors, 0 skipped**,
-- `./mvnw -Pintegration verify`: **3 testy integracyjne, 0 failures/errors**,
-- smoke, contract, security, load `100/100`, delivery, promotion, Mailpit:
-  **zaliczone**,
-- App Verify i pełny E2E: **zaliczone**,
-- regresja bezpieczeństwa API Gateway: **6/6 testów zaliczonych**,
-- OWASP ZAP: **zaliczony**; ZAP rozpoznał sygnaturę Actuator, a polityka
-  potwierdziła minimalną odpowiedź status-only bez `components` i `details`.
-  Raport znajduje się w `gitIgnoreOwn/runtime/zap/`.
-
-Dodatkowo w dniu `2026-08-20` wykonano regresję Playwright w Chromium:
-**24/24 scenariusze zaliczone**. Obejmuje ona również dobowe zasilanie banera
-z rotacji produktów i automatyczne wylogowanie po 30 minutach bezczynności.
-Osobny test `@full-system` jest uruchamiany
-przez `ui-test-system`, ponieważ tworzy prawdziwe zamówienie i wiadomość w
-Mailpit.
 
 ## Przepływ aplikacji
 

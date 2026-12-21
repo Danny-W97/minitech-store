@@ -1146,7 +1146,7 @@ window.MINITECH_ALLOWED_API_ORIGINS = ['https://api.example'];
 ```
 
 Never derive this configuration from URL parameters or user input. Run its
-security checks with `pnpm run test:unit`.
+security checks with `node --test scripts/qa/unit/*.test.cjs`.
 
 ---
 
@@ -1366,7 +1366,7 @@ private certificates
 kubeconfig files
 database backups
 runtime logs
-Playwright/ZAP reports
+runtime test reports
 target/
 node_modules/
 .idea/

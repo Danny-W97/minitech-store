@@ -7,7 +7,7 @@ wejścia do Control Center to:
 - `start.ps1` — uruchomienie panelu z Windows w osobnym oknie WSL;
 - `control-center/control-center.sh` — właściwy panel i tryb poleceń;
 - `control-center/ide-run.*` oraz `control-center/ide-environment.*` — integracja z IDE;
-- `qa/` — testy jakościowe i E2E;
+- `qa/` — lekkie testy jednostkowe JS (`unit/*.test.cjs`) i konfiguracja pomocnicza;
 - `backup/` — backupy PostgreSQL;
 - `deploy/` — lokalne budowanie obrazów Docker.
 
