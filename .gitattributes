@@ -14,6 +14,9 @@ mvnw text eol=lf
 *.pdf binary
 *.webm binary
 
-# Windows launchers and Maven wrappers are operational helpers, not application code.
+# Windows launchers, Maven wrapper, and operational/Control Center scripts
+# are tooling helpers, not primary application code.
 *.ps1 linguist-vendored
 *.cmd linguist-vendored
+mvnw linguist-detectable=false
+scripts/** linguist-detectable=false
