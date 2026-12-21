@@ -357,62 +357,6 @@
       }
     },
     {
-      "id": "PLAYWRIGHT_MISSING_HOST_DEPENDENCIES",
-      "category": "qa",
-      "patterns": [
-        "Host system is missing dependencies to run browsers",
-        "Missing libraries:.*libgtk",
-        "Missing system dependencies",
-        "browserType\\.launch:.*Host system is missing dependencies"
-      ],
-      "title": {
-        "pl": "Brakujące biblioteki systemowe dla silnika WebKit (Safari w WSL)",
-        "en": "Missing System Dependencies for WebKit Browser (WSL)"
-      },
-      "cause": {
-        "pl": "Silnik WebKit w Playwright (emulacja Safari na Linuksie) wymaga bibliotek systemowych GTK4, GStreamer i X11, których domyślnie brak w minimalistycznej instalacji WSL2. Silniki Chromium, Firefox i Mobile-Chrome działają w pełni sprawnie.",
-        "en": "The WebKit engine in Playwright requires GTK4, GStreamer, and X11 system libraries not preinstalled in minimal WSL2. Chromium, Firefox, and Mobile-Chrome are fully working."
-      },
-      "solution": {
-        "pl": "Aby doinstalować brakujące biblioteki WebKit, wpisz w terminalu WSL: sudo npx playwright install-deps webkit. Możesz też bez przeszkód uruchamiać pełną regresję Chromium (ui-test-regression).",
-        "en": "To install missing WebKit libraries, run in WSL terminal: sudo npx playwright install-deps webkit. You can also run the full Chromium regression (ui-test-regression)."
-      },
-      "fix_action": "ui-test-regression",
-      "fix_button_label": {
-        "pl": "▶ Uruchom testy Chromium (ui-test-regression)",
-        "en": "▶ Run Chromium Tests (ui-test-regression)"
-      }
-    },
-    {
-      "id": "PLAYWRIGHT_TEST_ASSERTION_FAILED",
-      "category": "qa",
-      "patterns": [
-        "\\d+\\s+failed",
-        "Error:\\s*expect\\(.*\\)\\.to",
-        "Error:\\s*expect\\(received\\)\\.toBe",
-        "Error:\\s*expect\\(locator\\)\\.toBeVisible\\(\\) failed",
-        "TimeoutError:\\s*locator\\..*waiting for",
-        "Test timeout of \\d+ms exceeded"
-      ],
-      "title": {
-        "pl": "Niepowodzenie asercji w testach E2E Playwright",
-        "en": "Playwright E2E Test Assertion Failure"
-      },
-      "cause": {
-        "pl": "Jeden lub więcej kroków testów interfejsu (UI) zakończyło się błędem asercji (np. rozbieżność stanu koszyka, niewidoczny krok podsumowania po kliknięciu lub wyścig asynchroniczny z siecią/DOM w przeglądarce).",
-        "en": "One or more UI end-to-end test steps failed an assertion (e.g. cart state mismatch, hidden summary step after click, or asynchronous browser race condition)."
-      },
-      "solution": {
-        "pl": "Sprawdź szczegóły błędu w logu zadania powyżej lub obejrzyj nagrania wideo i zrzuty ekranu w gitIgnoreOwn/runtime/playwright/test-results/. Uruchom interaktywny raport Playwright w Centrali. W przypadku błędów wyścigów asynchronicznych (race conditions) upewnij się, że sesja klienta i wyceny dostawy są w pełni załadowane przed interakcją z formularzem.",
-        "en": "Check error details in the log above or open the interactive Playwright test report with video recordings and screenshots in gitIgnoreOwn/runtime/playwright/test-results/. For race condition failures, ensure customer session and delivery quotes are fully resolved before form interactions."
-      },
-      "fix_action": "ui-test-report",
-      "fix_button_label": {
-        "pl": "📊 Raport Playwright (ui-test-report)",
-        "en": "📊 Playwright Report (ui-test-report)"
-      }
-    },
-    {
       "id": "DOCKER_APPS_STARTUP_TIMEOUT",
       "category": "system",
       "patterns": [

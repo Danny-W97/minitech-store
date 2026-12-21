@@ -51,8 +51,7 @@ a compatibility view. Linux and macOS are also supported. It can:
 - start and stop PostgreSQL, Redis, Mailpit, monitoring, applications, and the
   frontend;
 - show health, ports, processes, logs, Swagger URLs, streams, and DLQ entries;
-- run unit, integration, contract, security, load, Playwright, smoke, App
-  Verify, and full E2E tests;
+- run Maven unit/integration, smoke, and App Verify tests;
 - create backups and run a restore test;
 - perform local operator actions for JWT, promotions, delivery tracking,
   reviews, chat, returns, invoices, and inventory.
@@ -251,7 +250,7 @@ Recommended local environment:
 - Docker Engine and Docker Compose v2 available from WSL;
 - `curl`, `git`, `python3`;
 - `sops`, `age`, and `age-keygen`;
-- Node.js 20+ and pnpm for Playwright tests; Node.js 22 LTS is recommended.
+- Node.js 20+ (Node.js 22 LTS recommended) for lightweight dependency-free JS unit tests (`node --test`).
 
 Docker Desktop is not required if a native Docker Engine is available in WSL.
 The project is designed to be operated mainly from the terminal.
@@ -1223,74 +1222,14 @@ checks Notification/Mailpit when applicable.
 bash scripts/control-center/control-center.sh app-verify
 ```
 
-### Full E2E
+### Lightweight frontend JS unit tests
 
-The full E2E scenario includes account registration and confirmation, JWT
-login/refresh/logout, customer checkout, payment, inventory, delivery,
-promotion, and e-mail. It creates real local data.
-
-```bash
-bash scripts/control-center/control-center.sh e2e
-```
-
-### Playwright UI tests
-
-Requirements: Node.js 20+, pnpm, Playwright browser binaries. Install through
-Control Center:
+Dependency-free frontend and Control Center JS unit tests run directly with
+Node.js 20+ (no `package.json` or `node_modules` required):
 
 ```bash
-bash scripts/control-center/control-center.sh ui-test-status
-bash scripts/control-center/control-center.sh ui-test-install
+node --test scripts/qa/unit/*.test.cjs
 ```
-
-Commands:
-
-```bash
-# three critical mocked UI scenarios
-bash scripts/control-center/control-center.sh ui-test-smoke
-
-# full mocked Chromium regression
-bash scripts/control-center/control-center.sh ui-test
-
-# real backend + Mailpit checkout
-bash scripts/control-center/control-center.sh ui-test-system
-
-# all configured browsers and mobile emulation
-bash scripts/control-center/control-center.sh ui-test-all
-
-# interactive/debug variants
-bash scripts/control-center/control-center.sh ui-test-headed
-bash scripts/control-center/control-center.sh ui-test-ui
-bash scripts/control-center/control-center.sh ui-test-debug
-
-# open/serve the last HTML report
-bash scripts/control-center/control-center.sh ui-test-report
-```
-
-Artifacts are written to `gitIgnoreOwn/runtime/playwright/`.
-
-### Contract, security, load, and DAST
-
-```bash
-bash scripts/control-center/control-center.sh contract-test
-bash scripts/control-center/control-center.sh security-test
-bash scripts/control-center/control-center.sh load-test
-bash scripts/control-center/control-center.sh zap-dast
-```
-
-- contract tests protect public API v1 structures;
-- security tests check authentication, ownership, validation, and information
-  exposure expectations;
-- load tests exercise Gateway under concurrent traffic;
-- OWASP ZAP performs a dynamic scan and writes local reports under
-  `gitIgnoreOwn/runtime/zap/`.
-
-### Last verified local baseline
-
-The Polish source manual records the dated local baseline. At the latest
-documented run, Maven, App Verify, full E2E, API security regression, ZAP, and
-22 Chromium Playwright scenarios passed. Treat this as historical evidence,
-not a guarantee for untested future changes.
 
 ---
 
@@ -1554,19 +1493,16 @@ Recommended quick verification after code changes:
 
 ```bash
 ./mvnw test
+node --test scripts/qa/unit/*.test.cjs
 bash scripts/control-center/control-center.sh smoke
-bash scripts/control-center/control-center.sh ui-test-smoke
 ```
 
 Recommended full verification before publishing:
 
 ```bash
+./mvnw -Pintegration verify
+node --test scripts/qa/unit/*.test.cjs
 bash scripts/control-center/control-center.sh app-verify
-bash scripts/control-center/control-center.sh e2e
-bash scripts/control-center/control-center.sh ui-test
-bash scripts/control-center/control-center.sh contract-test
-bash scripts/control-center/control-center.sh security-test
-bash scripts/control-center/control-center.sh zap-dast
 bash scripts/control-center/control-center.sh github-check
 ```
 

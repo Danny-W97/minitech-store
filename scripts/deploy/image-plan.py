@@ -80,9 +80,8 @@ def select(root, changed, force_all=False, fallback=None):
                 add('FRONTEND_SOURCE', frontend)
             elif path == 'scripts/qa/contracts/technical-data-classification.json':
                 add('PACKAGED_CUSTOMER_POLICY', {'customer-service'})
-            elif path.startswith(('docs/', 'e2e/', 'scripts/qa/')) or path in {
-                    'README.md', 'LICENSE', '.gitignore', 'package.json', 'pnpm-lock.yaml',
-                    'playwright.config.ts', 'playwright.control-center.config.ts'}:
+            elif path.startswith(('docs/', 'scripts/qa/')) or path in {
+                    'README.md', 'LICENSE', '.gitignore'}:
                 # These inputs are not copied into either production image; verify still runs.
                 continue
             else:

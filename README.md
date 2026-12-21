@@ -1,6 +1,6 @@
 # MiniTech Store — Mini Order Platform
 
-A production-inspired **e-commerce microservices monorepo** built with **Java 25**, **Spring Boot 4.1**, **PostgreSQL**, **Redis Streams**, **Docker**, and **Playwright E2E**.
+A production-inspired **e-commerce microservices monorepo** built with **Java 25**, **Spring Boot 4.1**, **PostgreSQL**, **Redis Streams**, **Docker**, and **Testcontainers**.
 
 The platform consists of **15 independently deployable services** (14 domain microservices + a custom **API Gateway** without its own database), **14 isolated PostgreSQL databases** (*Database-per-Service*), the **MiniTech Store** customer storefront, and the **MiniTech Control Center** operator & diagnostics dashboard.
 
@@ -8,7 +8,6 @@ The platform consists of **15 independently deployable services** (14 domain mic
 ![Spring Boot 4.1](https://img.shields.io/badge/Spring%20Boot-4.1.0-6DB33F?logo=springboot)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-14_DBs-4169E1?logo=postgresql)
 ![Redis Streams](https://img.shields.io/badge/Redis-Streams-DC382D?logo=redis)
-![Playwright](https://img.shields.io/badge/Playwright-E2E-2EAD33?logo=playwright)
 ![Docker](https://img.shields.io/badge/Docker%20%26%20K8s-Ready-2496ED?logo=docker)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![MiniTech Store CI](https://github.com/Danny-W97/minitech-store/actions/workflows/ci.yml/badge.svg)](https://github.com/Danny-W97/minitech-store/actions/workflows/ci.yml)
@@ -22,7 +21,7 @@ The platform consists of **15 independently deployable services** (14 domain mic
 - **Security & Secrets Management:** Shared `platform-security` module, JWT/JWKS rotation, **Refresh Token Rotation** with replay family revocation, **WebAuthn (Passkeys)**, TOTP MFA with versioned encryption keys, atomic Redis IP rate limiting, and **SOPS + age** encrypted local secret vaults.
 - **Payments & VAT Billing:** Supports local payment simulation and **Stripe Checkout** (signed webhooks, durable recovery, refunds), deferred cash-on-delivery/pickup settlement, and automated VAT invoice (`FV/YYYY/MM/...`) & credit note (`KOR/YYYY/MM/...`) PDF generation with streaming ZIP export.
 - **Performance & Data Lifecycle:** Cursor-based pagination (`X-Has-More` / `X-Next-Cursor`), batched catalog/availability reads (up to 100 IDs), bounded worker queues with graceful shutdown, scheduled data retention policies, and customer data export/deletion workflows.
-- **Multi-Layer Quality Gates:** Unit tests, PostgreSQL/Redis **Testcontainers** integration tests, OpenAPI response-schema contract tests across all 14 services, **Playwright** browser regression (Chromium, Firefox, WebKit, Mobile) + accessibility checks, **OWASP ZAP** DAST scans, k6/JMeter load tests, and Chaos resilience tests.
+- **Automated Testing:** Java unit tests across all 15 services and `platform-security`, PostgreSQL/Redis **Testcontainers** integration tests (`-Pintegration verify`), and lightweight dependency-free **Node.js** frontend unit tests (`node --test`).
 - **Observability & Operations:** Local **Control Center** web dashboard (`:18100`) & CLI, **Prometheus**, **Grafana**, **Alertmanager** (10 alert rules), **Mailpit** local SMTP inbox, durable notification DLQ replay, and encrypted database/Redis backup & restore drills.
 - **Containers & Deployment Templates:** Containerized builds for all 15 services + frontend, validated Kubernetes manifests (`deploy/components.json`), and a GitHub Actions CI pipeline with **Trivy** vulnerability scanning and **Cosign** image signing.
 
@@ -201,15 +200,11 @@ Key local URLs:
 ./mvnw -pl order-service -am package
 ```
 
-### Playwright Browser Regression (Node.js 20+ / 22 LTS)
+### Frontend Unit Tests (Node.js 20+ / 22 LTS)
 
 ```bash
-bash scripts/control-center/control-center.sh ui-test-install
-bash scripts/control-center/control-center.sh ui-test-smoke
-bash scripts/control-center/control-center.sh ui-test
-bash scripts/control-center/control-center.sh ui-test-system
-bash scripts/control-center/control-center.sh ui-test-browsers
-bash scripts/control-center/control-center.sh ui-test-report
+# Lightweight dependency-free frontend & Control Center JS unit tests
+node --test scripts/qa/unit/*.test.cjs
 ```
 
 ### Kubernetes Template Validation
@@ -219,7 +214,7 @@ python3 scripts/deploy/generate-k8s.py --check
 bash scripts/control-center/control-center.sh k8s-validate
 ```
 
-List all available Control Center commands (including OpenAPI contract checks, OWASP ZAP DAST, k6/JMeter load tests, Chaos tests, DLQ replay, and backup/restore drills):
+List all available Control Center commands (including smoke/MVP verification, DLQ replay, and backup/restore drills):
 
 ```bash
 bash scripts/control-center/control-center.sh --list

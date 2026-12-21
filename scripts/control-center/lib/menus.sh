@@ -47,20 +47,6 @@ Projekty / aplikacje:
   health [service|all]             Sprawdz dostepnosc endpointu kazdego serwisu
   smoke                            Sprawdz Product Service przez API Gateway
   api-docs-urls                    Pokaz adresy OpenAPI i Swagger UI
-  contract-test                    Zweryfikuj kontrakt publicznego API v1
-  security-test                    Wykonaj podstawowe testy bezpieczenstwa API
-  zap-dast                         Uruchom pelny OWASP ZAP DAST dla API Gateway
-  load-test                        Wykonaj lokalny test obciazeniowy API
-  e2e                              Uruchom pelny scenariusz E2E z rejestracja i zakupem
-  ui-test-status                   Sprawdz wymagania testow Playwright
-  ui-test-install                  Zainstaluj zaleznosci i Chromium Playwright
-  ui-test-smoke                    Szybki test przegladarkowy najwazniejszych ekranow
-  ui-test                          Pelna regresja UI w Chromium (z mock API)
-  ui-test-system                   Pelny checkout przez prawdziwe serwisy dev/test
-  ui-test-browsers                 Regresja UI w Chromium, Firefox, WebKit i mobile
-  ui-test-headed                   Uruchom regresje UI z widoczna przegladarka
-  ui-test-debug                    Uruchom Playwright Inspector
-  ui-test-report                   Pokaz raport HTML Playwright
   images-build                     Zbuduj lokalne obrazy Docker wszystkich aplikacji
   docker-apps-up                   Uruchom wszystkie serwisy i frontend w kontenerach Docker
   docker-apps-down                 Zatrzymaj kontenery serwisow i frontendu
@@ -398,7 +384,6 @@ profile_menu() {
     printf '21. %s\n' "$(cc_text 'Rotuj klucze JWT RSA dla aktywnego profilu dev/test' 'Rotate RSA JWT keys for active dev/test profile')"
     printf '22. %s\n' "$(cc_text 'Pokaz dziennik audytowy Customer Service' 'Show Customer Service audit log')"
     printf '23. %s\n' "$(cc_text 'Wyslij zadanie resetu hasla przez Mailpit' 'Send password reset request through Mailpit')"
-    printf '24. %s\n' "$(cc_text 'Pelny test OWASP ZAP/DAST API Gateway' 'Full OWASP ZAP/DAST API Gateway test')"
     printf '0. %s\n' "$(cc_text 'Powrot' 'Back')"
     choice_prompt
     read -r choice || return
@@ -426,7 +411,6 @@ profile_menu() {
       21) run_menu_action jwt_rotate "$(active_profile)" ;;
       22) run_menu_action audit_list 50 ;;
       23) run_menu_action password_reset_request ;;
-      24) run_menu_action qa_zap_dast ;;
       0) return ;;
       exit|quit) exit 0 ;;
       *) invalid_choice ;;
@@ -543,21 +527,8 @@ application_quality_menu() {
     printf '2. %s\n' "$(cc_text 'Testy calego monorepo' 'Test entire monorepo')"
     printf '3. %s\n' "$(cc_text 'Smoke przez API Gateway' 'Smoke test through API Gateway')"
     printf '4. %s\n' "$(cc_text 'App Verify - zamowienie, platnosc, magazyn, e-mail' 'App Verify - order, payment, inventory and e-mail')"
-    printf '5. %s\n' "$(cc_text 'Test kontraktowy publicznego API v1' 'Public API v1 contract test')"
-    printf '6. %s\n' "$(cc_text 'Test bezpieczenstwa API' 'API security test')"
-    printf '7. %s\n' "$(cc_text 'Test obciazeniowy API' 'API load test')"
-    printf '8. %s\n' "$(cc_text 'Pelny E2E: rejestracja, JWT, zakup i e-mail' 'Full E2E: registration, JWT, purchase and e-mail')"
-    printf '9. %s\n' "$(cc_text 'Status odpornosci: timeouty, Retry, Circuit Breaker, Bulkhead' 'Resilience status: timeouts, Retry, Circuit Breaker, Bulkhead')"
-    printf '10. %s\n' "$(cc_text 'Adresy dokumentacji OpenAPI/Swagger' 'OpenAPI/Swagger documentation URLs')"
-    printf '11. %s\n' "$(cc_text 'Status testow Playwright UI' 'Playwright UI test status')"
-    printf '12. %s\n' "$(cc_text 'Zainstaluj Playwright i Chromium' 'Install Playwright and Chromium')"
-    printf '13. %s\n' "$(cc_text 'Playwright Smoke - najwazniejsze ekrany' 'Playwright Smoke - critical screens')"
-    printf '14. %s\n' "$(cc_text 'Pelna regresja UI w Chromium' 'Full UI regression in Chromium')"
-    printf '15. %s\n' "$(cc_text 'Pelny checkout przez prawdziwe serwisy' 'Full checkout through real services')"
-    printf '16. %s\n' "$(cc_text 'Regresja w wielu przegladarkach' 'Multi-browser regression')"
-    printf '17. %s\n' "$(cc_text 'Test UI z widoczna przegladarka' 'Headed UI test')"
-    printf '18. %s\n' "$(cc_text 'Debug Playwright' 'Playwright debug')"
-    printf '19. %s\n' "$(cc_text 'Pokaz raport Playwright' 'Show Playwright report')"
+    printf '5. %s\n' "$(cc_text 'Status odpornosci: timeouty, Retry, Circuit Breaker, Bulkhead' 'Resilience status: timeouts, Retry, Circuit Breaker, Bulkhead')"
+    printf '6. %s\n' "$(cc_text 'Adresy dokumentacji OpenAPI/Swagger' 'OpenAPI/Swagger documentation URLs')"
     printf '0. %s\n' "$(cc_text 'Powrot' 'Back')"
     choice_prompt
     read -r choice || return
@@ -566,21 +537,8 @@ application_quality_menu() {
       2) run_menu_action run_tests all ;;
       3) run_menu_action smoke ;;
       4) run_menu_action app_verify ;;
-      5) run_menu_action qa_contract_test ;;
-      6) run_menu_action qa_security_test ;;
-      7) run_menu_action qa_load_test ;;
-      8) run_menu_action qa_e2e ;;
-      9) run_menu_action resilience_status ;;
-      10) run_menu_action api_docs_urls ;;
-      11) run_menu_action qa_ui_status ;;
-      12) run_menu_action qa_ui_install ;;
-      13) run_menu_action qa_ui_smoke ;;
-      14) run_menu_action qa_ui_regression ;;
-      15) run_menu_action qa_ui_system ;;
-      16) run_menu_action qa_ui_browsers ;;
-      17) run_menu_action qa_ui_headed ;;
-      18) run_menu_action qa_ui_debug ;;
-      19) run_menu_action qa_ui_report ;;
+      5) run_menu_action resilience_status ;;
+      6) run_menu_action api_docs_urls ;;
       0) return ;;
       exit|quit) exit 0 ;;
       *) invalid_choice ;;

@@ -532,7 +532,7 @@ Platforma MiniTech posiada wbudowaną bazę 12 najczęstszych problemów i autom
    - W zakładce **Operacje** możesz podejrzeć strumień poleceniami: `stream-info`, `stream-read`, `dlq-list` i `dlq-replay`."""
 
     # 13. Testing & QA
-    if any(k in q for k in ["test", "verify", "playwright", "smoke", "jakość", "e2e"]):
+    if any(k in q for k in ["test", "verify", "smoke", "jakość", "maven", "testcontainers"]):
         if is_en:
             return """### 🧪 Testing & Quality Gates:
 
@@ -541,10 +541,11 @@ Platforma MiniTech posiada wbudowaną bazę 12 najczęstszych problemów i autom
    - Run from Dashboard tile **`App Verify`** or CLI: `app-verify`.
 
 2. **Smoke Test:**
-   - Runs fast health checks on all endpoints: `test-smoke`.
+   - Runs fast health checks on all endpoints: `smoke`.
 
-3. **Playwright Multi-Browser E2E:**
-   - Automated UI browser regression across Chromium, Firefox, WebKit: `test-e2e`."""
+3. **Java Unit/Testcontainers & Frontend JS Tests:**
+   - Backend unit tests: `./mvnw test` (`app-test`), Testcontainers integration tests: `./mvnw -Pintegration verify`.
+   - Lightweight frontend JS unit tests: `node --test scripts/qa/unit/*.test.cjs`."""
         else:
             return """### 🧪 Testy i weryfikacja jakości platformy:
 
@@ -553,10 +554,11 @@ Platforma MiniTech posiada wbudowaną bazę 12 najczęstszych problemów i autom
    - Kliknij kafelek **`App Verify`** na Pulpicie lub polecenie `app-verify` w Operacjach.
 
 2. **Smoke Test:**
-   - Szybka weryfikacja dostępności HTTP wszystkich endpointów: `test-smoke`.
+   - Szybka weryfikacja dostępności HTTP wszystkich endpointów: `smoke`.
 
-3. **Playwright E2E (Wieloprzeglądarkowe testy UI):**
-   - Automatyczne testy przeglądarkowe w Chromium, Firefox i WebKit: `test-e2e`."""
+3. **Testy Javy (unit / Testcontainers) i lekkie testy JS:**
+   - Backend unit: `./mvnw test` (`app-test`), integracyjne Testcontainers: `./mvnw -Pintegration verify`.
+   - Lekkie testy frontendowe JS: `node --test scripts/qa/unit/*.test.cjs`."""
 
     # 14. Docker & Start/Stop
     if any(k in q for k in ["docker", "compose", "kontener", "uruchom", "start", "stop"]):

@@ -388,8 +388,9 @@ Przygotuj na Linuxie, w WSL albo na macOS:
 
 Do zwykłego uruchomienia sklepu nie jest wymagany Node.js ani osobny serwer dla
 frontendu — frontend jest serwowany przez `scripts/frontend-server.py`.
-Testy przeglądarkowe Playwright wymagają natomiast Node.js **20 lub nowszego**
-(zalecany Node.js 22 LTS) oraz `pnpm` albo `npm`. Zależności Java pobiera Maven
+Lekkie testy jednostkowe frontendu JS (`node --test scripts/qa/unit/*.test.cjs`)
+wymagają jedynie Node.js **20 lub nowszego** (zalecany Node.js 22 LTS), bez
+instalowania dodatkowych paczek npm. Zależności Java pobiera Maven
 Wrapper przy pierwszym budowaniu. Brakujące elementy są wskazywane przez
 `environment-check`, a opcjonalny instalator może pobrać pakiety obsługiwane
 przez wykryty menedżer systemowy.
@@ -603,15 +604,11 @@ sekretów.
 
 | Rodzaj testu | Co musi być gotowe | Czy test zmienia dane? |
 | --- | --- | --- |
-| Jednostkowy / Spring Boot | JDK 25 i Maven Wrapper | Nie; używa kontekstu testowego, zwykle H2/mocków |
+| Jednostkowy / Spring Boot | JDK 25 i Maven Wrapper | Nie; używa kontekstu testowego, zwykle mocków |
 | Integracyjny / Testcontainers | JDK 25, Maven Wrapper i działający Docker daemon | Nie w lokalnych bazach projektu; tworzy tymczasowe kontenery |
-| Smoke, kontraktowy, bezpieczeństwa, obciążeniowy | API Gateway; zależnie od testu także Product/Customer Service | Zwykle nie |
-| Delivery/Promotion/Mailpit smoke | Odpowiedni serwis, jego baza, Redis/Mailpit zgodnie z zakresem | Mailpit smoke wysyła testową wiadomość |
+| Lekkie testy jednostkowe JS | Node.js ≥ 20 (`node --test scripts/qa/unit/*.test.cjs`) | Nie; brak zewnętrznych zależności npm i baz |
+| Smoke / Delivery / Promotion / Mailpit smoke | API Gateway i odpowiedni serwis, Redis/Mailpit zgodnie z zakresem | Mailpit smoke wysyła testową wiadomość |
 | App Verify | `infra-up`, `broker-up`, `mailpit-up` i wszystkie mikroserwisy, w tym Chat Service | Tak: tworzy zamówienie, zmniejsza magazyn i dodaje e-mail |
-| Pełny E2E | Wszystkie mikroserwisy, wszystkie bazy, Redis, Mailpit i API Gateway | Tak: tworzy tymczasowe konto, zamówienie, rezerwację i e-mail |
-| Playwright — regresja z mockami | Node.js ≥ 20, zależności z `package.json`, Chromium | Nie zmienia baz; API jest przechwytywane w przeglądarce |
-| Playwright — pełny system | Node.js ≥ 20, Chromium, frontend, wszystkie mikroserwisy, Redis i Mailpit | Tak: tworzy prawdziwe zamówienie i e-mail w środowisku lokalnym |
-| OWASP ZAP DAST | Docker daemon, działający API Gateway i dostępny obraz ZAP | Nie; zapisuje raport w `gitIgnoreOwn/runtime/zap` |
 
 Przed testami systemowymi wykonaj:
 
@@ -753,144 +750,17 @@ bash scripts/control-center/control-center.sh demo-reset
 
 Operacja resetu wymaga wpisania `RESET`; nie usuwa produktów ani kont klientów.
 
-#### 5. Pełny E2E
+#### 5. Lekkie testy jednostkowe JS (Node.js)
 
-Pełny E2E sprawdza rzeczywisty przepływ użytkownika i przekracza granice
-pojedynczego serwisu:
-
-```mermaid
-sequenceDiagram
-    participant T as Test E2E
-    participant G as API Gateway
-    participant C as Customer Service
-    participant M as Mailpit
-    participant R as Recommendation Service
-    participant O as Order/Payment/Inventory
-    participant N as Notification Service
-
-    T->>G: Rejestracja tymczasowego konta
-    G->>C: Zapis konta i e-mail weryfikacyjny
-    C->>M: Wiadomość potwierdzająca
-    T->>M: Odczyt tokenu weryfikacyjnego
-    T->>G: Potwierdzenie konta i login JWT
-    T->>G: /me, refresh, logout
-    T->>G: Rekomendacje produktu
-    T->>G: Zakup testowy
-    G->>O: Zamówienie → rezerwacja → płatność
-    O->>N: Zdarzenie powiadomienia
-    N->>M: Potwierdzenie zakupu
-```
-
-E2E weryfikuje rejestrację, potwierdzenie konta przez Mailpit, logowanie JWT,
-`/customers/me`, RefreshToken, wylogowanie serwerowe, rekomendacje oraz pełny
-zakup z płatnością, magazynem i e-mailem. Tokeny i hasła nie są wypisywane.
+Zestaw 25 lekkich testów jednostkowych modułów frontendu i Control Center działa
+bezpośrednio na wbudowanym runnerze Node.js (bez `package.json`, bez `node_modules`
+i bez uruchamiania backendu):
 
 ```bash
-bash scripts/control-center/control-center.sh e2e
+node --test scripts/qa/unit/*.test.cjs
 ```
 
-W Centrali: `Projekty i aplikacje → 2. Testy i jakość API → 8. Pełny E2E`. Skrypt generuje unikalne,
-tymczasowe konto `e2e-...@minitech.local`, a po zakończeniu usuwa pliki
-tymczasowe z dysku. Zamówienie i wiadomość pozostają w lokalnych bazach/Mailpit,
-dlatego po serii testów można wykonać `demo-reset`.
-
-#### 6. Testy interfejsu Playwright
-
-Projekt używa **Playwright**, a nie Cypress. Jeden framework wystarcza do
-testów Chromium, Firefox, WebKit, widoku mobilnego, nagrań, zrzutów, trace i
-raportu HTML; równoległe utrzymywanie Cypress dublowałoby fixture’y i
-scenariusze. Konfiguracja znajduje się w `playwright.config.ts`, testy w
-`e2e/tests`, a wspólne mocki API w `e2e/fixtures/store.fixture.ts`.
-
-Zestaw obejmuje 25 scenariuszy: 24 regresje z mockowanym API oraz jeden pełny
-scenariusz systemowy:
-
-| Grupa | Liczba | Co jest sprawdzane |
-| --- | ---: | --- |
-| Smoke | 3 | start strony bez błędów JS, katalog → szczegóły → koszyk, logo prowadzące do strony głównej |
-| Katalog | 5 | wyszukiwanie po nazwie/producent/SKU, producenci i parametry zależne od kategorii, cena od–do, parametr techniczny, sortowanie i brak wyników |
-| Logowanie i rejestracja | 3 | przyjazny komunikat 401, zgodność powtórzonego hasła, poprawne logowanie i menu konta |
-| Koszyk i sesja | 5 | ilości i usuwanie, koszyk gościa po odświeżeniu, rozdzielenie koszyka gościa/konta, odtworzenie sesji i koszyka konta, automatyczne wylogowanie po 30 minutach bezczynności |
-| Checkout | 4 | zakup gościa poniżej 1000 zł, wymagane konto powyżej 1000 zł, odbiór osobisty bez kosztu dostawy, faktura firmowa i walidacja NIP |
-| Czat | 2 | wysłanie i odtworzenie rozmowy, odpowiedź Centrali, zamknięcie Escape i awaryjny e-mail |
-| Dostępność/responsywność | 2 | reguły semantyczne Axe WCAG A/AA oraz brak poziomego przewijania przy 390 px; kontrast kolorów pozostaje osobnym audytem wizualnym |
-| Pełny system | 1 | prawdziwy Gateway, Product, Inventory, Order, Payment, Notification i wiadomość w Mailpit |
-
-Pierwsza instalacja w WSL:
-
-```bash
-# sprawdzenie wymagań
-bash scripts/control-center/control-center.sh ui-test-status
-
-# instalacja zależności i Chromium
-bash scripts/control-center/control-center.sh ui-test-install
-```
-
-Jeśli WSL ma Node.js 18, Centrala zatrzyma instalację i poprosi o Node.js 22
-LTS. Po aktualizacji Node polecenie `ui-test-install` można uruchomić ponownie.
-
-Najczęściej używane warianty:
-
-```bash
-# trzy najszybsze scenariusze krytyczne, API mockowane
-bash scripts/control-center/control-center.sh ui-test-smoke
-
-# pełne 24 testy regresji w Chromium, bez uruchamiania backendu
-bash scripts/control-center/control-center.sh ui-test
-
-# jeden test przez rzeczywiste usługi i Mailpit
-bash scripts/control-center/control-center.sh ui-test-system
-
-# wszystkie 24 testy w Chromium, Firefox, WebKit i emulacji mobilnej
-bash scripts/control-center/control-center.sh ui-test-browsers
-
-# warianty interaktywne
-bash scripts/control-center/control-center.sh ui-test-headed
-bash scripts/control-center/control-center.sh ui-test-debug
-bash scripts/control-center/control-center.sh ui-test-report
-```
-
-Regresja z mockami sama uruchamia statyczny frontend na `127.0.0.1:18070` i
-nie wymaga baz ani sekretów. `ui-test-system` wymaga wcześniejszego
-`infra-up`, `broker-up`, `mailpit-up`, `app-run-all`, `frontend-up` i
-pozytywnego `health all`. Test tworzy zakup gościa o wartości poniżej 1000 zł i
-sprawdza Mailpit, dlatego zmienia lokalne dane.
-
-Te same operacje są w menu:
-`Projekty i aplikacje → Testy i jakość API → pozycje 11–19`.
-Raport HTML, zrzuty, nagrania i trace są zapisywane wyłącznie w
-`gitIgnoreOwn/runtime/playwright/`, więc nie trafiają do GitHuba. Bez Centrali
-można użyć `pnpm run test:ui:smoke`, `pnpm run test:ui` oraz
-`pnpm run test:ui:browsers`.
-
-#### 7. Contract, security, load i DAST
-
-| Test | Co sprawdza | Uruchomienie z Centrali |
-| --- | --- | --- |
-| Contract | Zgodność OpenAPI Gateway z kontraktem publicznego API v1 | `contract-test` / menu `Testy i jakość API → 5` |
-| Security | Ochronę JWT, błędny Bearer, ograniczenie Actuator i brak nazw sekretów w OpenAPI | `security-test` / menu `Testy i jakość API → 6` |
-| Load | 100 żądań katalogu przy równoległości 10; parametry można zmienić | `load-test` / menu `Testy i jakość API → 7` |
-| Resilience (Chaos) | Izolację awarii mikroserwisu (np. payment) oraz kontrolowaną degradację | `resilience-test` / w przeglądarce kafel `Chaos / Test odporności` |
-| OWASP ZAP DAST | Aktywny skan API Gateway w kontenerze ZAP | `zap-dast` w menu `Profile i Mailpit` |
-
-Bezpośrednio przez skrypty:
-
-```bash
-bash scripts/qa/contract-test.sh
-bash scripts/qa/security-test.sh
-LOAD_REQUESTS=100 LOAD_CONCURRENCY=10 bash scripts/qa/load-test.sh
-bash scripts/qa/resilience-test.sh
-bash scripts/qa/zap-dast.sh
-```
-
-`contract-test`, `security-test` i `load-test` zwykle nie zmieniają danych.
-DAST zapisuje raporty HTML/JSON do `gitIgnoreOwn/runtime/zap`; wynik jest
-niezaliczony, gdy znajdzie alert średni lub wysoki. Jedynym wyjątkiem
-sygnaturowym jest dokładnie `/actuator/health`, gdy odpowiedź zawiera wyłącznie
-`status` oraz opcjonalne `groups`. Parser raportu sam sprawdza JSON i odrzuca
-wyjątek, jeśli pojawią się `components`, `details` albo inna ścieżka.
-
-#### 8. Testy obszarów domenowych i pomocnicze
+#### 6. Testy obszarów domenowych i pomocnicze
 
 ```bash
 bash scripts/control-center/control-center.sh delivery-smoke
@@ -1186,32 +1056,16 @@ dla tej ścieżki nagłówki `Deprecation: true` oraz `Link` do `/api/v1`; dla n
 ścieżki zwraca `API-Version: v1`. Dzięki temu migracja klienta nie wymaga
 jednoczesnej zmiany wszystkich usług.
 
-Testy można uruchamiać z Control Center:
+Testy można uruchamiać z Maven, Node oraz Control Center:
 
 ```bash
-bash scripts/control-center/control-center.sh contract-test
-bash scripts/control-center/control-center.sh security-test
-bash scripts/control-center/control-center.sh zap-dast
-LOAD_REQUESTS=100 LOAD_CONCURRENCY=10 bash scripts/control-center/control-center.sh load-test
-bash scripts/control-center/control-center.sh e2e
-```
-
-`contract-test` porównuje uruchomiony dokument OpenAPI Gateway z kontraktem
-`scripts/qa/contracts/api-gateway-v1.json`. `security-test` sprawdza ochronę
-profilu klienta JWT, odrzucenie niepoprawnego tokenu, ograniczenie Actuator oraz
-brak nazw sekretów w OpenAPI. `e2e` wykonuje pełny przepływ rejestracji,
-potwierdzenia konta z Mailpit, logowania, refresh/logout oraz scenariusz zakupu.
-`zap-dast` uruchamia pełny aktywny skan OWASP ZAP API Gateway w kontenerze
-Docker. Raport HTML i JSON trafia do `gitIgnoreOwn/runtime/zap`; skan kończy się
-błędem przy alertach średniego lub wysokiego ryzyka. Dopuszczenie sygnatury
-Actuator wymaga minimalnej odpowiedzi `/actuator/health` bez danych komponentów;
-jest to sprawdzane automatycznie, a nie wyciszane bezwarunkowo.
-
-Test integracyjny PostgreSQL korzysta z Testcontainers i jest uruchamiany przez:
-
-```bash
+./mvnw test
 ./mvnw -Pintegration verify
+node --test scripts/qa/unit/*.test.cjs
+bash scripts/control-center/control-center.sh app-verify
 ```
+
+Testy jednostkowe i integracyjne PostgreSQL/Redis (Testcontainers) działają przez Maven, a lekkie testy frontendu JS przez wbudowany runner Node.js (`node --test`).
 
 Wymaga działającego Dockera. Zwykłe `./mvnw test` nie uruchamia testów `*IT`.
 
